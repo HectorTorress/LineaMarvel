@@ -27,9 +27,9 @@ const api = async params => (await get(`${API}?${new URLSearchParams({ format: '
 const wanted = new Map();
 for (const list of [D.mcu, D.earth, D.multi, D.end, ...[...D.groups.flatMap(g => g.lines), ...D.semi].map(l => l.items)])
   for (const i of list) wanted.set(i.w || i.t, `${i.t} Marvel`);
-for (const b of D.comics.items.map(e => e.b).filter(Boolean)) {
-  wanted.set(b.w, `${b.t} Marvel Comics`);
-  for (const [, w] of b.cc || []) wanted.set(w, `${w} Marvel Comics character`);
+for (const e of D.comics.items.flatMap(r => [r, ...(r.b?.items || [])]).filter(e => e.t)) {
+  wanted.set(e.w, `${e.t} Marvel Comics`);
+  for (const [, w] of e.cc || []) wanted.set(w, `${w} Marvel Comics character`);
 }
 for (const [, actor, comic, actorWiki] of Object.values(D.chars)) {
   if (actorWiki ?? actor) wanted.set(actorWiki ?? actor, `${actor} actor`);

@@ -439,38 +439,58 @@ teams: {
   R: { n: 'Runaways', s: 'R', c: '#db2777', m: ['alex', 'nico_lo', 'karolina', 'gert', 'chase', 'molly'] },
 },
 
-// Tierra-616 (cómics): hitos del multiverso. b = Tierra que se bifurca (mini línea); cc = personajes del cómic [nombre, artículo de Wikipedia]
+// Tierra-616 (cómics): solo eventos del universo principal, en la línea central.
+// Fila: { y, t, txt, w (portada), cc: [[nombre, artículo]] } y/o b: { c, items: [...] } = Tierra que se bifurca (mini línea), alternando lados.
 comics: {
-  intro: 'En los cómics, Marvel no tiene un solo universo sino un <b>multiverso</b>: infinitas realidades paralelas, cada una con su número de Tierra. La continuidad principal, donde se publica casi todo desde 1961, es la <b>Tierra-616</b>: el canon. Cada versión alterna (futuros distópicos, mundos zombis, otro Spider-Man en otra época) se bifurca de ella con su propio número. Con los años Marvel numeró también sus películas y series, que verás más abajo.',
+  intro: 'En los cómics, Marvel no tiene un solo universo sino un <b>multiverso</b>: infinitas realidades paralelas, cada una con su número de Tierra. La continuidad principal, donde se publica casi todo desde 1961, es la <b>Tierra-616</b>: el canon. Cada versión alterna (futuros distópicos, mundos zombis, otro Spider-Man en otra época) se bifurca de ella con su propio número. Más tarde los manuales oficiales numeraron también las películas y series, como la Tierra-199999 del UCM, que verás más abajo.',
   items: [
-    { y: '1961', t: 'Fantastic Four #1', txt: 'Nace la Era Marvel. El universo donde ocurre todo será, años después, la Tierra-616.' },
-    { y: '1977', t: 'What If? #1', txt: 'Uatu el Vigilante empieza a mostrar realidades alternas: ¿qué pasaría si...?' },
-    { y: '1981', t: 'Days of Future Past', txt: 'Uncanny X-Men #141–142: un futuro donde los Centinelas cazan mutantes.',
-      b: { t: 'Days of Future Past', y: 'Tierra-811 · 1981', k: 'C', c: '#9a7400', w: 'Days of Future Past', desc: 'Futuro distópico de los X-Men; Kitty Pryde viaja al pasado para evitarlo.', cc: [['Kitty Pryde', 'Kitty Pryde'], ['Wolverine', 'Wolverine (character)']] } },
-    { y: '1983', t: 'Captain Britain', txt: 'Alan Moore usa por primera vez el nombre "Tierra-616". El Cuerpo de Capitanes Britania protege el multiverso.',
-      b: { t: 'Peter Porker, Spider-Ham', y: 'Tierra-8311 · 1983', k: 'C', c: '#db2777', w: 'Spider-Ham', desc: 'Un mundo de animales antropomórficos con su propio Spider-Man.', cc: [['Spider-Ham', 'Spider-Ham']] } },
-    { y: '1992', t: 'Marvel 2099', txt: 'Marvel imagina el futuro de sus héroes un siglo después.',
-      b: { t: 'Marvel 2099', y: 'Tierra-928 · 1992', k: 'C', c: '#1d4ed8', w: 'Marvel 2099', desc: 'Nueva York en 2099, con Miguel O\'Hara como Spider-Man.', cc: [['Spider-Man 2099', 'Spider-Man 2099']] } },
-    { y: '1995', t: 'Age of Apocalypse', txt: 'Xavier muere antes de fundar los X-Men y Apocalipsis conquista el mundo.',
-      b: { t: 'Age of Apocalypse', y: 'Tierra-295 · 1995', k: 'C', c: '#7c2d12', w: 'Age of Apocalypse', desc: 'Magneto lidera a los X-Men contra el imperio de Apocalipsis.', cc: [['Apocalipsis', 'Apocalypse (character)'], ['Magneto', 'Magneto (Marvel Comics)']] } },
-    { y: '1998', t: 'MC2', txt: 'Una línea con la siguiente generación de héroes.',
-      b: { t: 'MC2', y: 'Tierra-982 · 1998', k: 'C', c: '#be185d', w: 'MC2', desc: 'May "Mayday" Parker, hija de Peter y MJ, es Spider-Girl.', cc: [['Spider-Girl', 'Mayday Parker']] } },
-    { y: '2000', t: 'Ultimate Marvel', txt: 'Marvel reinicia a sus héroes desde cero para lectores nuevos.',
-      b: { t: 'Ultimate Marvel', y: 'Tierra-1610 · 2000', k: 'C', c: '#d6336c', w: 'Ultimate Marvel', desc: 'Versión moderna del universo; aquí nace Miles Morales en 2011.', cc: [['Miles Morales', 'Miles Morales']] } },
-    { y: '2005', t: 'Marvel Zombies', txt: 'Un virus convierte a los héroes en zombis hambrientos.',
-      b: { t: 'Marvel Zombies', y: 'Tierra-2149 · 2005', k: 'C', c: '#4d7c0f', w: 'Marvel Zombies', desc: 'Los héroes infectados devoran el planeta (y a Galactus).' } },
-    { y: '2005', t: 'House of M', txt: 'La Bruja Escarlata reescribe la realidad: "No más mutantes".',
-      b: { t: 'House of M', y: 'Tierra-58163 · 2005', k: 'C', c: '#991b1b', w: 'House of M', desc: 'Mundo creado por Wanda donde los mutantes gobiernan bajo la Casa de Magnus.', cc: [['Bruja Escarlata', 'Scarlet Witch']] } },
-    { y: '2008', t: 'Old Man Logan', txt: 'Un futuro donde los villanos ganaron y se repartieron Estados Unidos.',
-      b: { t: 'Old Man Logan', y: 'Tierra-807128 · 2008', k: 'C', c: '#57534e', w: 'Old Man Logan', desc: 'Un Logan anciano cruza un país gobernado por villanos.', cc: [['Wolverine', 'Wolverine (character)']] } },
-    { y: '2009', t: 'Spider-Man Noir', txt: 'Spider-Man en la Gran Depresión, al estilo novela negra.',
-      b: { t: 'Spider-Man Noir', y: 'Tierra-90214 · 2009', k: 'C', c: '#27272a', w: 'Spider-Man Noir', desc: 'Nueva York en 1933, en blanco y negro.' } },
-    { y: '2014', t: 'Spider-Verse', txt: 'Los Spider-Men de todo el multiverso se unen contra los Herederos.',
-      b: { t: 'Spider-Gwen', y: 'Tierra-65 · 2014', k: 'C', c: '#ec4899', w: 'Spider-Gwen', desc: 'Gwen Stacy es la mordida por la araña; Peter Parker muere.', cc: [['Spider-Gwen', 'Spider-Gwen']] } },
-    { y: '2015', t: 'Secret Wars', txt: 'El multiverso se destruye y Doom forma el Mundo de Batalla. Al renacer, Miles Morales se queda en la Tierra-616.' },
-    { y: '2008–hoy', t: 'Manuales oficiales', txt: 'Marvel numera también sus películas y series: Tierra-199999 para el UCM, Tierra-10005 para los X-Men de Fox, Tierra-96283 para el Spider-Man de Raimi...' },
-    { y: '2024', t: 'Ultimate Universe', txt: 'El Creador construye un nuevo universo Ultimate.',
-      b: { t: 'Ultimate Universe', y: 'Tierra-6160 · 2024', k: 'C', c: '#be123c', w: 'Ultimate Spider-Man (2024 comic book)', desc: 'Un Peter Parker adulto, casado con MJ y con hijos, se vuelve Spider-Man.', cc: [['Spider-Man', 'Spider-Man']] } },
+    { y: '1961', t: 'Fantastic Four #1', txt: 'Nacen los Cuatro Fantásticos y con ellos la Era Marvel.', w: 'Fantastic Four (comic book)', cc: [['Mr. Fantástico', 'Mister Fantastic'], ['Mujer Invisible', 'Invisible Woman'], ['Antorcha Humana', 'Human Torch'], ['La Mole', 'Thing (Marvel Comics)']] },
+    { y: '1963', t: 'Avengers #1 y X-Men #1', txt: 'Se forman los Vengadores y Charles Xavier reúne a sus primeros X-Men.', w: 'Avengers (comics)', cc: [['Iron Man', 'Iron Man'], ['Thor', 'Thor (Marvel Comics)'], ['Hulk', 'Hulk'], ['Profesor X', 'Professor X']] },
+    { y: '1966', t: 'La Trilogía de Galactus', txt: 'Fantastic Four #48–50: Galactus llega a devorar la Tierra con su heraldo, Silver Surfer.', w: 'The Galactus Trilogy', cc: [['Galactus', 'Galactus'], ['Silver Surfer', 'Silver Surfer']] },
+    { y: '1973', t: 'La noche que murió Gwen Stacy', txt: 'Amazing Spider-Man #121–122: el Duende Verde mata a Gwen Stacy.', w: 'The Night Gwen Stacy Died', cc: [['Gwen Stacy', 'Gwen Stacy'], ['Duende Verde', 'Green Goblin']] },
+    { y: '1980', t: 'La Saga de Fénix Oscura', txt: 'Jean Grey es corrompida por la Fuerza Fénix y se sacrifica.', w: 'The Dark Phoenix Saga', cc: [['Jean Grey', 'Jean Grey']],
+      b: { c: '#9a7400', items: [
+        { t: 'Days of Future Past', y: 'Tierra-811 · 1981', k: 'C', w: 'Days of Future Past', desc: 'Futuro donde los Centinelas cazan mutantes; Kitty Pryde viaja al pasado para evitarlo.', cc: [['Kitty Pryde', 'Kitty Pryde'], ['Wolverine', 'Wolverine (character)']] } ] } },
+    { y: '1984', t: 'Secret Wars', txt: 'El Todopoderoso lleva a héroes y villanos al Mundo de Batalla para pelear.', w: 'Secret Wars', cc: [['El Todopoderoso', 'Beyonder'], ['Doctor Doom', 'Doctor Doom']],
+      b: { c: '#db2777', items: [
+        { t: 'Peter Porker, Spider-Ham', y: 'Tierra-8311 · 1983', k: 'C', w: 'Spider-Ham', desc: 'Un mundo de animales antropomórficos con su propio Spider-Man.', cc: [['Spider-Ham', 'Spider-Ham']] } ] } },
+    { y: '1991', t: 'El Guantelete del Infinito', txt: 'Thanos reúne las Gemas del Infinito y borra a la mitad del universo.', w: 'The Infinity Gauntlet', cc: [['Thanos', 'Thanos']],
+      b: { c: '#1d4ed8', items: [
+        { t: 'Marvel 2099', y: 'Tierra-928 · 1992', k: 'C', w: 'Marvel 2099', desc: 'Nueva York en 2099, con Miguel O\'Hara como Spider-Man.', cc: [['Spider-Man 2099', 'Spider-Man 2099']] } ] } },
+    { b: { c: '#7c2d12', items: [
+        { t: 'Age of Apocalypse', y: 'Tierra-295 · 1995', k: 'C', w: 'Age of Apocalypse', desc: 'Xavier muere antes de fundar los X-Men y Apocalipsis conquista el mundo.', cc: [['Apocalipsis', 'Apocalypse (character)'], ['Magneto', 'Magneto (Marvel Comics)']] } ] } },
+    { b: { c: '#be185d', items: [
+        { t: 'MC2', y: 'Tierra-982 · 1998', k: 'C', w: 'MC2', desc: 'May "Mayday" Parker, hija de Peter y MJ, es Spider-Girl.', cc: [['Spider-Girl', 'Mayday Parker']] } ] } },
+    { b: { c: '#d6336c', items: [
+        { t: 'Ultimate Spider-Man #1', y: 'Tierra-1610 · 2000', k: 'C', w: 'Ultimate Spider-Man', desc: 'El Universo Ultimate original: Marvel reinicia a sus héroes para lectores nuevos, empezando por un Peter Parker adolescente.', cc: [['Spider-Man', 'Spider-Man']] },
+        { t: 'The Ultimates', y: 'Tierra-1610 · 2002', k: 'C', w: 'The Ultimates', desc: 'La versión Ultimate de los Vengadores; su Nick Fury inspiró al de Samuel L. Jackson.', cc: [['Nick Fury', 'Nick Fury']] },
+        { t: 'Miles Morales', y: 'Tierra-1610 · 2011', k: 'C', w: 'Miles Morales', desc: 'Tras la muerte de Peter Parker, Miles Morales se convierte en el nuevo Spider-Man.', cc: [['Miles Morales', 'Miles Morales']] },
+        { t: 'Ultimate End', y: 'Tierra-1610 · 2015', k: 'C', w: 'Ultimate End', desc: 'El Universo Ultimate desaparece en Secret Wars; Miles llega a la Tierra-616.' } ] } },
+    { y: '2004', t: 'Vengadores Desunidos', txt: 'La Bruja Escarlata destruye a los Vengadores; nacen los Nuevos Vengadores.', w: 'Avengers Disassembled', cc: [['Bruja Escarlata', 'Scarlet Witch']] },
+    { y: '2005', t: 'House of M', txt: 'Wanda reescribe la realidad y al final dice: "No más mutantes".', w: 'House of M',
+      b: { c: '#991b1b', items: [
+        { t: 'House of M', y: 'Tierra-58163 · 2005', k: 'C', w: 'House of M', desc: 'La realidad alterada por Wanda, donde los mutantes gobiernan bajo la Casa de Magnus.', cc: [['Magneto', 'Magneto (Marvel Comics)']] } ] } },
+    { b: { c: '#4d7c0f', items: [
+        { t: 'Marvel Zombies', y: 'Tierra-2149 · 2005', k: 'C', w: 'Marvel Zombies', desc: 'Un virus convierte a los héroes en zombis que devoran el planeta.' } ] } },
+    { y: '2006', t: 'Los Illuminati', txt: 'Se revela que Iron Man, Mr. Fantástico, Doctor Strange, Xavier, Namor y Rayo Negro deciden el destino del mundo en secreto desde hace años.', w: 'Illuminati (comics)', cc: [['Iron Man', 'Iron Man'], ['Mr. Fantástico', 'Mister Fantastic'], ['Doctor Strange', 'Doctor Strange'], ['Profesor X', 'Professor X'], ['Namor', 'Namor'], ['Rayo Negro', 'Black Bolt']] },
+    { y: '2006', t: 'Civil War', txt: 'La Ley de Registro de Superhumanos enfrenta a Iron Man contra el Capitán América.', w: 'Civil War (comics)', cc: [['Iron Man', 'Iron Man'], ['Capitán América', 'Captain America'], ['Spider-Man', 'Spider-Man']] },
+    { y: '2007', t: 'World War Hulk', txt: 'Hulk vuelve del espacio para vengarse de los Illuminati, que lo exiliaron.', w: 'World War Hulk', cc: [['Hulk', 'Hulk']],
+      b: { c: '#57534e', items: [
+        { t: 'Old Man Logan', y: 'Tierra-807128 · 2008', k: 'C', w: 'Old Man Logan', desc: 'Los villanos ganaron y se repartieron Estados Unidos; un Logan anciano lo cruza.', cc: [['Wolverine', 'Wolverine (character)']] } ] } },
+    { y: '2008', t: 'Secret Invasion', txt: 'Los Skrulls llevaban años infiltrados haciéndose pasar por héroes.', w: 'Secret Invasion', cc: [['Skrull', 'Skrull']],
+      b: { c: '#27272a', items: [
+        { t: 'Spider-Man Noir', y: 'Tierra-90214 · 2009', k: 'C', w: 'Spider-Man Noir', desc: 'Spider-Man en la Nueva York de 1933, al estilo novela negra.' } ] } },
+    { y: '2010', t: 'Siege', txt: 'Norman Osborn ataca Asgard y termina el Reinado Oscuro.', w: 'Siege (comics)', cc: [['Norman Osborn', 'Norman Osborn']] },
+    { y: '2012', t: 'Vengadores vs. X-Men', txt: 'La Fuerza Fénix regresa y enfrenta a los dos equipos.', w: 'Avengers vs. X-Men', cc: [['Cíclope', 'Cyclops (Marvel Comics)']] },
+    { y: '2013', t: 'Las Incursiones', txt: 'Las Tierras chocan entre sí y los Illuminati destruyen mundos para salvar a la 616.', w: 'Infinity (comic book)', cc: [['Mr. Fantástico', 'Mister Fantastic'], ['Rayo Negro', 'Black Bolt']] },
+    { y: '2014', t: 'Spider-Verse', txt: 'Los Spider-Men de todo el multiverso se unen contra los Herederos.', w: 'Spider-Verse (comics)', cc: [['Spider-Man', 'Spider-Man']],
+      b: { c: '#ec4899', items: [
+        { t: 'Spider-Gwen', y: 'Tierra-65 · 2014', k: 'C', w: 'Spider-Gwen', desc: 'Gwen Stacy es la mordida por la araña y Peter Parker muere.', cc: [['Spider-Gwen', 'Spider-Gwen']] } ] } },
+    { y: '2015', t: 'Secret Wars', txt: 'Las incursiones destruyen el multiverso y Doom crea el Mundo de Batalla. Al renacer la realidad, Miles Morales se queda en la Tierra-616.', w: 'Secret Wars (2015 comic book)', cc: [['Doctor Doom', 'Doctor Doom'], ['Miles Morales', 'Miles Morales']] },
+    { y: '2016', t: 'Civil War II', txt: 'Un Inhumano que predice el futuro divide a Capitana Marvel e Iron Man.', w: 'Civil War II', cc: [['Capitana Marvel', 'Carol Danvers'], ['Iron Man', 'Iron Man']] },
+    { y: '2019', t: 'House of X / Powers of X', txt: 'Los mutantes fundan su nación en la isla viviente de Krakoa.', w: 'House of X and Powers of X', cc: [['Profesor X', 'Professor X'], ['Magneto', 'Magneto (Marvel Comics)']] },
+    { b: { c: '#be123c', items: [
+        { t: 'Ultimate Universe', y: 'Tierra-6160 · 2024', k: 'C', w: 'Ultimate Spider-Man (2024 comic book)', desc: 'El Creador construye un nuevo universo Ultimate, con un Peter Parker adulto que se vuelve Spider-Man.', cc: [['Spider-Man', 'Spider-Man']] } ] } },
   ],
 },
 

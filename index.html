@@ -52,23 +52,34 @@
   }
   .from-l { display: inline-block; margin-top: 4px; font-size: .72rem; font-weight: 700; color: #fff; background: var(--mv); border-radius: 4px; padding: 1px 6px; }
   .desc { margin: 6px 0 0; color: var(--mute); max-width: 420px; }
-  .ch.solo { width: 76px; }
+  .ch.solo { width: 96px; }
+  .ch.solo figcaption b { overflow-wrap: anywhere; }
 
   /* ---- Tierra-616 (cómics): main line with milestones; known Earths fork off as mini lines ---- */
   .intro { max-width: 760px; margin: 0 auto 32px; text-align: center; font-size: 1.05rem; color: #333; }
-  .comics { --m: 40%; position: relative; margin-bottom: 96px; }
-  .comics::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--m); width: 4px; margin-left: -2px; background: linear-gradient(#111 92%, transparent); }
-  .badge.b616 { display: inline-block; margin: 0; left: 40%; transform: translateX(-50%); background: #111; }
-  .fork { display: grid; grid-template-columns: var(--m) 1fr; align-items: start; }
-  .ev { position: relative; text-align: right; padding: 18px 30px 18px 0; }
-  .ev::after { content: ""; position: absolute; right: 0; top: 34px; width: 14px; height: 14px; transform: translate(50%, -50%); border-radius: 50%; background: #fff; border: 4px solid #111; z-index: 1; }
-  .ev .yc { font-size: 1.3rem; font-weight: 800; }
-  .ev h4 { margin: 2px 0 4px; font-size: 1.1rem; }
-  .ev p { margin: 0 0 0 auto; color: var(--mute); max-width: 460px; }
-  .br { position: relative; --x: 80px; --P: 120px; padding-top: 34px; }
-  .br::before { content: ""; position: absolute; left: -2px; top: 32px; width: calc(var(--x) + 4px); height: 44px; border: 4px solid var(--c); border-left: 0; border-bottom: 0; border-top-right-radius: 30px; }
-  .br .tl { margin-top: 42px; }
-  .br .tl::before { background: linear-gradient(var(--c) 70%, transparent); }
+  /* centered 616 line: event cover on the line, info on one side, a forking Earth on the other */
+  .comics { --P6: 130px; --g: 26px; --bx: 70px; position: relative; margin-bottom: 96px; }
+  .comics::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; background: linear-gradient(#111 94%, transparent); }
+  .badge.b616 { background: #111; }
+  .r6 { display: grid; grid-template-columns: 1fr var(--P6) 1fr; column-gap: var(--g); align-items: start; padding: 20px 0; }
+  .r6 > .mid { grid-column: 2; grid-row: 1; --P: var(--P6); --c: #111; }
+  .ev6 { grid-row: 1; }
+  .ev6.L { grid-column: 1; text-align: right; }
+  .ev6.R { grid-column: 3; }
+  .ev6 .yc { font-size: 1.4rem; font-weight: 800; }
+  .ev6 h4 { margin: 2px 0 6px; font-size: 1.2rem; }
+  .ev6 p { margin: 0; color: var(--mute); max-width: 460px; display: inline-block; }
+  .ev6.L .cast { justify-content: flex-end; }
+  .br { grid-row: 1; position: relative; --P: 110px; }
+  .br.R { grid-column: 3; }
+  .br.L { grid-column: 1; }
+  .br::before { content: ""; position: absolute; top: 40px; height: 44px; width: calc(var(--P6) / 2 + var(--g) + var(--bx) + 4px); border: 4px solid var(--c); border-bottom: 0; }
+  .br.R::before { left: calc(-1 * (var(--P6) / 2 + var(--g)) - 2px); border-left: 0; border-top-right-radius: 30px; }
+  .br.L::before { right: calc(-1 * (var(--P6) / 2 + var(--g)) - 2px); border-right: 0; border-top-left-radius: 30px; }
+  .br .tl { margin-top: 80px; }
+  .br.R .tl { --x: var(--bx); }
+  .br.L .tl { --x: calc(100% - var(--bx)); }
+  .br .tl::before { background: linear-gradient(var(--c) 75%, transparent); }
   .br .node { padding-top: 0; }
   .group { margin-bottom: 72px; }
   .group h3.g { text-align: center; font-size: 1.6rem; margin: 0 0 28px; }
@@ -127,13 +138,12 @@
     .branches::after, .elbow, .stub, .bh { display: none; }
     .yr { text-align: left; }
     .badge { margin: 0 0 12px; }
-    .comics { --m: 16px; }
-    .fork { grid-template-columns: 1fr; }
-    .ev { text-align: left; padding: 18px 0 6px 40px; }
-    .ev::after { right: auto; left: 0; transform: translate(-50%, -50%); }
-    .ev p { margin: 0; }
-    .br { margin-left: 16px; }
-    .badge.b616 { left: 0; transform: none; }
+    .comics { --P6: 110px; }
+    .comics::before, .br::before { display: none; }
+    .r6 { grid-template-columns: 1fr; row-gap: 12px; }
+    .r6 > * { grid-column: 1 !important; grid-row: auto !important; text-align: left !important; }
+    .ev6.L .cast { justify-content: flex-start; }
+    .br .tl { margin-top: 0; --x: calc(var(--P) / 2) !important; }
     .ch { width: 120px; }
     .ch img, .ch .ph { width: 58px; height: 78px; }
   }
@@ -190,10 +200,11 @@ const char = spec => {
     <figcaption><b>${name}</b>${actor || 'Sin acreditar'}${from ? `<br><span class="from-l">↔ ${from}</span>` : ''}</figcaption></figure>`;
 };
 // side: 'r' = info to the right of the poster, 'l' = to the left
+const poster = i => I[i.w || i.t] ? img(i.w || i.t, 'poster', 'Póster de ' + i.t) : `<div class="poster">${i.t}</div>`;
 // comic-only character (no actor): [name, Wikipedia article]
 const comicChar = ([name, w]) => `<figure class="ch solo"><div class="pics">${img(w, '', name)}</div><figcaption><b>${name}</b></figcaption></figure>`;
 const node = (i, side, tag = 'li', cls = '', style = '') => `<${tag} class="node ${side} ${cls}" style="${style}">
-  ${I[i.w || i.t] ? img(i.w || i.t, 'poster', 'Póster de ' + i.t) : `<div class="poster">${i.t}</div>`}
+  ${poster(i)}
   <div class="body">
     <h3>${i.t}</h3>
     <span class="when">${i.y} <span class="tag">· ${TIPO[i.k || 'P']}</span></span>
@@ -208,10 +219,16 @@ const lines = ls => ls.map(u =>
   `<div class="earth" style="--c:${u.c}"><h3 class="u">${u.earth}</h3><p>${u.name}</p>
    <ul class="tl">${u.items.map(i => node(i, 'r')).join('')}</ul></div>`).join('');
 document.getElementById('intro').innerHTML = DATA.comics.intro;
-document.getElementById('comics').innerHTML = DATA.comics.items.map(e => `<div class="fork">
-  <div class="ev"><span class="yc">${e.y}</span><h4>${e.t}</h4><p>${e.txt}</p></div>
-  ${e.b ? `<div class="br" style="--c:${e.b.c}"><ul class="tl">${node(e.b, 'r')}</ul></div>` : '<div></div>'}
-</div>`).join('');
+// 616 rows alternate: event info on one side, the forking Earth on the other
+document.getElementById('comics').innerHTML = DATA.comics.items.map((r, n) => {
+  const ev = n % 2 ? 'R' : 'L', br = r.t ? (ev === 'L' ? 'R' : 'L') : ev;
+  return `<div class="r6">
+  ${r.t ? `<div class="mid">${poster(r)}</div>
+  <div class="ev6 ${ev}"><span class="yc">${r.y}</span><h4>${r.t}</h4><p>${r.txt}</p>
+    ${r.cc ? `<div class="cast">${r.cc.map(comicChar).join('')}</div>` : ''}</div>` : ''}
+  ${r.b ? `<div class="br ${br}" style="--c:${r.b.c}"><ul class="tl">${r.b.items.map(i => node(i, br === 'R' ? 'r' : 'l')).join('')}</ul></div>` : ''}
+</div>`;
+}).join('');
 document.getElementById('groups').innerHTML = DATA.groups.map(g =>
   `<section class="group"><h3 class="g">${g.name}</h3><div class="pre">${lines(g.lines)}</div></section>`).join('');
 document.getElementById('semi').innerHTML = lines(DATA.semi);

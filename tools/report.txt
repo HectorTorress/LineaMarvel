@@ -49,6 +49,9 @@
    Arnim Zola -> Arnim Zola
    Aubrey Joseph -> Aubrey Joseph
    Aubrey Plaza -> Aubrey Plaza
+   Avengers (comics) -> Avengers (comics)
+   Avengers Disassembled -> Avengers Disassembled
+   Avengers vs. X-Men -> Avengers vs. X-Men
    Avengers: Age of Ultron -> Avengers: Age of Ultron
    Avengers: Doomsday -> Avengers: Doomsday
    Avengers: Endgame -> Avengers: Endgame
@@ -64,6 +67,7 @@
    Benedict Cumberbatch -> Benedict Cumberbatch
    Benedict Wong -> Benedict Wong
    Betty Ross -> Betty Ross
+   Beyonder -> Beyonder
    Bill Bixby -> Bill Bixby
    Bill Paxton -> Bill Paxton
    Bishop (Marvel Comics) -> Bishop (Marvel Comics)
@@ -125,6 +129,8 @@
    Christopher Eccleston -> Christopher Eccleston
    Chukwudi Iwuji -> Chukwudi Iwuji
    Ciarán Hinds -> Ciarán Hinds
+   Civil War (comics) -> Civil War (comics)
+   Civil War II -> Civil War II
    Clark Gregg -> Clark Gregg
    Cloak & Dagger season 1 -> Cloak & Dagger season 1
    Cloak & Dagger season 2 -> Cloak & Dagger season 2
@@ -223,6 +229,7 @@
    Famke Janssen -> Famke Janssen
    Fantastic Four (2005 film) -> Fantastic Four (2005 film)
    Fantastic Four (2015 film) -> Fantastic Four (2015 film)
+   Fantastic Four (comic book) -> Fantastic Four (comic book)
    Fantastic Four: Rise of the Silver Surfer -> Fantastic Four: Rise of the Silver Surfer
    Finn Jones -> Finn Jones
    Finola Hughes -> Finola Hughes
@@ -276,6 +283,7 @@
    Hood (Marvel Comics) -> The Hood (Marvel Comics)
    Hope Pym -> Hope Pym
    House of M -> House of M
+   House of X and Powers of X -> House of X and Powers of X
    Howard Stark -> Howard Stark
    Howard the Duck (film) -> Howard the Duck (film)
    Howard the Duck -> Howard the Duck
@@ -290,7 +298,9 @@
    Iceman (Marvel Comics) -> Iceman (Marvel Comics)
    Idris Elba -> Idris Elba
    Ikaris -> Ikaris
+   Illuminati (comics) -> Illuminati (comics)
    Iman Vellani -> Iman Vellani
+   Infinity (comic book) -> Infinity (comic book)
    Inhumans (TV series) -> Inhumans (TV series)
    Invisible Woman -> Invisible Woman
    Ioan Gruffudd -> Ioan Gruffudd
@@ -578,6 +588,9 @@
    Sebastian Shaw (character) -> Sebastian Shaw (character)
    Sebastian Stan -> Sebastian Stan
    Secret Invasion (miniseries) -> Secret Invasion (miniseries)
+   Secret Invasion -> Secret Invasion
+   Secret Wars (2015 comic book) -> Secret Wars (2015 comic book)
+   Secret Wars -> Secret Wars
    Sentry (Robert Reynolds) -> Sentry (Robert Reynolds)
    Serinda Swan -> Serinda Swan
    Sersi -> Sersi
@@ -591,6 +604,7 @@
    She-Hulk -> She-Hulk
    She-Hulk: Attorney at Law -> She-Hulk: Attorney at Law
    Shuri (character) -> Shuri (character)
+   Siege (comics) -> Siege (comics)
    Sigourney Weaver -> Sigourney Weaver
    Silver Surfer -> Silver Surfer
    Simone Missick -> Simone Missick
@@ -616,6 +630,7 @@
    Spider-Man: Into the Spider-Verse -> Spider-Man: Into the Spider-Verse
    Spider-Man: No Way Home -> Spider-Man: No Way Home
    Spider-Punk -> Spider-Punk
+   Spider-Verse (comics) -> Spider-Verse [búsqueda]
    Star-Lord -> Star-Lord
    Steel Serpent -> Steel Serpent
    Stefan Kapičić -> Stefan Kapičić
@@ -643,21 +658,26 @@
    The Amazing Spider-Man (film) -> The Amazing Spider-Man (film)
    The Amazing Spider-Man 2 -> The Amazing Spider-Man 2
    The Avengers (2012 film) -> The Avengers (2012 film)
+   The Dark Phoenix Saga -> The Dark Phoenix Saga
    The Death of the Incredible Hulk -> The Death of the Incredible Hulk
    The Defenders (miniseries) -> The Defenders (miniseries)
    The Falcon and the Winter Soldier -> The Falcon and the Winter Soldier
    The Fantastic Four (unreleased film) -> The Fantastic Four (unreleased film)
    The Fantastic Four: First Steps -> The Fantastic Four: First Steps
+   The Galactus Trilogy -> The Galactus Trilogy
    The Guardians of the Galaxy Holiday Special -> The Guardians of the Galaxy Holiday Special
    The Incredible Hulk (film) -> The Incredible Hulk (film)
    The Incredible Hulk Returns -> The Incredible Hulk Returns
+   The Infinity Gauntlet -> The Infinity Gauntlet
    The Marvels -> The Marvels
    The New Mutants (film) -> The New Mutants (film)
+   The Night Gwen Stacy Died -> The Night Gwen Stacy Died
    The Punisher (1989 film) -> The Punisher (1989 film)
    The Punisher (2004 film) -> The Punisher (2004 film)
    The Punisher season 1 -> The Punisher season 1
    The Punisher season 2 -> The Punisher season 2
    The Trial of the Incredible Hulk -> The Trial of the Incredible Hulk
+   The Ultimates -> Ultimates
    The Wolverine (film) -> The Wolverine (film)
    Thena -> Thena
    Thing (Marvel Comics) -> Thing (Marvel Comics)
@@ -690,8 +710,9 @@
    Typhoid Mary (character) -> Typhoid Mary (character)
    U.S. Agent -> U.S. Agent
    Uatu the Watcher -> Uatu
-   Ultimate Marvel -> Ultimate Marvel
+   Ultimate End -> Ultimate End
    Ultimate Spider-Man (2024 comic book) -> Ultimate Universe [búsqueda]
+   Ultimate Spider-Man -> Ultimate Spider-Man
    Ultron -> Ultron
    Ulysses Klaue -> Klaw (character)
    Valkyrie (Marvel Comics) -> Valkyrie (Marvel Comics)
@@ -728,6 +749,7 @@
    Wonder Man -> Wonder Man
    Wong (Marvel Comics) -> Wong (Marvel Comics)
    Woody Harrelson -> Woody Harrelson
+   World War Hulk -> World War Hulk
    Wyatt Russell -> Wyatt Russell
    X-23 -> X-23
    X-Men (film) -> X-Men (film)
