@@ -5,101 +5,102 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Línea del Tiempo Marvel</title>
 <style>
-  :root { --mcu: #e23636; --mv: #7c3aed; --ink: #1a1a1a; --mute: #6b6b6b; --off: 56px; --c: var(--mcu); }
+  :root { --mcu: #e23636; --mv: #7c3aed; --ink: #1a1a1a; --mute: #666; --c: var(--mcu);
+          --P: 170px;  /* poster width */
+          --G: 250px;  /* gap between the Earth line and the multiverse line */ }
   * { box-sizing: border-box; }
   body {
-    margin: 0; color: var(--ink); font: 15px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+    margin: 0; color: var(--ink); font: 16px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
     background: #fff;
     background-image: linear-gradient(#eee 1px, transparent 1px), linear-gradient(90deg, #eee 1px, transparent 1px);
     background-size: 24px 24px;
   }
-  main { max-width: 1500px; margin: 0 auto; padding: 48px 20px 96px; }
-  header { text-align: center; margin-bottom: 40px; }
-  h1 { font-size: 2.4rem; margin: 0; letter-spacing: -.02em; }
+  main { max-width: 1600px; margin: 0 auto; padding: 48px 24px 96px; }
+  header { text-align: center; margin-bottom: 48px; }
+  h1 { font-size: 2.8rem; margin: 0; letter-spacing: -.02em; }
   h1 span { color: var(--mcu); }
   header p { color: var(--mute); margin: .4rem 0 0; }
-  h2 { text-align: center; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; color: var(--mute); margin: 0 0 20px; }
+  h2 { text-align: center; font-size: .85rem; letter-spacing: .15em; text-transform: uppercase; color: var(--mute); margin: 0 0 24px; }
 
-  /* ---- lines & dots ---- */
-  .tl { list-style: none; margin: 0; padding: 0; position: relative; --c: var(--mcu); }
-  .tl::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1.5px; background: var(--c); }
-  .node { position: relative; padding: 7px 0; }
-  .node::before {
-    content: ""; position: absolute; left: var(--x); top: 26px; width: 13px; height: 13px; z-index: 1;
-    transform: translate(-50%, -50%); border-radius: 50%; background: #fff; border: 3px solid var(--c);
+  /* ---- line: the poster sits on it, the line enters at its top and leaves at its bottom ---- */
+  .tl { list-style: none; margin: 0; padding: 0; position: relative; }
+  .tl::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--x); width: 4px; margin-left: -2px; background: var(--c); }
+  .node { display: flex; align-items: flex-start; gap: 22px; padding: 22px 0; }
+  .r { padding-left: calc(var(--x) - var(--P) / 2); }
+  .l { flex-direction: row-reverse; text-align: right; padding-right: calc(100% - var(--x) - var(--P) / 2); }
+  .poster {
+    width: var(--P); aspect-ratio: 2 / 3; object-fit: cover; flex: none; position: relative; z-index: 1;
+    border: 4px solid var(--c); border-radius: 8px; background: #f4f4f4; box-shadow: 0 6px 18px rgba(0,0,0,.15);
   }
-  .right .node { padding-left: calc(var(--x) + 16px); }
-  .alt { --x: 50%; }
-  .alt .node:nth-child(odd)  { padding-right: calc(50% + 18px); text-align: right; }
-  .alt .node:nth-child(even) { padding-left: calc(50% + 18px); }
+  div.poster { display: grid; place-items: center; padding: 10px; text-align: center; font-weight: 700; color: var(--mute); border-style: dashed; }
 
-  /* ---- card: poster | title, meta, cast ---- */
-  .card {
-    display: inline-flex; gap: 12px; text-align: left; max-width: 100%;
-    background: #fff; border: 1px solid #e3e3e3; border-top: 3px solid var(--c);
-    border-radius: 8px; padding: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.06);
-  }
-  .poster { width: 72px; height: 108px; object-fit: cover; border-radius: 4px; flex: none; background: #f2f2f2; }
-  .card b.t { display: block; font-size: .95rem; }
-  .card small { color: var(--mute); font-size: .78rem; }
-  .tag { font-weight: 600; text-transform: uppercase; letter-spacing: .05em; font-size: .68rem; }
-  .x { display: inline-block; margin-top: 3px; font-size: .72rem; color: var(--mv); background: #f3edff; border-radius: 4px; padding: 1px 6px; }
-  .cast { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .ch { margin: 0; width: 90px; }
-  .ch div { display: flex; gap: 2px; }
-  .ch img, .ch .ph { width: 44px; height: 58px; object-fit: cover; object-position: top; border-radius: 4px; background: #f0f0f0; display: block; }
-  .ch figcaption { font-size: .66rem; line-height: 1.2; color: var(--mute); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ch figcaption b { display: block; color: var(--ink); font-size: .7rem; overflow: hidden; text-overflow: ellipsis; }
+  /* info (top) + personajes (below), to the side of the poster */
+  .body { min-width: 0; }
+  .body h3 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
+  .when { display: block; font-size: 1.15rem; font-weight: 700; color: var(--c); margin-top: 4px; }
+  .tag { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
+  .x { display: inline-block; margin-top: 6px; font-size: .8rem; color: var(--mv); background: #f3edff; border-radius: 4px; padding: 2px 8px; }
+  .cast { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; }
+  .l .cast { justify-content: flex-end; }
+  .ch { margin: 0; width: 150px; text-align: left; }
+  .ch div { display: flex; gap: 4px; }
+  .ch img, .ch .ph { width: 73px; height: 98px; object-fit: cover; object-position: top; border-radius: 6px; background: #eee; display: block; }
+  .ch figcaption { font-size: .78rem; line-height: 1.25; color: var(--mute); margin-top: 5px; }
+  .ch figcaption b { display: block; color: var(--ink); font-size: .85rem; }
 
-  /* ---- outside-MCU universes: small parallel lines ---- */
-  .pre { display: flex; flex-wrap: wrap; gap: 32px 24px; justify-content: center; margin-bottom: 64px; }
-  .earth { width: 330px; }
-  .earth h3 { margin: 0 0 2px; font-size: .95rem; color: var(--c); }
-  .earth p { margin: 0 0 10px; font-size: .8rem; color: var(--mute); }
-  .earth .tl { --x: 7px; }
-  .earth .poster { width: 58px; height: 87px; }
+  /* ---- universes outside the MCU ---- */
+  .pre { display: flex; flex-wrap: wrap; gap: 48px 32px; justify-content: center; margin-bottom: 72px; }
+  .earth { width: 500px; --P: 130px; --x: calc(var(--P) / 2); }
+  .earth h3.u { margin: 0; font-size: 1.15rem; color: var(--c); }
+  .earth p { margin: 0 0 8px; font-size: .85rem; color: var(--mute); }
 
   /* ---- MCU ---- */
+  .alt { --x: 50%; }
   .badge {
     display: block; width: max-content; margin: 0 auto; position: relative; z-index: 2;
-    background: var(--mcu); color: #fff; font-weight: 700; padding: 6px 14px; border-radius: 999px; font-size: .85rem;
+    background: var(--mcu); color: #fff; font-weight: 700; padding: 8px 16px; border-radius: 999px;
   }
   .badge.mv { background: var(--mv); }
-  .stub { height: 24px; width: 3px; background: var(--mcu); margin: 0 auto; }
+  .stub { height: 28px; width: 4px; background: var(--mcu); margin: 0 auto; }
 
-  /* post-Endgame: one shared time axis, rows by release month */
-  .branches { display: grid; grid-template-columns: 1fr 1fr; position: relative; }
-  .branches::before, .branches::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; }
+  /* post-Endgame: both branches share rows ordered by in-story date */
+  .branches { display: grid; position: relative; }
+  .branches::before, .branches::after { content: ""; position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; }
   .branches::before { left: 50%; background: var(--mcu); }
-  .branches::after { left: calc(50% + var(--off)); background: var(--mv); }
-  .bh { grid-row: 1; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 700; padding: 10px 0; }
-  .bh.s1 { text-align: right; padding-right: 18px; color: var(--mcu); }
-  .bh.s2 { padding-left: calc(var(--off) + 18px); color: var(--mv); }
-  .s1 { grid-column: 1; --x: 100%; padding-right: 18px; text-align: right; }
-  .s2 { grid-column: 2; --x: var(--off); --c: var(--mv); padding-left: calc(var(--off) + 18px); }
-  .yr { grid-column: 1 / -1; text-align: center; padding: 14px 0 6px; position: relative; z-index: 2; }
-  .yr span { background: var(--ink); color: #fff; font-weight: 700; font-size: .75rem; padding: 3px 10px; border-radius: 999px; }
+  .branches::after { left: calc(50% + var(--G)); background: var(--mv); }
+  .branches > * { grid-column: 1; }
+  .s1 { --x: 50%; }
+  .s2 { --x: calc(50% + var(--G)); --c: var(--mv); }
+  .bh { grid-row: 1; font-size: .85rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 700; padding: 12px 0; }
+  .bh.s1 { text-align: right; padding-right: calc(50% + 16px); color: var(--mcu); }
+  .bh.s2 { padding-left: calc(50% + var(--G) + 16px); color: var(--mv); }
+  .yr { text-align: center; padding: 18px 0 0; position: relative; z-index: 2; }
+  .yr span { background: var(--ink); color: #fff; font-weight: 700; font-size: .85rem; padding: 4px 12px; border-radius: 999px; }
 
-  .elbow { position: relative; height: var(--off); }
-  .elbow::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--mcu); }
+  .elbow { position: relative; height: 64px; }
+  .elbow::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: var(--mcu); }
   .elbow::after {
-    content: ""; position: absolute; left: 50%; top: 0; height: 100%; width: calc(var(--off) + 3px); margin-left: -1.5px;
-    border: 3px solid var(--mv); border-left: 0;
+    content: ""; position: absolute; left: 50%; top: 0; height: 100%; width: calc(var(--G) + 4px); margin-left: -2px;
+    border: 4px solid var(--mv); border-left: 0;
   }
-  .split::after { border-bottom: 0; border-top-right-radius: var(--off); }
-  .merge::after { border-top: 0; border-bottom-right-radius: var(--off); }
+  .split::after { border-bottom: 0; border-top-right-radius: 64px; }
+  .merge::after { border-top: 0; border-bottom-right-radius: 64px; }
 
-  footer { text-align: center; color: var(--mute); font-size: .78rem; margin-top: 48px; }
+  footer { text-align: center; color: var(--mute); font-size: .8rem; margin-top: 56px; }
 
-  @media (max-width: 860px) {
-    .alt, .s1, .s2 { --x: 10px; }
-    .alt .node:nth-child(n), .s1, .s2 { padding: 7px 0 7px 28px; text-align: left; grid-column: 1; grid-row: auto !important; }
-    .branches { grid-template-columns: 1fr; }
-    .branches::before { left: 10px; }
+  @media (max-width: 900px) {
+    :root { --P: 110px; }
+    .earth { --P: 110px; }
+    .alt, .s1, .s2 { --x: calc(var(--P) / 2); }
+    .l { flex-direction: row; text-align: left; padding: 22px 0 22px calc(var(--x) - var(--P) / 2); }
+    .l .cast { justify-content: flex-start; }
+    .branches > * { grid-row: auto !important; }
+    .branches::before { left: calc(var(--P) / 2); }
     .branches::after, .elbow, .stub, .bh { display: none; }
     .yr { text-align: left; }
     .badge { margin: 0 0 12px; }
-    .poster { width: 56px; height: 84px; }
+    .ch { width: 120px; }
+    .ch img, .ch .ph { width: 58px; height: 78px; }
   }
 </style>
 </head>
@@ -107,15 +108,14 @@
 <main>
   <header>
     <h1>Línea del Tiempo <span>Marvel</span></h1>
-    <p>Películas y series en orden cronológico, separadas por universo</p>
+    <p>Películas y series en orden cronológico dentro de la historia, separadas por universo. "~" = año aproximado.</p>
   </header>
 
-  <h2>Fuera del UCM · orden de estreno</h2>
+  <h2>Universos fuera del UCM</h2>
   <section class="pre" id="pre"></section>
 
   <span class="badge">Tierra-616 · Universo Cinematográfico de Marvel</span>
   <div class="stub"></div>
-  <h2 style="margin-top:12px">Orden cronológico dentro de la historia</h2>
   <ul class="tl alt" id="mcu"></ul>
 
   <div class="elbow split"></div>
@@ -133,36 +133,39 @@
 <script>
 const { chars: C } = DATA, I = window.IMG || {};
 const TIPO = { P: 'Película', S: 'Serie', E: 'Especial' };
-const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-const when = i => i.r ?? `${MES[+i.d.slice(5) - 1]} ${i.d.slice(0, 4)}`;
 const img = (key, cls, alt) => I[key] ? `<img class="${cls}" src="${I[key]}" alt="${alt}" loading="lazy">` : `<span class="${cls} ph"></span>`;
 
 const char = id => {
   const [name, actor, comic, actorWiki] = C[id];
-  return `<figure class="ch" title="${name} — ${actor}"><div>${img(actorWiki || actor, '', actor)}${img(comic, '', name + ' (cómic)')}</div>
+  return `<figure class="ch"><div>${img(actorWiki || actor, '', actor)}${img(comic, '', name + ' (cómic)')}</div>
     <figcaption><b>${name}</b>${actor}</figcaption></figure>`;
 };
-const card = i => `<div class="card">
-  ${I[i.w || i.t] ? img(i.w || i.t, 'poster', 'Póster de ' + i.t) : ''}
-  <div><b class="t">${i.t}</b><small>${i.y ? i.y + ' · estreno ' : ''}${when(i)} · <span class="tag">${TIPO[i.k || 'P']}</span></small>
-    ${i.x ? `<br><span class="x">↔ ${i.x}</span>` : ''}
-    ${i.ch ? `<div class="cast">${i.ch.map(char).join('')}</div>` : ''}</div>
-</div>`;
-const nodes = items => items.map(i => `<li class="node">${card(i)}</li>`).join('');
+// side: 'r' = info to the right of the poster, 'l' = to the left
+const node = (i, side, tag = 'li', cls = '', style = '') => `<${tag} class="node ${side} ${cls}" style="${style}">
+  ${I[i.w || i.t] ? img(i.w || i.t, 'poster', 'Póster de ' + i.t) : `<div class="poster">${i.t}</div>`}
+  <div class="body">
+    <h3>${i.t}</h3>
+    <span class="when">${i.y} <span class="tag">· ${TIPO[i.k || 'P']}</span></span>
+    ${i.x ? `<span class="x">↔ ${i.x}</span>` : ''}
+    ${i.ch ? `<div class="cast">${i.ch.map(char).join('')}</div>` : ''}
+  </div>
+</${tag}>`;
+const alt = items => items.map((i, n) => node(i, n % 2 ? 'r' : 'l')).join('');
 
 document.getElementById('pre').innerHTML = DATA.pre.map(u =>
-  `<div class="earth" style="--c:${u.c}"><h3>${u.earth}</h3><p>${u.name}</p><ul class="tl right">${nodes(u.items)}</ul></div>`).join('');
-document.getElementById('mcu').innerHTML = nodes(DATA.mcu);
-document.getElementById('end').innerHTML = nodes(DATA.end);
+  `<div class="earth" style="--c:${u.c}"><h3 class="u">${u.earth}</h3><p>${u.name}</p>
+   <ul class="tl">${u.items.map(i => node(i, 'r')).join('')}</ul></div>`).join('');
+document.getElementById('mcu').innerHTML = alt(DATA.mcu);
+document.getElementById('end').innerHTML = alt(DATA.end);
 
-// Both branches share rows: same month on opposite sides -> same height; a year label when the year changes.
+// Both branches share rows: same in-story month on opposite lines -> same height; a year label when the year changes.
 const all = [...DATA.earth.map(i => ({ i, s: 1 })), ...DATA.multi.map(i => ({ i, s: 2 }))].sort((a, b) => a.i.d.localeCompare(b.i.d));
 let html = '<div class="bh s1">Línea principal · Tierra</div><div class="bh s2">Multiverso</div>', row = 1, year, month, used;
 for (const { i, s } of all) {
   if (i.d.slice(0, 4) !== year) { year = i.d.slice(0, 4); html += `<div class="yr" style="grid-row:${++row}"><span>${year}</span></div>`; month = null; }
   if (i.d !== month || used.has(s)) { row++; month = i.d; used = new Set(); }
   used.add(s);
-  html += `<div class="node s${s}" style="grid-row:${row}">${card(i)}</div>`;
+  html += node(i, s === 1 ? 'l' : 'r', 'div', 's' + s, 'grid-row:' + row);
 }
 document.getElementById('branches').innerHTML = html;
 </script>
