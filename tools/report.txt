@@ -757,6 +757,7 @@
    Wyatt Russell -> Wyatt Russell
    X-23 -> X-23
    X-Men (film) -> X-Men (film)
+   X-Men -> X-Men
    X-Men Origins: Wolverine -> X-Men Origins: Wolverine
    X-Men: Apocalypse -> X-Men: Apocalypse
    X-Men: Days of Future Past -> X-Men: Days of Future Past

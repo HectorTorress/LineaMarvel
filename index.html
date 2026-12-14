@@ -143,7 +143,12 @@
   .media .pol img, .media .pol:first-child img { width: auto; height: auto; aspect-ratio: auto; max-width: 300px; max-height: 260px; }
   .media .pol figcaption, .media .pol:first-child figcaption { width: auto; }
   .media .pol iframe { display: block; width: 360px; aspect-ratio: 16 / 9; border: 0; background: #000; }
-  .media .pol iframe.tt, .sl .media .pol iframe.tt { width: auto; height: 520px; max-height: 70dvh; aspect-ratio: 9 / 16; }
+  /* TikTok player: 325 px is its minimum width (any narrower and it scrolls sideways); only the height may shrink */
+  .media .pol .tt, .sl .media .pol .tt { display: block; position: relative; width: 325px; height: 578px; aspect-ratio: auto; border: 0; background: #000; }
+  /* until clicked a TikTok is a card: TikTok throttles a page that loads many players at once ("Unable to load player") */
+  a.tt::before { content: "TikTok"; position: absolute; top: 14px; left: 16px; color: #fff; font: 700 1rem system-ui, sans-serif; }
+  a.tt::after { content: "▶"; position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; width: 72px; height: 72px; border-radius: 50%;
+                background: #fe2c55; color: #fff; font: 28px/72px system-ui, sans-serif; text-align: center; text-indent: 4px; }
   .yt { display: block; position: relative; cursor: pointer; }
   .media .pol .yt img { width: 360px; max-width: none; max-height: none; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
   .yt::after { content: "▶"; position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; width: 68px; height: 48px; border-radius: 12px;
@@ -179,7 +184,7 @@
   .stub { height: 28px; width: 4px; background: var(--mcu); margin: 0 auto; }
 
   /* post-Endgame: both branches share rows ordered by in-story date */
-  .branches { display: grid; position: relative; }
+  .branches { display: grid; grid-template-columns: minmax(0, 1fr); position: relative; }  /* a wide media row must not widen the column off the lines */
   .branches::before, .branches::after { content: ""; position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; }
   .branches::before { left: 50%; background: var(--mcu); }
   .branches::after { left: calc(50% + var(--G)); background: var(--mv); }
@@ -255,7 +260,7 @@
   .sl .media .pol { margin: 0; }
   .sl .media .pol iframe, .sl .media .pol .yt img { width: min(30vw, 440px); }
   .sl .media .pol img { max-width: min(30vw, 440px); max-height: 38dvh; }
-  .sl .media .pol iframe.tt { max-height: calc(100dvh - 190px); }  /* a TikTok fits the slide whole: padding, frame and caption */
+  .sl .media .pol .tt { height: min(578px, calc(100dvh - 190px)); }  /* a TikTok fits the slide whole: padding, frame and caption */
   .sl.fork, .sl.fin { display: block; padding: 0; }
   .sl .poster.wide { width: calc(var(--P) * 1.3); }
   .fx { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -277,7 +282,7 @@
     .sl .media .pol iframe, .sl .media .pol .yt img { width: calc(100vw - 48px); }
     .sl .media .pol img { max-width: calc(100vw - 48px); max-height: 28dvh; }
     .sl .pile.media { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
-    .sl .media .pol iframe.tt { height: 45dvh; }
+    .sl .media .pol .tt { height: 45dvh; }
   }
 
 </style>
@@ -360,8 +365,7 @@ const comicChar = ([name, w]) => `<figure class="ch solo"><div class="pics">${im
 let pn = 0;
 // a YouTube or TikTok link becomes an embedded player, anything else an image
 const pol = (cap, src, yt = src.match(/youtube\.com\/watch\?v=([\w-]+)/)?.[1], tt = src.match(/tiktok\.com\/.*video\/(\d+)/)?.[1]) => (pn++, `<figure class="pol" style="--r:${(pn * 47) % 13 - 6}deg;--dy:${(pn * 29) % 3 * 8}px">
-  ${tt ? `<iframe class="tt" src="https://www.tiktok.com/player/v1/${tt}?description=1" title="${cap}" loading="lazy"
-      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+  ${tt ? `<a class="tt" href="${src}" data-tt="${tt}" target="_blank" rel="noopener" title="${cap}" aria-label="Reproducir TikTok: ${cap}"></a>`  // player loads on click (see ttPlay)
   : yt && location.protocol === 'file:'  // YouTube refuses embeds without a referrer (error 153): link out instead
     ? `<a class="yt" href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener" title="Ver en YouTube"><img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="${cap}" loading="lazy"></a>`
   : yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="${cap}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
@@ -652,6 +656,10 @@ const closeShow = () => {
   document.addEventListener('load', re, true);
   vp.addEventListener('pointerdown', stop, { once: true }); setTimeout(stop, 2500);
 };
+// ttPlay: a TikTok card becomes the real player only when clicked, on the canvas and in the slides
+document.addEventListener('click', e => { const a = e.target.closest('a[data-tt]'); if (!a) return; e.preventDefault();
+  a.outerHTML = `<iframe class="tt" src="https://www.tiktok.com/player/v1/${a.dataset.tt}?description=1&autoplay=1" title="${a.title}"
+    allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; });
 show.onclick = e => { if (e.target.closest('.sbar button')) closeShow();
   const d = e.target.closest('.rail button'); if (d) show.querySelectorAll('.sl')[[...d.parentElement.children].indexOf(d)].scrollIntoView(); const b = e.target.closest('[data-pick]'); if (b) choose(+b.dataset.pick); };
 
