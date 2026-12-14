@@ -5,90 +5,101 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Línea del Tiempo Marvel</title>
 <style>
-  :root { --mcu: #e23636; --mv: #7c3aed; --ink: #1a1a1a; --mute: #6b6b6b; --x: 50%; }
+  :root { --mcu: #e23636; --mv: #7c3aed; --ink: #1a1a1a; --mute: #6b6b6b; --off: 56px; --c: var(--mcu); }
   * { box-sizing: border-box; }
   body {
-    margin: 0; color: var(--ink); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    margin: 0; color: var(--ink); font: 15px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
     background: #fff;
-    background-image:
-      linear-gradient(#eee 1px, transparent 1px),
-      linear-gradient(90deg, #eee 1px, transparent 1px);
+    background-image: linear-gradient(#eee 1px, transparent 1px), linear-gradient(90deg, #eee 1px, transparent 1px);
     background-size: 24px 24px;
   }
-  main { max-width: 1100px; margin: 0 auto; padding: 48px 20px 96px; }
+  main { max-width: 1500px; margin: 0 auto; padding: 48px 20px 96px; }
   header { text-align: center; margin-bottom: 40px; }
   h1 { font-size: 2.4rem; margin: 0; letter-spacing: -.02em; }
   h1 span { color: var(--mcu); }
   header p { color: var(--mute); margin: .4rem 0 0; }
   h2 { text-align: center; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; color: var(--mute); margin: 0 0 20px; }
 
-  /* ---- timeline primitives ---- */
+  /* ---- lines & dots ---- */
   .tl { list-style: none; margin: 0; padding: 0; position: relative; --c: var(--mcu); }
   .tl::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1.5px; background: var(--c); }
-  .tl li { position: relative; padding: 6px 0; }
-  .tl li::before {
-    content: ""; position: absolute; left: var(--x); top: 22px; width: 13px; height: 13px;
+  .node { position: relative; padding: 7px 0; }
+  .node::before {
+    content: ""; position: absolute; left: var(--x); top: 26px; width: 13px; height: 13px; z-index: 1;
     transform: translate(-50%, -50%); border-radius: 50%; background: #fff; border: 3px solid var(--c);
   }
-  .right li { padding-left: calc(var(--x) + 16px); }
-  .left  { --x: 100%; }
-  .left li { padding-right: 16px; text-align: right; }
-  .alt li:nth-child(odd)  { padding-right: calc(50% + 18px); text-align: right; }
-  .alt li:nth-child(even) { padding-left: calc(50% + 18px); }
+  .right .node { padding-left: calc(var(--x) + 16px); }
+  .alt { --x: 50%; }
+  .alt .node:nth-child(odd)  { padding-right: calc(50% + 18px); text-align: right; }
+  .alt .node:nth-child(even) { padding-left: calc(50% + 18px); }
 
+  /* ---- card: poster | title, meta, cast ---- */
   .card {
-    display: inline-flex; gap: 10px; align-items: center; text-align: left;
-    background: #fff; border: 1px solid #e3e3e3; border-left: 3px solid var(--c);
-    border-radius: 8px; padding: 8px 12px; box-shadow: 0 1px 2px rgba(0,0,0,.05); max-width: 100%;
+    display: inline-flex; gap: 12px; text-align: left; max-width: 100%;
+    background: #fff; border: 1px solid #e3e3e3; border-top: 3px solid var(--c);
+    border-radius: 8px; padding: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.06);
   }
-  .left .card, .alt li:nth-child(odd) .card { border-left-width: 1px; border-right: 3px solid var(--c); }
-  .card img { width: 46px; height: 68px; object-fit: cover; border-radius: 4px; flex: none; }
-  .card b { display: block; font-size: .95rem; }
-  .card small { color: var(--mute); }
-  .tag { font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  .poster { width: 72px; height: 108px; object-fit: cover; border-radius: 4px; flex: none; background: #f2f2f2; }
+  .card b.t { display: block; font-size: .95rem; }
+  .card small { color: var(--mute); font-size: .78rem; }
+  .tag { font-weight: 600; text-transform: uppercase; letter-spacing: .05em; font-size: .68rem; }
   .x { display: inline-block; margin-top: 3px; font-size: .72rem; color: var(--mv); background: #f3edff; border-radius: 4px; padding: 1px 6px; }
+  .cast { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .ch { margin: 0; width: 90px; }
+  .ch div { display: flex; gap: 2px; }
+  .ch img, .ch .ph { width: 44px; height: 58px; object-fit: cover; object-position: top; border-radius: 4px; background: #f0f0f0; display: block; }
+  .ch figcaption { font-size: .66rem; line-height: 1.2; color: var(--mute); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ch figcaption b { display: block; color: var(--ink); font-size: .7rem; overflow: hidden; text-overflow: ellipsis; }
 
-  /* ---- pre-MCU: small parallel lines ---- */
-  .pre { display: flex; flex-wrap: wrap; gap: 28px 20px; justify-content: center; margin-bottom: 64px; }
-  .earth { width: 240px; }
+  /* ---- outside-MCU universes: small parallel lines ---- */
+  .pre { display: flex; flex-wrap: wrap; gap: 32px 24px; justify-content: center; margin-bottom: 64px; }
+  .earth { width: 330px; }
   .earth h3 { margin: 0 0 2px; font-size: .95rem; color: var(--c); }
   .earth p { margin: 0 0 10px; font-size: .8rem; color: var(--mute); }
   .earth .tl { --x: 7px; }
-  .earth .card { padding: 6px 10px; }
-  .earth .card b { font-size: .85rem; }
+  .earth .poster { width: 58px; height: 87px; }
 
   /* ---- MCU ---- */
   .badge {
-    display: block; width: max-content; margin: 0 auto; position: relative; z-index: 1;
+    display: block; width: max-content; margin: 0 auto; position: relative; z-index: 2;
     background: var(--mcu); color: #fff; font-weight: 700; padding: 6px 14px; border-radius: 999px; font-size: .85rem;
   }
   .badge.mv { background: var(--mv); }
   .stub { height: 24px; width: 3px; background: var(--mcu); margin: 0 auto; }
-  .branches { display: grid; grid-template-columns: 1fr 1fr; }
-  .branches .right { --x: 56px; --c: var(--mv); }
-  .branches h2 { margin: 12px 0; }
-  .branches > div:first-child h2 { text-align: right; padding-right: 16px; }
-  .branches > div:last-child h2 { text-align: left; padding-left: 72px; color: var(--mv); }
-  /* split / merge elbows: center line -> multiverse line at 50% + 56px */
-  .elbow { position: relative; height: 56px; }
+
+  /* post-Endgame: one shared time axis, rows by release month */
+  .branches { display: grid; grid-template-columns: 1fr 1fr; position: relative; }
+  .branches::before, .branches::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; }
+  .branches::before { left: 50%; background: var(--mcu); }
+  .branches::after { left: calc(50% + var(--off)); background: var(--mv); }
+  .bh { grid-row: 1; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 700; padding: 10px 0; }
+  .bh.s1 { text-align: right; padding-right: 18px; color: var(--mcu); }
+  .bh.s2 { padding-left: calc(var(--off) + 18px); color: var(--mv); }
+  .s1 { grid-column: 1; --x: 100%; padding-right: 18px; text-align: right; }
+  .s2 { grid-column: 2; --x: var(--off); --c: var(--mv); padding-left: calc(var(--off) + 18px); }
+  .yr { grid-column: 1 / -1; text-align: center; padding: 14px 0 6px; position: relative; z-index: 2; }
+  .yr span { background: var(--ink); color: #fff; font-weight: 700; font-size: .75rem; padding: 3px 10px; border-radius: 999px; }
+
+  .elbow { position: relative; height: var(--off); }
   .elbow::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--mcu); }
   .elbow::after {
-    content: ""; position: absolute; left: 50%; top: 0; height: 100%; width: calc(56px + 3px); margin-left: -1.5px;
+    content: ""; position: absolute; left: 50%; top: 0; height: 100%; width: calc(var(--off) + 3px); margin-left: -1.5px;
     border: 3px solid var(--mv); border-left: 0;
   }
-  .split::after { border-bottom: 0; border-top-right-radius: 56px; }
-  .merge::after { border-top: 0; border-bottom-right-radius: 56px; }
+  .split::after { border-bottom: 0; border-top-right-radius: var(--off); }
+  .merge::after { border-top: 0; border-bottom-right-radius: var(--off); }
 
-  footer { text-align: center; color: var(--mute); font-size: .8rem; margin-top: 48px; }
+  footer { text-align: center; color: var(--mute); font-size: .78rem; margin-top: 48px; }
 
-  @media (max-width: 760px) {
-    .alt, .branches .right, .left { --x: 10px; }
-    .alt li:nth-child(n), .left li { padding: 6px 0 6px 28px; text-align: left; }
-    .left .card, .alt li:nth-child(odd) .card { border-left-width: 3px; border-right-width: 1px; }
-    .branches { grid-template-columns: 1fr; gap: 32px; }
-    .branches h2, .branches > div h2 { text-align: left !important; padding: 0 0 0 28px !important; }
-    .elbow, .stub { display: none; }
+  @media (max-width: 860px) {
+    .alt, .s1, .s2 { --x: 10px; }
+    .alt .node:nth-child(n), .s1, .s2 { padding: 7px 0 7px 28px; text-align: left; grid-column: 1; grid-row: auto !important; }
+    .branches { grid-template-columns: 1fr; }
+    .branches::before { left: 10px; }
+    .branches::after, .elbow, .stub, .bh { display: none; }
+    .yr { text-align: left; }
     .badge { margin: 0 0 12px; }
+    .poster { width: 56px; height: 84px; }
   }
 </style>
 </head>
@@ -99,7 +110,7 @@
     <p>Películas y series en orden cronológico, separadas por universo</p>
   </header>
 
-  <h2>Antes y fuera del UCM · orden de estreno</h2>
+  <h2>Fuera del UCM · orden de estreno</h2>
   <section class="pre" id="pre"></section>
 
   <span class="badge">Tierra-616 · Universo Cinematográfico de Marvel</span>
@@ -108,126 +119,52 @@
   <ul class="tl alt" id="mcu"></ul>
 
   <div class="elbow split"></div>
-  <section class="branches">
-    <div><h2>Línea principal · Tierra</h2><ul class="tl left" id="earth"></ul></div>
-    <div><h2>Multiverso</h2><ul class="tl right" id="multi"></ul></div>
-  </section>
+  <section class="branches" id="branches"></section>
   <div class="elbow merge"></div>
   <span class="badge mv">Convergencia multiversal</span>
   <div class="stub"></div>
   <ul class="tl alt" id="end"></ul>
 
-  <footer>Pósters: coloca <code>img/&lt;slug&gt;.jpg</code> (ej. <code>img/iron-man.jpg</code>) y aparecen solos.</footer>
+  <footer>Imágenes: Wikipedia (pósters y arte de cómic © Marvel / sus estudios; fotos de actores vía Wikimedia Commons). Proyecto de fans sin fines de lucro.</footer>
 </main>
 
+<script src="data.js"></script>
+<script src="images.js"></script>
 <script>
-// Each item: [title, estreno, tipo P|S|E, año en la historia?, cruce con otra tierra?]
-const PRE = [
-  { earth: 'Tierra-26320', name: 'Blade', c: '#444', items: [['Blade', 1998], ['Blade II', 2002], ['Blade: Trinity', 2004]] },
-  { earth: 'Tierra-10005', name: 'X-Men (Fox)', c: '#d4a017', items: [
-    ['X-Men', 2000], ['X2', 2003], ['X-Men: The Last Stand', 2006], ['X-Men Origins: Wolverine', 2009],
-    ['X-Men: First Class', 2011], ['The Wolverine', 2013], ['X-Men: Days of Future Past', 2014], ['Deadpool', 2016],
-    ['X-Men: Apocalypse', 2016], ['Logan', 2017], ['Deadpool 2', 2018], ['Dark Phoenix', 2019], ['The New Mutants', 2020]] },
-  { earth: 'Tierra-96283', name: 'Spider-Man (Tobey Maguire)', c: '#c0392b', items: [['Spider-Man', 2002], ['Spider-Man 2', 2004], ['Spider-Man 3', 2007]] },
-  { earth: 'Tierra-701306', name: 'Daredevil (Ben Affleck)', c: '#8e1b1b', items: [['Daredevil', 2003], ['Elektra', 2005]] },
-  { earth: 'Tierra-400005', name: 'Hulk (Ang Lee)', c: '#2e8b57', items: [['Hulk', 2003]] },
-  { earth: 'Tierra-121698', name: 'Fantastic Four (Tim Story)', c: '#1f6fd1', items: [['Fantastic Four', 2005], ['Fantastic Four: Rise of the Silver Surfer', 2007]] },
-  { earth: 'Tierra sin número oficial', name: 'Ghost Rider (Nicolas Cage)', c: '#e67e22', items: [['Ghost Rider', 2007], ['Ghost Rider: Spirit of Vengeance', 2012]] },
-  { earth: 'Tierra-120703', name: 'The Amazing Spider-Man (Andrew Garfield)', c: '#2a5db0', items: [['The Amazing Spider-Man', 2012], ['The Amazing Spider-Man 2', 2014]] },
-  { earth: 'Tierra sin número oficial', name: 'Fant4stic (Josh Trank)', c: '#5b7fa6', items: [['Fant4stic', 2015]] },
-  { earth: 'Tierra-1610', name: 'Spider-Verse (animado)', c: '#d6336c', items: [['Spider-Man: Into the Spider-Verse', 2018], ['Spider-Man: Across the Spider-Verse', 2023]] },
-  { earth: 'Tierra sin número oficial', name: "Sony's Spider-Man Universe", c: '#222', items: [
-    ['Venom', 2018], ['Venom: Let There Be Carnage', 2021], ['Morbius', 2022], ['Madame Web', 2024],
-    ['Venom: The Last Dance', 2024], ['Kraven the Hunter', 2024]] },
-];
-
-const MCU = [
-  ['Eyes of Wakanda', 2025, 'S', 'Antigüedad–1896'],
-  ['Captain America: The First Avenger', 2011, 'P', '1942–45'],
-  ['Captain Marvel', 2019, 'P', '1995'],
-  ['Iron Man', 2008, 'P', '2008'],
-  ['Iron Man 2', 2010, 'P', '2010'],
-  ['The Incredible Hulk', 2008, 'P', '2010'],
-  ['Thor', 2011, 'P', '2010'],
-  ['The Avengers', 2012, 'P', '2012'],
-  ['Iron Man 3', 2013, 'P', '2012'],
-  ['Thor: The Dark World', 2013, 'P', '2013'],
-  ['Captain America: The Winter Soldier', 2014, 'P', '2014'],
-  ['Guardians of the Galaxy', 2014, 'P', '2014'],
-  ['Guardians of the Galaxy Vol. 2', 2017, 'P', '2014'],
-  ['Avengers: Age of Ultron', 2015, 'P', '2015'],
-  ['Ant-Man', 2015, 'P', '2015'],
-  ['Defenders Saga (Netflix)', '2015–19', 'S', '2015–18'],
-  ['Captain America: Civil War', 2016, 'P', '2016'],
-  ['Black Widow', 2021, 'P', '2016'],
-  ['Black Panther', 2018, 'P', '2016'],
-  ['Spider-Man: Homecoming', 2017, 'P', '2016'],
-  ['Doctor Strange', 2016, 'P', '2016–17'],
-  ['Thor: Ragnarok', 2017, 'P', '2017'],
-  ['Ant-Man and the Wasp', 2018, 'P', '2018'],
-  ['Avengers: Infinity War', 2018, 'P', '2018'],
-  ['Avengers: Endgame', 2019, 'P', '2018–2023'],
-];
-
-const EARTH = [
-  ['The Falcon and the Winter Soldier', 2021, 'S'],
-  ['Spider-Man: Far From Home', 2019],
-  ['Shang-Chi and the Legend of the Ten Rings', 2021],
-  ['Eternals', 2021],
-  ['Hawkeye', 2021, 'S'],
-  ['Moon Knight', 2022, 'S'],
-  ['Ms. Marvel', 2022, 'S'],
-  ['Thor: Love and Thunder', 2022],
-  ['Werewolf by Night', 2022, 'E'],
-  ['Black Panther: Wakanda Forever', 2022],
-  ['She-Hulk: Attorney at Law', 2022, 'S'],
-  ['Echo', 2024, 'S'],
-  ['The Guardians of the Galaxy Holiday Special', 2022, 'E'],
-  ['Guardians of the Galaxy Vol. 3', 2023],
-  ['Secret Invasion', 2023, 'S'],
-  ['Daredevil: Born Again', 2025, 'S'],
-  ['Captain America: Brave New World', 2025],
-  ['Thunderbolts*', 2025],
-  ['Ironheart', 2025, 'S'],
-  ['Wonder Man', 2026, 'S'],
-  ['Daredevil: Born Again T2', 2026, 'S'],
-  ['Spider-Man: Brand New Day', 2026],
-];
-
-const MULTI = [
-  ['WandaVision', 2021, 'S'],
-  ['Loki', 2021, 'S'],
-  ['What If...?', '2021–24', 'S', null, 'Multiverso animado'],
-  ['Spider-Man: No Way Home', 2021, 'P', null, 'Tierra-96283 · Tierra-120703 · SSU'],
-  ['Doctor Strange in the Multiverse of Madness', 2022, 'P', null, 'Tierra-838'],
-  ['Ant-Man and the Wasp: Quantumania', 2023],
-  ['Loki T2', 2023, 'S'],
-  ['The Marvels', 2023],
-  ['Agatha All Along', 2024, 'S'],
-  ['Deadpool & Wolverine', 2024, 'P', null, 'Tierra-10005'],
-  ['Your Friendly Neighborhood Spider-Man', 2025, 'S', null, 'Universo alterno'],
-  ['The Fantastic Four: First Steps', 2025, 'P', null, 'Tierra-828'],
-  ['Marvel Zombies', 2025, 'S', null, 'Universo alterno'],
-];
-
-const END = [
-  ['Avengers: Doomsday', '18 dic 2026', 'P', 'Próximamente'],
-  ['Avengers: Secret Wars', 2027, 'P', 'Próximamente'],
-];
-
+const { chars: C } = DATA, I = window.IMG || {};
 const TIPO = { P: 'Película', S: 'Serie', E: 'Especial' };
-const slug = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-// ponytail: poster auto-loads from img/<slug>.jpg; missing file just removes the <img> (a 404 in console per card until images exist)
-const card = ([t, r, k = 'P', y, x]) => `<li><div class="card">
-  <img src="img/${slug(t)}.jpg" alt="" loading="lazy" onerror="this.remove()">
-  <div><b>${t}</b><small>${y ? y + ' · estreno ' : ''}${r} ·<span class="tag">${TIPO[k]}</span></small>${x ? `<br><span class="x">↔ ${x}</span>` : ''}</div>
-</div></li>`;
-const fill = (id, items) => document.getElementById(id).innerHTML = items.map(card).join('');
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const when = i => i.r ?? `${MES[+i.d.slice(5) - 1]} ${i.d.slice(0, 4)}`;
+const img = (key, cls, alt) => I[key] ? `<img class="${cls}" src="${I[key]}" alt="${alt}" loading="lazy">` : `<span class="${cls} ph"></span>`;
 
-document.getElementById('pre').innerHTML = PRE.map(u =>
-  `<div class="earth" style="--c:${u.c}"><h3>${u.earth}</h3><p>${u.name}</p><ul class="tl right">${u.items.map(card).join('')}</ul></div>`
-).join('');
-fill('mcu', MCU); fill('earth', EARTH); fill('multi', MULTI); fill('end', END);
+const char = id => {
+  const [name, actor, comic, actorWiki] = C[id];
+  return `<figure class="ch" title="${name} — ${actor}"><div>${img(actorWiki || actor, '', actor)}${img(comic, '', name + ' (cómic)')}</div>
+    <figcaption><b>${name}</b>${actor}</figcaption></figure>`;
+};
+const card = i => `<div class="card">
+  ${I[i.w || i.t] ? img(i.w || i.t, 'poster', 'Póster de ' + i.t) : ''}
+  <div><b class="t">${i.t}</b><small>${i.y ? i.y + ' · estreno ' : ''}${when(i)} · <span class="tag">${TIPO[i.k || 'P']}</span></small>
+    ${i.x ? `<br><span class="x">↔ ${i.x}</span>` : ''}
+    ${i.ch ? `<div class="cast">${i.ch.map(char).join('')}</div>` : ''}</div>
+</div>`;
+const nodes = items => items.map(i => `<li class="node">${card(i)}</li>`).join('');
+
+document.getElementById('pre').innerHTML = DATA.pre.map(u =>
+  `<div class="earth" style="--c:${u.c}"><h3>${u.earth}</h3><p>${u.name}</p><ul class="tl right">${nodes(u.items)}</ul></div>`).join('');
+document.getElementById('mcu').innerHTML = nodes(DATA.mcu);
+document.getElementById('end').innerHTML = nodes(DATA.end);
+
+// Both branches share rows: same month on opposite sides -> same height; a year label when the year changes.
+const all = [...DATA.earth.map(i => ({ i, s: 1 })), ...DATA.multi.map(i => ({ i, s: 2 }))].sort((a, b) => a.i.d.localeCompare(b.i.d));
+let html = '<div class="bh s1">Línea principal · Tierra</div><div class="bh s2">Multiverso</div>', row = 1, year, month, used;
+for (const { i, s } of all) {
+  if (i.d.slice(0, 4) !== year) { year = i.d.slice(0, 4); html += `<div class="yr" style="grid-row:${++row}"><span>${year}</span></div>`; month = null; }
+  if (i.d !== month || used.has(s)) { row++; month = i.d; used = new Set(); }
+  used.add(s);
+  html += `<div class="node s${s}" style="grid-row:${row}">${card(i)}</div>`;
+}
+document.getElementById('branches').innerHTML = html;
 </script>
 </body>
 </html>
