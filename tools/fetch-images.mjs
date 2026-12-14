@@ -25,7 +25,7 @@ const api = async params => (await get(`${API}?${new URLSearchParams({ format: '
 
 // requested title -> search query to try if the title is missing or a disambiguation page
 const wanted = new Map();
-for (const list of [D.mcu, D.earth, D.multi, D.end, ...D.pre.map(u => u.items)])
+for (const list of [D.mcu, D.earth, D.multi, D.end, ...[...D.groups.flatMap(g => g.lines), ...D.semi].map(l => l.items)])
   for (const i of list) wanted.set(i.w || i.t, `${i.t} Marvel`);
 for (const [, actor, comic, actorWiki] of Object.values(D.chars)) {
   if (actorWiki ?? actor) wanted.set(actorWiki ?? actor, `${actor} actor`);

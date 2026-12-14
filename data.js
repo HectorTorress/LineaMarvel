@@ -4,6 +4,7 @@
 //         w: artículo de Wikipedia si no coincide con t, ch: claves de personajes }
 // Personaje: clave: [nombre, actor ('' = sin acreditar), artículo del cómic en Wikipedia ('' = sin imagen),
 //                    artículo del actor si no coincide con su nombre ('' = sin foto)]
+// En ch, 'clave@Tierra' marca a un personaje que viene de otro universo distinto al de la película.
 // Reparto: protagonistas, villanos, equipos e hijos; los actores confirmados en Avengers: Doomsday aparecen en todos sus títulos previos.
 window.DATA = {
 chars: {
@@ -322,65 +323,278 @@ chars: {
   norman_cd: ['Norman Osborn', 'Colman Domingo', 'Norman Osborn'],
   nico: ['Nico Minoru', 'Grace Song', 'Nico Minoru', ''],
   docock_hd: ['Doctor Octopus', 'Hugh Dancy', 'Doctor Octopus'],
+  // ---- Tierra-838 (Doctor Strange in the Multiverse of Madness) ----
+  xavier_838: ['Profesor X (Tierra-838)', 'Patrick Stewart', 'Professor X'],
+  blackbolt_838: ['Rayo Negro (Tierra-838)', 'Anson Mount', 'Black Bolt'],
+  capcarter_838: ['Capitana Carter (Tierra-838)', 'Hayley Atwell', 'Peggy Carter'],
+  maria_838: ['Capitana Marvel (Tierra-838)', 'Lashana Lynch', ''],
+
+  // ---- semi canon: ABC ----
+  jarvis: ['Edwin Jarvis', "James D'Arcy", 'Edwin Jarvis'],
+  dottie: ['Dottie Underwood', 'Bridget Regan', ''],
+  whitney: ['Whitney Frost', 'Wynn Everett', 'Madame Masque'],
+  may: ['Melinda May', 'Ming-Na Wen', 'Melinda May'],
+  daisy: ['Quake', 'Chloe Bennet', 'Quake (Daisy Johnson)'],
+  fitz: ['Leo Fitz', 'Iain De Caestecker', ''],
+  simmons: ['Jemma Simmons', 'Elizabeth Henstridge', ''],
+  ward: ['Grant Ward', 'Brett Dalton', 'Grant Ward'],
+  hive: ['Hive', 'Brett Dalton', 'Hive (Marvel Comics)'],
+  garrett: ['John Garrett', 'Bill Paxton', ''],
+  mack: ['Mack', 'Henry Simmons', ''],
+  bobbi: ['Mockingbird', 'Adrianne Palicki', 'Mockingbird (Marvel Comics)'],
+  calvin: ['Calvin Zabo', 'Kyle MacLachlan', 'Mister Hyde (Calvin Zabo)'],
+  yoyo: ['Yo-Yo', 'Natalia Cordova-Buckley', 'Yo-Yo Rodriguez'],
+  lincoln: ['Lincoln Campbell', 'Luke Mitchell', ''],
+  robbie: ['Ghost Rider (Robbie Reyes)', 'Gabriel Luna', 'Robbie Reyes'],
+  aida: ['AIDA / Madame Hydra', 'Mallory Jansen', ''],
+  deke: ['Deke Shaw', 'Jeff Ward', ''],
+  medusa: ['Medusa', 'Serinda Swan', 'Medusa (Marvel Comics)'],
+  maximus: ['Maximus', 'Iwan Rheon', ''],
+  karnak: ['Karnak', 'Ken Leung', 'Karnak (character)'],
+  crystal: ['Crystal', 'Isabelle Cornish', ''],
+  gorgon: ['Gorgon', 'Eme Ikwuakor', 'Gorgon (Inhumans)'],
+
+  // ---- semi canon: Netflix ----
+  karen: ['Karen Page', 'Deborah Ann Woll', 'Karen Page'],
+  foggy: ['Foggy Nelson', 'Elden Henson', 'Foggy Nelson'],
+  trish: ['Trish Walker / Hellcat', 'Rachael Taylor', 'Patsy Walker'],
+  claire: ['Claire Temple', 'Rosario Dawson', 'Night Nurse'],
+  cottonmouth: ['Cottonmouth', 'Mahershala Ali', ''],
+  mariah: ['Black Mariah', 'Alfre Woodard', 'Black Mariah'],
+  diamondback: ['Diamondback', 'Erik LaRay Harvey', 'Diamondback (Willis Stryker)'],
+  misty: ['Misty Knight', 'Simone Missick', 'Misty Knight'],
+  bushmaster: ['Bushmaster', 'Mustafa Shakir', 'Bushmaster (Marvel Comics)'],
+  colleen: ['Colleen Wing', 'Jessica Henwick', 'Colleen Wing'],
+  gao: ['Madame Gao', 'Wai Ching Ho', ''],
+  davos: ['Steel Serpent', 'Sacha Dhawan', 'Steel Serpent'],
+  typhoid: ['Typhoid Mary', 'Alice Eve', 'Typhoid Mary (character)'],
+  alexandra: ['Alexandra', 'Sigourney Weaver', ''],
+  micro: ['Micro', 'Ebon Moss-Bachrach', 'Microchip (character)'],
+  jigsaw: ['Jigsaw', 'Ben Barnes', 'Jigsaw (Marvel Comics)'],
+
+  // ---- semi canon: Hulu / Freeform ----
+  alex: ['Alex Wilder', 'Rhenzy Feliz', 'Alex Wilder'],
+  nico_lo: ['Nico Minoru', 'Lyrica Okano', 'Nico Minoru'],
+  karolina: ['Karolina Dean', 'Virginia Gardner', 'Karolina Dean'],
+  gert: ['Gert Yorkes', 'Ariela Barer', 'Gertrude Yorkes'],
+  chase: ['Chase Stein', 'Gregg Sulkin', 'Chase Stein'],
+  molly: ['Molly Hayes', 'Allegra Acosta', 'Molly Hayes', ''],
+  jonah: ['Jonah', 'Julian McMahon', ''],
+  morganlefay: ['Morgan le Fay', 'Elizabeth Hurley', 'Morgan le Fay (Marvel Comics)'],
+  tyrone: ['Cloak', 'Aubrey Joseph', 'Cloak and Dagger'],
+  tandy: ['Dagger', 'Olivia Holt', 'Cloak and Dagger'],
+  mayhem: ['Mayhem', 'Emma Lahana', ''],
+  daimon: ['Daimon Hellstrom', 'Tom Austen', 'Daimon Hellstrom'],
+  ana: ['Ana Helstrom', 'Sydney Lemmon', 'Satana (Marvel Comics)'],
+
+  // ---- proyectos poco conocidos ----
+  spider_nh: ['Spider-Man', 'Nicholas Hammond', 'Spider-Man'],
+  takuya: ['Spider-Man (Takuya Yamashiro)', 'Shinji Tōdō', '', ''],
+  reed_ah: ['Mr. Fantástico', 'Alex Hyde-White', 'Mister Fantastic'],
+  sue_rs: ['Mujer Invisible', 'Rebecca Staab', 'Invisible Woman'],
+  johnny_ju: ['Antorcha Humana', 'Jay Underwood', 'Human Torch'],
+  ben_mbs: ['La Mole', 'Michael Bailey Smith', 'Thing (Marvel Comics)'],
+  doom_jc: ['Doctor Doom', 'Joseph Culp', 'Doctor Doom'],
+  emma_fh: ['Emma Frost', 'Finola Hughes', 'Emma Frost'],
+  banshee_jr: ['Banshee', 'Jeremy Ratchford', 'Banshee (character)'],
+  legion: ['Legion', 'Dan Stevens', 'Legion (character)'],
+  shadowking: ['Rey Sombra', 'Navid Negahban', 'Shadow King'],
+  polaris: ['Polaris', 'Emma Dumont', 'Polaris (Marvel Comics)'],
+  blink: ['Blink', 'Jamie Chung', ''],
+  thunderbird: ['Thunderbird', 'Blair Redford', 'Thunderbird (John Proudstar)'],
+  banner_bb: ['David Banner', 'Bill Bixby', 'Bruce Banner'],
+  hulk_lf: ['Hulk', 'Lou Ferrigno', 'Hulk'],
+  thor_ek: ['Thor', 'Eric Allan Kramer', 'Thor (Marvel Comics)'],
+  dd_rs: ['Daredevil', 'Rex Smith', 'Daredevil (Marvel Comics character)'],
+  kingpin_jrd: ['Kingpin', 'John Rhys-Davies', 'Kingpin (character)'],
+  cap_dp: ['Capitán América', 'Dick Purcell', 'Captain America'],
+  cap_rb: ['Capitán América', 'Reb Brown', 'Captain America'],
+  cap_ms: ['Capitán América', 'Matt Salinger', 'Captain America'],
+  redskull_sp: ['Cráneo Rojo', 'Scott Paulin', 'Red Skull'],
+  strange_ph: ['Doctor Strange', 'Peter Hooten', 'Doctor Strange'],
+  punisher_dl: ['Punisher', 'Dolph Lundgren', 'Punisher'],
+  punisher_tj: ['Punisher', 'Thomas Jane', 'Punisher'],
+  saint: ['Howard Saint', 'John Travolta', ''],
+  punisher_rs: ['Punisher', 'Ray Stevenson', 'Punisher'],
+  jigsaw_dw: ['Jigsaw', 'Dominic West', 'Jigsaw (Marvel Comics)'],
+  blade_sf: ['Blade', 'Sticky Fingaz', 'Blade (character)'],
+  howardduck: ['Howard el Pato', 'Chip Zien', 'Howard the Duck'],
+  beverly: ['Beverly Switzler', 'Lea Thompson', ''],
+  fury_dh: ['Nick Fury', 'David Hasselhoff', 'Nick Fury'],
+  manthing: ['Man-Thing', 'Conan James', 'Man-Thing', ''],
 },
 
-pre: [
-  { earth: 'Tierra-26320', name: 'Blade', c: '#444', items: [
-    { t: 'Blade', y: '~1998', w: 'Blade (1998 film)', ch: ['blade', 'whistler', 'frost'] },
-    { t: 'Blade II', y: '~2000', ch: ['blade', 'whistler', 'nomak'] },
-    { t: 'Blade: Trinity', y: '~2004', ch: ['blade', 'hannibal', 'abigail', 'whistler', 'dracula'] } ] },
-  { earth: 'Tierra-10005', name: 'X-Men (Fox)', c: '#d4a017', items: [
-    { t: 'X-Men Origins: Wolverine', y: '1845–1979', ch: ['wolverine', 'sabretooth', 'stryker_dh', 'gambit_tk', 'deadpool', 'xavier_ps'] },
-    { t: 'X-Men: First Class', y: '1962', ch: ['xavier_jm', 'magneto_mf', 'mystique', 'beast_nh', 'havok', 'banshee', 'moira', 'shaw', 'emma', 'mystique_rr'] },
-    { t: 'X-Men: Days of Future Past', y: '1973 / 2023', ch: ['wolverine', 'xavier_jm', 'magneto_mf', 'mystique', 'beast_nh', 'quicksilver_ep', 'trask', 'xavier_ps', 'magneto_im', 'storm', 'kitty', 'iceman', 'colossus', 'bishop', 'beast_kg', 'cyclops_jm', 'jean_fj', 'rogue'] },
-    { t: 'X-Men: Apocalypse', y: '1983', ch: ['apocalypse', 'xavier_jm', 'magneto_mf', 'mystique', 'beast_nh', 'quicksilver_ep', 'jean_st', 'cyclops_ts', 'storm_as', 'nightcrawler_ksm', 'psylocke', 'angel', 'moira'] },
-    { t: 'Dark Phoenix', y: '1992', w: 'Dark Phoenix (film)', ch: ['jean_st', 'xavier_jm', 'magneto_mf', 'mystique', 'beast_nh', 'cyclops_ts', 'storm_as', 'nightcrawler_ksm', 'quicksilver_ep', 'vuk'] },
-    { t: 'X-Men', y: '~2000', w: 'X-Men (film)', ch: ['wolverine', 'xavier_ps', 'magneto_im', 'jean_fj', 'cyclops_jm', 'storm', 'rogue', 'mystique_rr', 'sabretooth_tm', 'toad', 'iceman'] },
-    { t: 'X2', y: '~2001', w: 'X2 (film)', ch: ['wolverine', 'xavier_ps', 'magneto_im', 'jean_fj', 'cyclops_jm', 'storm', 'rogue', 'nightcrawler_ac', 'iceman', 'pyro', 'mystique_rr', 'stryker_bc', 'deathstrike'] },
-    { t: 'X-Men: The Last Stand', y: '~2006', ch: ['wolverine', 'xavier_ps', 'magneto_im', 'jean_fj', 'cyclops_jm', 'storm', 'beast_kg', 'rogue', 'iceman', 'kitty', 'colossus', 'mystique_rr', 'juggernaut', 'pyro'] },
-    { t: 'The Wolverine', y: '~2013', w: 'The Wolverine (film)', ch: ['wolverine', 'yukio', 'viper', 'jean_fj', 'xavier_ps', 'magneto_im'] },
-    { t: 'Deadpool', y: '~2016', w: 'Deadpool (film)', ch: ['deadpool', 'vanessa', 'colossus_sk', 'negasonic', 'ajax'] },
-    { t: 'Deadpool 2', y: '~2018', ch: ['deadpool', 'cable', 'domino', 'firefist', 'colossus_sk', 'negasonic', 'juggernaut', 'vanessa'] },
-    { t: 'The New Mutants', y: '~2019', w: 'The New Mutants (film)', ch: ['dani', 'magik', 'wolfsbane', 'sunspot', 'cannonball'] },
-    { t: 'Logan', y: '2029', w: 'Logan (film)', ch: ['wolverine', 'xavier_ps', 'x23', 'pierce_bh', 'caliban'] } ] },
-  { earth: 'Tierra-96283', name: 'Spider-Man (Tobey Maguire)', c: '#c0392b', items: [
-    { t: 'Spider-Man', y: '~2002', w: 'Spider-Man (2002 film)', ch: ['tobey', 'goblin', 'mj_kd', 'harry_jf'] },
-    { t: 'Spider-Man 2', y: '~2004', ch: ['tobey', 'docock', 'mj_kd', 'harry_jf'] },
-    { t: 'Spider-Man 3', y: '~2007', ch: ['tobey', 'venom_tg', 'sandman', 'harry_jf', 'mj_kd'] } ] },
-  { earth: 'Tierra-701306', name: 'Daredevil (Ben Affleck)', c: '#8e1b1b', items: [
-    { t: 'Daredevil', y: '~2003', w: 'Daredevil (film)', ch: ['dd_ba', 'elektra', 'bullseye', 'kingpin_mcd'] },
-    { t: 'Elektra', y: '~2004', w: 'Elektra (2005 film)', ch: ['elektra', 'stick'] } ] },
-  { earth: 'Tierra-400005', name: 'Hulk (Ang Lee)', c: '#2e8b57', items: [
-    { t: 'Hulk', y: '~2003', w: 'Hulk (film)', ch: ['hulk_bana', 'betty_jc', 'ross_se', 'absorbing'] } ] },
-  { earth: 'Tierra-121698', name: 'Fantastic Four (Tim Story)', c: '#1f6fd1', items: [
-    { t: 'Fantastic Four', y: '~2005', w: 'Fantastic Four (2005 film)', ch: ['reed_ig', 'sue_ja', 'johnny_ce', 'ben_mc', 'doom_jm'] },
-    { t: 'Fantastic Four: Rise of the Silver Surfer', y: '~2007', ch: ['reed_ig', 'sue_ja', 'johnny_ce', 'ben_mc', 'surfer', 'doom_jm'] } ] },
-  { earth: 'Tierra sin número oficial', name: 'Ghost Rider (Nicolas Cage)', c: '#e67e22', items: [
-    { t: 'Ghost Rider', y: '~2007', w: 'Ghost Rider (2007 film)', ch: ['ghostrider', 'blackheart', 'mephisto_pf'] },
-    { t: 'Ghost Rider: Spirit of Vengeance', y: '~2011', ch: ['ghostrider', 'roarke'] } ] },
-  { earth: 'Tierra-120703', name: 'The Amazing Spider-Man (Andrew Garfield)', c: '#2a5db0', items: [
-    { t: 'The Amazing Spider-Man', y: '~2012', w: 'The Amazing Spider-Man (film)', ch: ['andrew', 'gwen', 'lizard'] },
-    { t: 'The Amazing Spider-Man 2', y: '~2014', ch: ['andrew', 'gwen', 'electro', 'harry_dd', 'rhino_pg'] } ] },
-  { earth: 'Tierra sin número oficial', name: 'Fant4stic (Josh Trank)', c: '#5b7fa6', items: [
-    { t: 'Fant4stic', y: '~2015', w: 'Fantastic Four (2015 film)', ch: ['reed_mt', 'sue_km', 'johnny_mbj', 'ben_jb', 'doom_tk'] } ] },
-  { earth: 'Tierra-1610', name: 'Spider-Verse (animado)', c: '#d6336c', items: [
-    { t: 'Spider-Man: Into the Spider-Verse', y: '~2018', ch: ['miles', 'gwen_hs', 'peterb', 'kingpin_ls', 'prowler'] },
-    { t: 'Spider-Man: Across the Spider-Verse', y: '~2019', ch: ['miles', 'gwen_hs', 'miguel', 'spot', 'hobie', 'jessdrew', 'pavitr'] } ] },
-  { earth: 'Tierra sin número oficial', name: "Sony's Spider-Man Universe", c: '#222', items: [
-    { t: 'Madame Web', y: '2003', w: 'Madame Web (film)', ch: ['madameweb', 'sims', 'julia', 'anya', 'mattie'] },
-    { t: 'Venom', y: '~2018', w: 'Venom (2018 film)', ch: ['venom_th', 'riot'] },
-    { t: 'Venom: Let There Be Carnage', y: '~2019', ch: ['venom_th', 'carnage', 'shriek'] },
-    { t: 'Morbius', y: '~2022', w: 'Morbius (film)', ch: ['morbius', 'milo', 'vulture'] },
-    { t: 'Venom: The Last Dance', y: '~2024', ch: ['venom_th', 'knull'] },
-    { t: 'Kraven the Hunter', y: '~2024', w: 'Kraven the Hunter (film)', ch: ['kraven', 'rhino_an', 'calypso'] } ] },
-  { earth: 'Varios universos', name: 'What If...? (animado)', c: '#0e7c86', items: [
-    { t: 'What If...?', y: 'Varias épocas', k: 'S', w: 'What If...? (TV series)', ch: ['watcher', 'capcarter', 'strange_sup', 'killmonger'] } ] },
-  { earth: 'Tierra sin número oficial', name: 'Universo zombi (What If...? T1E5)', c: '#4d7c0f', items: [
-    { t: 'Marvel Zombies', y: '~2022', k: 'S', w: 'Marvel Zombies (miniseries)', ch: ['kamala', 'riri', 'kate', 'yelena'] } ] },
-  { earth: 'Tierra sin número oficial', name: 'Your Friendly Neighborhood Spider-Man', c: '#b91c1c', items: [
-    { t: 'Your Friendly Neighborhood Spider-Man', y: '~2017', k: 'S', ch: ['spider_yf', 'norman_cd', 'nico', 'docock_hd'] } ] },
-  { earth: 'Tierra-828', name: 'Fantastic Four (Marvel Studios)', c: '#e0821e', items: [
-    { t: 'The Fantastic Four: First Steps', y: 'Década de 1960', x: 'Llega a Tierra-616 en Avengers: Doomsday', ch: ['reed', 'sue', 'johnny', 'ben', 'franklin', 'galactus', 'shalla'] } ] },
+// Insignia en la esquina superior derecha de cada personaje: s = símbolo, m = miembros (claves de chars)
+teams: {
+  A: { n: 'Vengadores', s: 'A', c: '#e23636', m: ['tony', 'steve', 'thor', 'hulk', 'nat', 'clint', 'carol', 'wanda', 'vision', 'sam', 'rhodey', 'scott', 'hope', 'tchalla', 'peter', 'strange', 'rocket', 'nebula'] },
+  FF: { n: 'Cuatro Fantásticos', s: '4', c: '#1f6fd1', m: ['reed', 'sue', 'johnny', 'ben', 'reed_ig', 'sue_ja', 'johnny_ce', 'ben_mc', 'reed_mt', 'sue_km', 'johnny_mbj', 'ben_jb', 'reed_jk', 'reed_ah', 'sue_rs', 'johnny_ju', 'ben_mbs'] },
+  X: { n: 'X-Men', s: 'X', c: '#9a7400', m: ['wolverine', 'xavier_ps', 'xavier_jm', 'jean_fj', 'jean_st', 'cyclops_jm', 'cyclops_ts', 'storm', 'storm_as', 'rogue', 'iceman', 'beast_kg', 'beast_nh', 'nightcrawler_ac', 'nightcrawler_ksm', 'kitty', 'colossus', 'colossus_sk', 'havok', 'banshee', 'quicksilver_ep', 'mystique', 'bishop', 'negasonic'] },
+  YA: { n: 'Young Avengers', s: 'YA', c: '#7c3aed', m: ['kate', 'kamala', 'cassie_kn', 'billy', 'america', 'eli', 'tommy_rm'] },
+  T: { n: 'Thunderbolts* / Nuevos Vengadores', s: 'T*', c: '#475569', m: ['yelena', 'bucky', 'redguardian', 'usagent', 'ghost', 'sentry'] },
+  G: { n: 'Guardianes de la Galaxia', s: 'G', c: '#16a34a', m: ['quill', 'gamora', 'rocket', 'groot', 'drax', 'mantis', 'nebula', 'warlock'] },
+  E: { n: 'Eternos', s: 'E', c: '#c2410c', m: ['sersi', 'ikaris', 'thena', 'ajak', 'kingo', 'gilgamesh', 'druig', 'makkari', 'phastos', 'sprite'] },
+  D: { n: 'Defenders', s: 'D', c: '#7f1d1d', m: ['daredevil', 'jessica', 'lukecage', 'ironfist'] },
+  I: { n: 'Illuminati (Tierra-838)', s: 'I', c: '#0f766e', m: ['xavier_838', 'reed_jk', 'blackbolt_838', 'capcarter_838', 'maria_838'] },
+  S: { n: 'S.H.I.E.L.D.', s: 'S', c: '#1e3a8a', m: ['fury', 'coulson', 'may', 'daisy', 'fitz', 'simmons', 'mack', 'yoyo', 'bobbi', 'sharon', 'peggy'] },
+  R: { n: 'Runaways', s: 'R', c: '#db2777', m: ['alex', 'nico_lo', 'karolina', 'gert', 'chase', 'molly'] },
+},
+
+// Universos fuera del UCM, agrupados por personaje. En ch, 'clave@Tierra' marca a un personaje que viene de otro universo.
+groups: [
+  { name: 'Spider-Man', lines: [
+    { earth: 'Tierra sin número oficial', name: 'The Amazing Spider-Man (TV, Nicholas Hammond)', c: '#9b2c2c', items: [
+      { t: 'The Amazing Spider-Man (serie)', y: '~1977–79', k: 'S', w: 'The Amazing Spider-Man (TV series)', ch: ['spider_nh'] } ] },
+    { earth: 'Tierra-51778', name: 'Supaidāman (Toei, Japón)', c: '#c53030', items: [
+      { t: 'Supaidāman', y: '~1978', k: 'S', w: 'Spider-Man (Japanese TV series)', ch: ['takuya'] } ] },
+    { earth: 'Tierra-96283', name: 'Spider-Man (Tobey Maguire)', c: '#c0392b', items: [
+      { t: 'Spider-Man', y: '~2002', w: 'Spider-Man (2002 film)', ch: ['tobey', 'goblin', 'mj_kd', 'harry_jf'] },
+      { t: 'Spider-Man 2', y: '~2004', ch: ['tobey', 'docock', 'mj_kd', 'harry_jf'] },
+      { t: 'Spider-Man 3', y: '~2007', ch: ['tobey', 'venom_tg', 'sandman', 'harry_jf', 'mj_kd'] } ] },
+    { earth: 'Tierra-120703', name: 'The Amazing Spider-Man (Andrew Garfield)', c: '#2a5db0', items: [
+      { t: 'The Amazing Spider-Man', y: '~2012', w: 'The Amazing Spider-Man (film)', ch: ['andrew', 'gwen', 'lizard'] },
+      { t: 'The Amazing Spider-Man 2', y: '~2014', ch: ['andrew', 'gwen', 'electro', 'harry_dd', 'rhino_pg'] } ] },
+    { earth: 'Tierra-1610', name: 'Spider-Verse (animado)', c: '#d6336c', items: [
+      { t: 'Spider-Man: Into the Spider-Verse', y: '~2018', ch: ['miles', 'gwen_hs@Tierra-65', 'peterb@Otro universo', 'kingpin_ls', 'prowler'] },
+      { t: 'Spider-Man: Across the Spider-Verse', y: '~2019', ch: ['miles', 'gwen_hs@Tierra-65', 'miguel@Tierra-928', 'hobie@Tierra-138', 'pavitr@Tierra-50101', 'jessdrew@Otro universo', 'spot'] } ] },
+    { earth: 'Tierra sin número oficial', name: "Sony's Spider-Man Universe", c: '#222', items: [
+      { t: 'Madame Web', y: '2003', w: 'Madame Web (film)', ch: ['madameweb', 'sims', 'julia', 'anya', 'mattie'] },
+      { t: 'Venom', y: '~2018', w: 'Venom (2018 film)', ch: ['venom_th', 'riot'] },
+      { t: 'Venom: Let There Be Carnage', y: '~2019', ch: ['venom_th', 'carnage', 'shriek'] },
+      { t: 'Morbius', y: '~2022', w: 'Morbius (film)', ch: ['morbius', 'milo', 'vulture@Tierra-199999'] },
+      { t: 'Venom: The Last Dance', y: '~2024', ch: ['venom_th', 'knull'] },
+      { t: 'Kraven the Hunter', y: '~2024', w: 'Kraven the Hunter (film)', ch: ['kraven', 'rhino_an', 'calypso'] } ] },
+    { earth: 'Tierra sin número oficial', name: 'Your Friendly Neighborhood Spider-Man', c: '#b91c1c', items: [
+      { t: 'Your Friendly Neighborhood Spider-Man', y: '~2017', k: 'S', ch: ['spider_yf', 'norman_cd', 'nico', 'docock_hd'] } ] },
+  ] },
+  { name: 'Cuatro Fantásticos', lines: [
+    { earth: 'Tierra sin número oficial', name: 'The Fantastic Four (Roger Corman, inédita)', c: '#64748b', items: [
+      { t: 'The Fantastic Four (1994, inédita)', y: '~1994', w: 'The Fantastic Four (unreleased film)', ch: ['reed_ah', 'sue_rs', 'johnny_ju', 'ben_mbs', 'doom_jc'] } ] },
+    { earth: 'Tierra-121698', name: 'Fantastic Four (Tim Story)', c: '#1f6fd1', items: [
+      { t: 'Fantastic Four', y: '~2005', w: 'Fantastic Four (2005 film)', ch: ['reed_ig', 'sue_ja', 'johnny_ce', 'ben_mc', 'doom_jm'] },
+      { t: 'Fantastic Four: Rise of the Silver Surfer', y: '~2007', ch: ['reed_ig', 'sue_ja', 'johnny_ce', 'ben_mc', 'surfer', 'doom_jm'] } ] },
+    { earth: 'Tierra sin número oficial', name: 'Fant4stic (Josh Trank)', c: '#5b7fa6', items: [
+      { t: 'Fant4stic', y: '~2015', w: 'Fantastic Four (2015 film)', ch: ['reed_mt', 'sue_km', 'johnny_mbj', 'ben_jb', 'doom_tk'] } ] },
+    { earth: 'Tierra-828', name: 'Fantastic Four (Marvel Studios)', c: '#e0821e', items: [
+      { t: 'The Fantastic Four: First Steps', y: 'Década de 1960', x: 'Llega a Tierra-199999 en Avengers: Doomsday', ch: ['reed', 'sue', 'johnny', 'ben', 'franklin', 'galactus', 'shalla'] } ] },
+  ] },
+  { name: 'X-Men', lines: [
+    { earth: 'Tierra-10005', name: 'X-Men (Fox)', c: '#d4a017', items: [
+      { t: 'X-Men Origins: Wolverine', y: '1845–1979', ch: ['wolverine', 'sabretooth', 'stryker_dh', 'gambit_tk', 'deadpool', 'xavier_ps'] },
+      { t: 'X-Men: First Class', y: '1962', ch: ['xavier_jm', 'magneto_mf', 'mystique', 'beast_nh', 'havok', 'banshee', 'moira', 'shaw', 'emma', 'mystique_rr'] },
+      { t: 'X-Men: Days of Future Past', y: '1973 / 2023', ch: ['wolverine', 'xavier_jm', 'magneto_mf', 'mystique', 'beast_nh', 'quicksilver_ep', 'trask', 'xavier_ps', 'magneto_im', 'storm', 'kitty', 'iceman', 'colossus', 'bishop', 'beast_kg', 'cyclops_jm', 'jean_fj', 'rogue'] },
+      { t: 'X-Men: Apocalypse', y: '1983', ch: ['apocalypse', 'xavier_jm', 'magneto_mf', 'mystique', 'beast_nh', 'quicksilver_ep', 'jean_st', 'cyclops_ts', 'storm_as', 'nightcrawler_ksm', 'psylocke', 'angel', 'moira'] },
+      { t: 'Dark Phoenix', y: '1992', w: 'Dark Phoenix (film)', ch: ['jean_st', 'xavier_jm', 'magneto_mf', 'mystique', 'beast_nh', 'cyclops_ts', 'storm_as', 'nightcrawler_ksm', 'quicksilver_ep', 'vuk'] },
+      { t: 'X-Men', y: '~2000', w: 'X-Men (film)', ch: ['wolverine', 'xavier_ps', 'magneto_im', 'jean_fj', 'cyclops_jm', 'storm', 'rogue', 'mystique_rr', 'sabretooth_tm', 'toad', 'iceman'] },
+      { t: 'X2', y: '~2001', w: 'X2 (film)', ch: ['wolverine', 'xavier_ps', 'magneto_im', 'jean_fj', 'cyclops_jm', 'storm', 'rogue', 'nightcrawler_ac', 'iceman', 'pyro', 'mystique_rr', 'stryker_bc', 'deathstrike'] },
+      { t: 'X-Men: The Last Stand', y: '~2006', ch: ['wolverine', 'xavier_ps', 'magneto_im', 'jean_fj', 'cyclops_jm', 'storm', 'beast_kg', 'rogue', 'iceman', 'kitty', 'colossus', 'mystique_rr', 'juggernaut', 'pyro'] },
+      { t: 'The Wolverine', y: '~2013', w: 'The Wolverine (film)', ch: ['wolverine', 'yukio', 'viper', 'jean_fj', 'xavier_ps', 'magneto_im'] },
+      { t: 'Deadpool', y: '~2016', w: 'Deadpool (film)', ch: ['deadpool', 'vanessa', 'colossus_sk', 'negasonic', 'ajax'] },
+      { t: 'Deadpool 2', y: '~2018', ch: ['deadpool', 'cable', 'domino', 'firefist', 'colossus_sk', 'negasonic', 'juggernaut', 'vanessa'] },
+      { t: 'The New Mutants', y: '~2019', w: 'The New Mutants (film)', ch: ['dani', 'magik', 'wolfsbane', 'sunspot', 'cannonball'] },
+      { t: 'Logan', y: '2029', w: 'Logan (film)', ch: ['wolverine', 'xavier_ps', 'x23', 'pierce_bh', 'caliban'] } ] },
+    { earth: 'Tierra sin número oficial', name: 'Generation X (TV)', c: '#a16207', items: [
+      { t: 'Generation X', y: '~1996', w: 'Generation X (film)', ch: ['emma_fh', 'banshee_jr'] } ] },
+    { earth: 'Tierra sin número oficial', name: 'Legion (FX)', c: '#854d0e', items: [
+      { t: 'Legion', y: '~2017–19', k: 'S', w: 'Legion (TV series)', ch: ['legion', 'shadowking'] } ] },
+    { earth: 'Tierra sin número oficial', name: 'The Gifted (Fox)', c: '#ca8a04', items: [
+      { t: 'The Gifted', y: '~2017–19', k: 'S', w: 'The Gifted (American TV series)', ch: ['polaris', 'blink', 'thunderbird'] } ] },
+  ] },
+  { name: 'Hulk', lines: [
+    { earth: 'Tierra sin número oficial', name: 'The Incredible Hulk (TV, Bill Bixby)', c: '#15803d', items: [
+      { t: 'The Incredible Hulk (serie)', y: '~1977–82', k: 'S', w: 'The Incredible Hulk (1978 TV series)', ch: ['banner_bb', 'hulk_lf'] },
+      { t: 'The Incredible Hulk Returns', y: '~1988', ch: ['banner_bb', 'hulk_lf', 'thor_ek'] },
+      { t: 'The Trial of the Incredible Hulk', y: '~1989', ch: ['banner_bb', 'hulk_lf', 'dd_rs', 'kingpin_jrd'] },
+      { t: 'The Death of the Incredible Hulk', y: '~1990', ch: ['banner_bb', 'hulk_lf'] } ] },
+    { earth: 'Tierra-400005', name: 'Hulk (Ang Lee)', c: '#2e8b57', items: [
+      { t: 'Hulk', y: '~2003', w: 'Hulk (film)', ch: ['hulk_bana', 'betty_jc', 'ross_se', 'absorbing'] } ] },
+  ] },
+  { name: 'Capitán América', lines: [
+    { earth: 'Tierra sin número oficial', name: 'Serial de Republic (1944)', c: '#1e40af', items: [
+      { t: 'Captain America (serial)', y: '~1944', k: 'S', w: 'Captain America (serial)', ch: ['cap_dp'] } ] },
+    { earth: 'Tierra sin número oficial', name: 'Películas de TV (Reb Brown)', c: '#2563eb', items: [
+      { t: 'Captain America (1979)', y: '~1979', w: 'Captain America (1979 film)', ch: ['cap_rb'] },
+      { t: 'Captain America II: Death Too Soon', y: '~1979', ch: ['cap_rb'] } ] },
+    { earth: 'Tierra sin número oficial', name: 'Captain America (Albert Pyun)', c: '#3b82f6', items: [
+      { t: 'Captain America (1990)', y: '1943 / ~1990', w: 'Captain America (1990 film)', ch: ['cap_ms', 'redskull_sp'] } ] },
+  ] },
+  { name: 'Daredevil y Elektra', lines: [
+    { earth: 'Tierra-701306', name: 'Daredevil (Ben Affleck)', c: '#8e1b1b', items: [
+      { t: 'Daredevil', y: '~2003', w: 'Daredevil (film)', ch: ['dd_ba', 'elektra', 'bullseye', 'kingpin_mcd'] },
+      { t: 'Elektra', y: '~2004', w: 'Elektra (2005 film)', ch: ['elektra', 'stick'] } ] },
+  ] },
+  { name: 'Punisher', lines: [
+    { earth: 'Tierra sin número oficial', name: 'The Punisher (Dolph Lundgren)', c: '#3f3f46', items: [
+      { t: 'The Punisher (1989)', y: '~1989', w: 'The Punisher (1989 film)', ch: ['punisher_dl'] } ] },
+    { earth: 'Tierra sin número oficial', name: 'The Punisher (Thomas Jane)', c: '#52525b', items: [
+      { t: 'The Punisher (2004)', y: '~2004', w: 'The Punisher (2004 film)', ch: ['punisher_tj', 'saint'] } ] },
+    { earth: 'Tierra sin número oficial', name: 'Punisher: War Zone (Ray Stevenson)', c: '#71717a', items: [
+      { t: 'Punisher: War Zone', y: '~2008', ch: ['punisher_rs', 'jigsaw_dw'] } ] },
+  ] },
+  { name: 'Blade', lines: [
+    { earth: 'Tierra-26320', name: 'Blade (Wesley Snipes)', c: '#444', items: [
+      { t: 'Blade', y: '~1998', w: 'Blade (1998 film)', ch: ['blade', 'whistler', 'frost'] },
+      { t: 'Blade II', y: '~2000', ch: ['blade', 'whistler', 'nomak'] },
+      { t: 'Blade: Trinity', y: '~2004', ch: ['blade', 'hannibal', 'abigail', 'whistler', 'dracula'] } ] },
+    { earth: 'Tierra sin número oficial', name: 'Blade: The Series', c: '#666', items: [
+      { t: 'Blade: The Series', y: '~2006', k: 'S', ch: ['blade_sf'] } ] },
+  ] },
+  { name: 'Ghost Rider', lines: [
+    { earth: 'Tierra sin número oficial', name: 'Ghost Rider (Nicolas Cage)', c: '#e67e22', items: [
+      { t: 'Ghost Rider', y: '~2007', w: 'Ghost Rider (2007 film)', ch: ['ghostrider', 'blackheart', 'mephisto_pf'] },
+      { t: 'Ghost Rider: Spirit of Vengeance', y: '~2011', ch: ['ghostrider', 'roarke'] } ] },
+  ] },
+  { name: 'Otros proyectos', lines: [
+    { earth: 'Tierra sin número oficial', name: 'Howard the Duck', c: '#b45309', items: [
+      { t: 'Howard the Duck', y: '~1986', w: 'Howard the Duck (film)', ch: ['howardduck', 'beverly'] } ] },
+    { earth: 'Tierra sin número oficial', name: 'Dr. Strange (TV)', c: '#7e22ce', items: [
+      { t: 'Dr. Strange (1978)', y: '~1978', w: 'Dr. Strange (1978 film)', ch: ['strange_ph'] } ] },
+    { earth: 'Tierra sin número oficial', name: 'Nick Fury (TV)', c: '#1e3a8a', items: [
+      { t: 'Nick Fury: Agent of S.H.I.E.L.D.', y: '~1998', w: 'Nick Fury: Agent of S.H.I.E.L.D. (film)', ch: ['fury_dh'] } ] },
+    { earth: 'Tierra sin número oficial', name: 'Man-Thing', c: '#365314', items: [
+      { t: 'Man-Thing', y: '~2005', w: 'Man-Thing (film)', ch: ['manthing'] } ] },
+  ] },
+  { name: 'Multiverso animado de Marvel Studios', lines: [
+    { earth: 'Varios universos', name: 'What If...? (animado)', c: '#0e7c86', items: [
+      { t: 'What If...?', y: 'Varias épocas', k: 'S', w: 'What If...? (TV series)', ch: ['watcher', 'capcarter', 'strange_sup', 'killmonger'] } ] },
+    { earth: 'Tierra sin número oficial', name: 'Universo zombi (What If...? T1E5)', c: '#4d7c0f', items: [
+      { t: 'Marvel Zombies', y: '~2022', k: 'S', w: 'Marvel Zombies (miniseries)', ch: ['kamala', 'riri', 'kate', 'yelena'] } ] },
+  ] },
+],
+
+// Semi canon: series de Marvel Television, cada franquicia en su línea, en orden dentro de la historia
+semi: [
+  { earth: 'Tierra-199999 · semi canon', name: 'Marvel Television (ABC)', c: '#1e3a8a', items: [
+    { t: 'Agent Carter T1', y: '1946', k: 'S', w: 'Agent Carter season 1', ch: ['peggy', 'jarvis', 'howard', 'dottie'] },
+    { t: 'Agent Carter T2', y: '1947', k: 'S', w: 'Agent Carter season 2', ch: ['peggy', 'jarvis', 'howard', 'whitney'] },
+    { t: "Agents of S.H.I.E.L.D. T1", y: '2013–14', k: 'S', w: 'Agents of S.H.I.E.L.D. season 1', ch: ['coulson', 'may', 'daisy', 'fitz', 'simmons', 'ward', 'garrett'] },
+    { t: "Agents of S.H.I.E.L.D. T2", y: '2014–15', k: 'S', w: 'Agents of S.H.I.E.L.D. season 2', ch: ['coulson', 'may', 'daisy', 'fitz', 'simmons', 'mack', 'bobbi', 'ward', 'calvin'] },
+    { t: "Agents of S.H.I.E.L.D. T3", y: '2015–16', k: 'S', w: 'Agents of S.H.I.E.L.D. season 3', ch: ['coulson', 'may', 'daisy', 'fitz', 'simmons', 'mack', 'yoyo', 'lincoln', 'hive'] },
+    { t: "Agents of S.H.I.E.L.D. T4", y: '2016–17', k: 'S', w: 'Agents of S.H.I.E.L.D. season 4', ch: ['coulson', 'may', 'daisy', 'fitz', 'simmons', 'mack', 'yoyo', 'robbie', 'aida'] },
+    { t: 'Inhumans', y: '~2017', k: 'S', w: 'Inhumans (TV series)', ch: ['blackbolt', 'medusa', 'karnak', 'crystal', 'gorgon', 'maximus'] },
+    { t: "Agents of S.H.I.E.L.D. T5", y: '2018 / 2091', k: 'S', w: 'Agents of S.H.I.E.L.D. season 5', ch: ['coulson', 'may', 'daisy', 'fitz', 'simmons', 'mack', 'yoyo', 'deke'] },
+    { t: "Agents of S.H.I.E.L.D. T6", y: '2019', k: 'S', w: 'Agents of S.H.I.E.L.D. season 6', ch: ['coulson', 'may', 'daisy', 'simmons', 'fitz', 'mack', 'yoyo', 'deke'] },
+    { t: "Agents of S.H.I.E.L.D. T7", y: '1931–2019', k: 'S', w: 'Agents of S.H.I.E.L.D. season 7', ch: ['coulson', 'may', 'daisy', 'simmons', 'fitz', 'mack', 'yoyo', 'deke'] } ] },
+  { earth: 'Tierra-199999 · semi canon', name: 'The Defenders Saga (Netflix)', c: '#7f1d1d', items: [
+    { t: 'Daredevil T1', y: '2015', k: 'S', w: 'Daredevil season 1', ch: ['daredevil', 'karen', 'foggy', 'claire', 'kingpin'] },
+    { t: 'Jessica Jones T1', y: '2015', k: 'S', w: 'Jessica Jones season 1', ch: ['jessica', 'trish', 'lukecage', 'kilgrave'] },
+    { t: 'Daredevil T2', y: '2016', k: 'S', w: 'Daredevil season 2', ch: ['daredevil', 'karen', 'foggy', 'punisher', 'elektra_ey'] },
+    { t: 'Luke Cage T1', y: '2016', k: 'S', w: 'Luke Cage season 1', ch: ['lukecage', 'misty', 'claire', 'cottonmouth', 'mariah', 'diamondback'] },
+    { t: 'Iron Fist T1', y: '2016–17', k: 'S', w: 'Iron Fist season 1', ch: ['ironfist', 'colleen', 'claire', 'gao'] },
+    { t: 'The Defenders', y: '2017', k: 'S', w: 'The Defenders (miniseries)', ch: ['daredevil', 'jessica', 'lukecage', 'ironfist', 'claire', 'elektra_ey', 'alexandra', 'gao'] },
+    { t: 'The Punisher T1', y: '2017', k: 'S', w: 'The Punisher season 1', ch: ['punisher', 'micro', 'karen', 'jigsaw'] },
+    { t: 'Jessica Jones T2', y: '2017–18', k: 'S', w: 'Jessica Jones season 2', ch: ['jessica', 'trish'] },
+    { t: 'Luke Cage T2', y: '2018', k: 'S', w: 'Luke Cage season 2', ch: ['lukecage', 'misty', 'mariah', 'bushmaster'] },
+    { t: 'Iron Fist T2', y: '2018', k: 'S', w: 'Iron Fist season 2', ch: ['ironfist', 'colleen', 'misty', 'davos', 'typhoid'] },
+    { t: 'Daredevil T3', y: '2018', k: 'S', w: 'Daredevil season 3', ch: ['daredevil', 'karen', 'foggy', 'kingpin', 'bullseye_wb'] },
+    { t: 'The Punisher T2', y: '2018–19', k: 'S', w: 'The Punisher season 2', ch: ['punisher', 'jigsaw'] },
+    { t: 'Jessica Jones T3', y: '2019', k: 'S', w: 'Jessica Jones season 3', ch: ['jessica', 'trish'] } ] },
+  { earth: 'Tierra-199999 · semi canon', name: 'Marvel Television (Hulu / Freeform)', c: '#0f766e', items: [
+    { t: 'Runaways T1', y: '~2017', k: 'S', w: 'Runaways season 1', ch: ['alex', 'nico_lo', 'karolina', 'gert', 'chase', 'molly'] },
+    { t: 'Cloak & Dagger T1', y: '~2018', k: 'S', w: 'Cloak & Dagger season 1', ch: ['tyrone', 'tandy'] },
+    { t: 'Runaways T2', y: '~2018', k: 'S', w: 'Runaways season 2', ch: ['alex', 'nico_lo', 'karolina', 'gert', 'chase', 'molly', 'jonah'] },
+    { t: 'Cloak & Dagger T2', y: '~2018', k: 'S', w: 'Cloak & Dagger season 2', ch: ['tyrone', 'tandy', 'mayhem'] },
+    { t: 'Runaways T3', y: '~2019', k: 'S', w: 'Runaways season 3', ch: ['alex', 'nico_lo', 'karolina', 'gert', 'chase', 'molly', 'tyrone', 'tandy', 'morganlefay'] },
+    { t: 'Helstrom', y: '~2020', k: 'S', w: 'Helstrom (TV series)', ch: ['daimon', 'ana'] } ] },
 ],
 
 mcu: [
@@ -399,7 +613,6 @@ mcu: [
   { t: 'Guardians of the Galaxy Vol. 2', y: '2014', ch: ['quill', 'gamora', 'drax', 'rocket', 'groot', 'mantis', 'yondu', 'nebula', 'ego'] },
   { t: 'Avengers: Age of Ultron', y: '2015', ch: ['tony', 'steve', 'thor', 'hulk', 'nat', 'clint', 'wanda', 'quicksilver_atj', 'vision', 'rhodey', 'sam', 'fury', 'ultron'] },
   { t: 'Ant-Man', y: '2015', w: 'Ant-Man (film)', ch: ['scott', 'hope', 'hank', 'cassie_af', 'sam', 'yellowjacket'] },
-  { t: 'Defenders Saga (Netflix)', k: 'S', y: '2015–18', w: 'The Defenders (miniseries)', ch: ['daredevil', 'jessica', 'lukecage', 'ironfist', 'punisher', 'elektra_ey', 'kingpin', 'kilgrave'] },
   { t: 'Captain America: Civil War', y: '2016', ch: ['steve', 'bucky', 'sam', 'clint', 'wanda', 'scott', 'tony', 'rhodey', 'nat', 'tchalla', 'vision', 'peter', 'sharon', 'zemo'] },
   { t: 'Black Widow', y: '2016', w: 'Black Widow (2021 film)', ch: ['nat', 'yelena', 'redguardian', 'melina', 'taskmaster', 'dreykov'] },
   { t: 'Black Panther', y: '2016', w: 'Black Panther (film)', ch: ['tchalla', 'shuri', 'okoye', 'nakia', 'ramonda', 'mbaku', 'killmonger', 'klaue', 'bucky'] },
@@ -443,18 +656,18 @@ multi: [
   { t: 'WandaVision', y: '2023', d: '2023-11', k: 'S', ch: ['wanda', 'vision', 'monica', 'billy_jh', 'tommy_jk', 'agatha'] },
   { t: 'Loki', y: '2012 · fuera del tiempo', d: '2023-12', k: 'S', w: 'Loki (TV series)', ch: ['loki', 'sylvie', 'mobius', 'ravonna', 'kang_hwr'] },
   { t: 'Loki T2', y: 'Fuera del tiempo', d: '2023-12', k: 'S', w: 'Loki (TV series)', ch: ['loki', 'sylvie', 'mobius', 'ravonna', 'kang_hwr'] },
-  { t: 'Deadpool & Wolverine', y: '~2024', d: '2024-09', x: 'Tierra-10005', ch: ['deadpool', 'wolverine', 'x23', 'gambit_ct', 'elektra', 'blade', 'johnny_ce', 'cassandra', 'paradox'] },
-  { t: 'Spider-Man: No Way Home', y: '2024', d: '2024-11', x: 'Tierra-96283 · Tierra-120703', ch: ['peter', 'tobey', 'andrew', 'strange', 'mj', 'wong', 'goblin', 'docock', 'electro', 'sandman', 'lizard'] },
-  { t: 'Doctor Strange in the Multiverse of Madness', y: '~2025', d: '2025-01', x: 'Tierra-838', ch: ['strange', 'wong', 'america', 'wanda', 'billy_jh', 'tommy_jk', 'mordo', 'xavier_ps', 'reed_jk', 'blackbolt', 'capcarter', 'maria'] },
+  { t: 'Deadpool & Wolverine', y: '~2024', d: '2024-09', x: 'Tierra-10005', ch: ['deadpool', 'wolverine@Otra Tierra (variante)', 'x23', 'gambit_ct@Universo sin número', 'elektra@Tierra-701306', 'blade@Tierra-26320', 'johnny_ce@Tierra-121698', 'cassandra', 'paradox'] },
+  { t: 'Spider-Man: No Way Home', y: '2024', d: '2024-11', x: 'Tierra-96283 · Tierra-120703', ch: ['peter', 'mj', 'strange', 'wong', 'tobey@Tierra-96283', 'andrew@Tierra-120703', 'goblin@Tierra-96283', 'docock@Tierra-96283', 'sandman@Tierra-96283', 'electro@Tierra-120703', 'lizard@Tierra-120703'] },
+  { t: 'Doctor Strange in the Multiverse of Madness', y: '~2025', d: '2025-01', x: 'Tierra-838', ch: ['strange', 'wong', 'america@Otro universo', 'wanda', 'billy_jh@Tierra-838', 'tommy_jk@Tierra-838', 'mordo@Tierra-838', 'xavier_838@Tierra-838', 'reed_jk@Tierra-838', 'blackbolt_838@Tierra-838', 'capcarter_838@Tierra-838', 'maria_838@Tierra-838'] },
   { t: 'Ant-Man and the Wasp: Quantumania', y: '~2025', d: '2025-04', ch: ['scott', 'hope', 'cassie_kn', 'hank', 'janet', 'kang', 'modok'] },
-  { t: 'The Marvels', y: '2026', d: '2026-01', ch: ['carol', 'monica', 'kamala', 'fury', 'kate', 'beast_kg', 'darbenn'] },
+  { t: 'The Marvels', y: '2026', d: '2026-01', ch: ['carol', 'monica', 'kamala', 'fury', 'kate', 'beast_kg@Otro universo', 'darbenn'] },
 ],
 
 end: [
   { t: 'Avengers: Doomsday', y: '~2028', x: 'Tierra-828 · Tierra-10005', ch: [
     'doom', 'steve', 'steve_son', 'thor', 'loki', 'sam', 'bucky', 'joaquin', 'scott', 'shuri', 'mbaku', 'namor', 'shangchi',
-    'yelena', 'redguardian', 'usagent', 'ghost', 'sentry', 'reed', 'sue', 'johnny', 'ben',
-    'xavier_ps', 'magneto_im', 'cyclops_jm', 'mystique_rr', 'nightcrawler_ac', 'beast_kg', 'gambit_ct'] },
+    'yelena', 'redguardian', 'usagent', 'ghost', 'sentry', 'reed@Tierra-828', 'sue@Tierra-828', 'johnny@Tierra-828', 'ben@Tierra-828',
+    'xavier_ps@Tierra-10005', 'magneto_im@Tierra-10005', 'cyclops_jm@Tierra-10005', 'mystique_rr@Tierra-10005', 'nightcrawler_ac@Tierra-10005', 'beast_kg@Tierra-10005', 'gambit_ct@Universo sin número'] },
   { t: 'Avengers: Secret Wars', y: '~2028' },
 ],
 };

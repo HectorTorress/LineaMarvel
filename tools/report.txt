@@ -5,13 +5,27 @@
    Abraham Whistler -> Abraham Whistler
    Absorbing Man -> Absorbing Man
    Adam Warlock -> Adam Warlock
+   Adrianne Palicki -> Adrianne Palicki
    Agatha All Along -> Agatha All Along
    Agatha Harkness -> Agatha Harkness
+   Agent Carter season 1 -> Agent Carter season 1
+   Agent Carter season 2 -> Agent Carter season 2
+   Agents of S.H.I.E.L.D. season 1 -> Agents of S.H.I.E.L.D. season 1
+   Agents of S.H.I.E.L.D. season 2 -> Agents of S.H.I.E.L.D. season 2
+   Agents of S.H.I.E.L.D. season 3 -> Agents of S.H.I.E.L.D. season 3
+   Agents of S.H.I.E.L.D. season 4 -> Agents of S.H.I.E.L.D. season 4
+   Agents of S.H.I.E.L.D. season 5 -> Agents of S.H.I.E.L.D. season 5
+   Agents of S.H.I.E.L.D. season 6 -> Agents of S.H.I.E.L.D. season 6
+   Agents of S.H.I.E.L.D. season 7 -> Agents of S.H.I.E.L.D. season 7
    Alan Cumming -> Alan Cumming
    Alessandro Nivola -> Alessandro Nivola
+   Alex Hyde-White -> Alex Hyde-White
+   Alex Wilder -> Alex Wilder
    Alexander Pierce -> Alexander Pierce
    Alexandra Shipp -> Alexandra Shipp
+   Alfre Woodard -> Alfre Woodard
    Alfred Molina -> Alfred Molina
+   Alice Eve -> Alice Eve
    America Chavez -> America Chavez
    Ancient One -> Ancient One
    Andrew Garfield -> Andrew Garfield
@@ -31,7 +45,9 @@
    Anya Taylor-Joy -> Anya Taylor-Joy
    Apocalypse (character) -> Apocalypse (character)
    Ariana DeBose -> Ariana DeBose
+   Ariela Barer -> Ariela Barer
    Arnim Zola -> Arnim Zola
+   Aubrey Joseph -> Aubrey Joseph
    Aubrey Plaza -> Aubrey Plaza
    Avengers: Age of Ultron -> Avengers: Age of Ultron
    Avengers: Doomsday -> Avengers: Doomsday
@@ -48,8 +64,11 @@
    Benedict Cumberbatch -> Benedict Cumberbatch
    Benedict Wong -> Benedict Wong
    Betty Ross -> Betty Ross
+   Bill Bixby -> Bill Bixby
+   Bill Paxton -> Bill Paxton
    Bishop (Marvel Comics) -> Bishop (Marvel Comics)
    Black Bolt -> Black Bolt
+   Black Mariah -> Black Mariah
    Black Panther (character) -> Black Panther (character)
    Black Panther (film) -> Black Panther (film)
    Black Panther: Wakanda Forever -> Black Panther: Wakanda Forever
@@ -63,16 +82,23 @@
    Bolivar Trask -> Bolivar Trask
    Boyd Holbrook -> Boyd Holbrook
    Bradley Cooper -> Bradley Cooper
+   Brett Dalton -> Brett Dalton
    Brian Tyree Henry -> Brian Tyree Henry
    Brianna Hildebrand -> Brianna Hildebrand
+   Bridget Regan -> Bridget Regan
    Brie Larson -> Brie Larson
+   Bruce Banner -> Hulk
    Bucky Barnes -> Bucky Barnes
    Cable (character) -> Cable (character)
    Caleb Landry Jones -> Caleb Landry Jones
    Caliban (Marvel Comics) -> Caliban (Marvel Comics)
    Calypso (Marvel Comics) -> Calypso (comics) [búsqueda]
    Cannonball (character) -> Cannonball (Marvel Comics) [búsqueda]
+   Captain America (1979 film) -> Captain America (1979 film)
+   Captain America (1990 film) -> Captain America (1990 film)
+   Captain America (serial) -> Captain America (serial)
    Captain America -> Captain America
+   Captain America II: Death Too Soon -> Captain America II: Death Too Soon
    Captain America: Brave New World -> Captain America: Brave New World
    Captain America: Civil War -> Captain America: Civil War
    Captain America: The First Avenger -> Captain America: The First Avenger
@@ -88,7 +114,10 @@
    Channing Tatum -> Channing Tatum
    Charlie Cox -> Charlie Cox
    Charlie Heaton -> Charlie Heaton
+   Chase Stein -> Chase Stein
+   Chip Zien -> Chip Zien
    Chiwetel Ejiofor -> Chiwetel Ejiofor
+   Chloe Bennet -> Chloe Bennet
    Chris Evans (actor) -> Chris Evans (actor)
    Chris Hemsworth -> Chris Hemsworth
    Chris Pratt -> Chris Pratt
@@ -97,7 +126,10 @@
    Chukwudi Iwuji -> Chukwudi Iwuji
    Ciarán Hinds -> Ciarán Hinds
    Clark Gregg -> Clark Gregg
+   Cloak & Dagger season 1 -> Cloak & Dagger season 1
+   Cloak & Dagger season 2 -> Cloak & Dagger season 2
    Colin Farrell -> Colin Farrell
+   Colleen Wing -> Colleen Wing
    Colman Domingo -> Colman Domingo
    Colossus (character) -> Colossus (character)
    Contessa Valentina Allegra de Fontaine -> Valentina Allegra de Fontaine [búsqueda]
@@ -105,7 +137,9 @@
    Crossbones (character) -> Crossbones (character)
    Cyclops (Marvel Comics) -> Cyclops (Marvel Comics)
    Dafne Keen -> Dafne Keen
+   Daimon Hellstrom -> Daimon Hellstrom
    Dakota Johnson -> Dakota Johnson
+   Dan Stevens -> Dan Stevens
    Danai Gurira -> Danai Gurira
    Dane DeHaan -> Dane DeHaan
    Daniel Brühl -> Daniel Brühl
@@ -116,11 +150,15 @@
    Danny Ramirez -> Danny Ramirez
    Daredevil (Marvel Comics character) -> Daredevil (Marvel Comics character)
    Daredevil (film) -> Daredevil (film)
+   Daredevil season 1 -> Daredevil season 1
+   Daredevil season 2 -> Daredevil season 2
+   Daredevil season 3 -> Daredevil season 3
    Daredevil: Born Again -> Daredevil: Born Again
    Dark Phoenix (film) -> Dark Phoenix (film)
    Darren Cross -> Darren Cross
    Dave Bautista -> Dave Bautista
    David Harbour -> David Harbour
+   David Hasselhoff -> David Hasselhoff
    David Tennant -> David Tennant
    Deacon Frost -> Deacon Frost
    Deadpool & Wolverine -> Deadpool & Wolverine
@@ -128,18 +166,24 @@
    Deadpool -> Deadpool
    Deadpool 2 -> Deadpool 2
    Death (Marvel Comics) -> Death (Marvel Comics)
+   Deborah Ann Woll -> Deborah Ann Woll
+   Diamondback (Willis Stryker) -> Diamondback (Willis Stryker)
+   Dick Purcell -> Dick Purcell
    Doctor Doom -> Doctor Doom
    Doctor Octopus -> Doctor Octopus
    Doctor Strange (2016 film) -> Doctor Strange (2016 film)
    Doctor Strange -> Doctor Strange
    Doctor Strange in the Multiverse of Madness -> Doctor Strange in the Multiverse of Madness
+   Dolph Lundgren -> Dolph Lundgren
    Dominic Cooper -> Dominic Cooper
    Dominic Purcell -> Dominic Purcell
+   Dominic West -> Dominic West
    Dominique Thorne -> Dominique Thorne
    Domino (character) -> Domino (character)
    Don Cheadle -> Don Cheadle
    Donald Pierce -> Donald Pierce
    Doug Jones (actor) -> Doug Jones (actor)
+   Dr. Strange (1978 film) -> Dr. Strange (1978 film)
    Dracula (Marvel Comics) -> Dracula (Marvel Comics)
    Drax the Destroyer -> Drax the Destroyer
    Druig -> Druig
@@ -148,20 +192,26 @@
    Echo (miniseries) -> Echo (miniseries)
    Ed Skrein -> Ed Skrein
    Edward Norton -> Edward Norton
+   Edwin Jarvis -> Edwin Jarvis
    Ego the Living Planet -> Ego the Living Planet
+   Elden Henson -> Elden Henson
    Electro (Marvel Comics) -> Electro (Marvel Comics)
    Elektra (2005 film) -> Elektra (2005 film)
    Elektra (character) -> Elektra (character)
+   Elizabeth Henstridge -> Elizabeth Henstridge
+   Elizabeth Hurley -> Elizabeth Hurley
    Elizabeth Olsen -> Elizabeth Olsen
    Elliot Page -> Elliot Page
    Elsa Bloodstone -> Elsa Bloodstone
    Emily VanCamp -> Emily VanCamp
    Emma Corrin -> Emma Corrin
+   Emma Dumont -> Emma Dumont
    Emma Frost -> Emma Frost
    Emma Fuhrmann -> Emma Fuhrmann
    Emma Stone -> Emma Stone
    Eric Bana -> Eric Bana
    Erik Killmonger -> Erik Killmonger
+   Erik LaRay Harvey -> Erik LaRay Harvey
    Eternals (film) -> Eternals (film)
    Ethan Hawke -> Ethan Hawke
    Evan Peters -> Evan Peters
@@ -174,13 +224,18 @@
    Fantastic Four (2015 film) -> Fantastic Four (2015 film)
    Fantastic Four: Rise of the Silver Surfer -> Fantastic Four: Rise of the Silver Surfer
    Finn Jones -> Finn Jones
+   Finola Hughes -> Finola Hughes
    Florence Pugh -> Florence Pugh
+   Foggy Nelson -> Foggy Nelson
    Frank Grillo -> Frank Grillo
+   Gabriel Luna -> Gabriel Luna
    Gael García Bernal -> Gael García Bernal
    Galactus -> Galactus
    Gambit (Marvel Comics) -> Gambit (Marvel Comics)
    Gamora -> Gamora
    Gemma Chan -> Gemma Chan
+   Generation X (film) -> Generation X (film)
+   Gertrude Yorkes -> Gertrude Yorkes
    Ghost (Marvel Comics) -> Ghost (Marvel Comics)
    Ghost Rider (2007 film) -> Ghost Rider (2007 film)
    Ghost Rider (Johnny Blaze) -> Ghost Rider (Johnny Blaze)
@@ -188,7 +243,9 @@
    Gilgamesh (Marvel Comics) -> Forgotten One (character)
    Gorr the God Butcher -> Gorr the God Butcher
    Grandmaster (Marvel Comics) -> Grandmaster (Marvel Comics)
+   Grant Ward -> Grant Ward
    Green Goblin -> Green Goblin
+   Gregg Sulkin -> Gregg Sulkin
    Groot -> Groot
    Guardians of the Galaxy (film) -> Guardians of the Galaxy (film)
    Guardians of the Galaxy Vol. 2 -> Guardians of the Galaxy Vol. 2
@@ -211,46 +268,60 @@
    Heimdall (Marvel Comics) -> Heimdall (character)
    Hela (character) -> Hela (character)
    Helmut Zemo -> Helmut Zemo
+   Helstrom (TV series) -> Helstrom (TV series)
+   Henry Simmons -> Henry Simmons
    High Evolutionary -> High Evolutionary
+   Hive (Marvel Comics) -> Hive (character)
    Hood (Marvel Comics) -> The Hood (Marvel Comics)
    Hope Pym -> Hope Pym
    Howard Stark -> Howard Stark
+   Howard the Duck (film) -> Howard the Duck (film)
+   Howard the Duck -> Howard the Duck
    Hugh Dancy -> Hugh Dancy
    Hugh Jackman -> Hugh Jackman
    Hugo Weaving -> Hugo Weaving
    Hulk (film) -> Hulk (film)
    Hulk -> Hulk
    Human Torch -> Human Torch
+   Iain De Caestecker -> Iain De Caestecker
    Ian McKellen -> Ian McKellen
    Iceman (Marvel Comics) -> Iceman (Marvel Comics)
    Idris Elba -> Idris Elba
    Ikaris -> Ikaris
    Iman Vellani -> Iman Vellani
+   Inhumans (TV series) -> Inhumans (TV series)
    Invisible Woman -> Invisible Woman
    Ioan Gruffudd -> Ioan Gruffudd
    Iron Fist (character) -> Iron Fist (character)
+   Iron Fist season 1 -> Iron Fist season 1
+   Iron Fist season 2 -> Iron Fist season 2
    Iron Man (2008 film) -> Iron Man (2008 film)
    Iron Man -> Iron Man
    Iron Man 2 -> Iron Man 2
    Iron Man 3 -> Iron Man 3
    Ironheart (miniseries) -> Ironheart (miniseries)
    Isabela Merced -> Isabela Merced
+   Isabelle Cornish -> Isabelle Cornish
    Isaiah Bradley -> Isaiah Bradley
    Issa Rae -> Issa Rae
+   Iwan Rheon -> Iwan Rheon
    Jake Gyllenhaal -> Jake Gyllenhaal
    Jake Johnson -> Jake Johnson
    Jameela Jamil -> Jameela Jamil
+   James D'Arcy -> James D'Arcy
    James Franco -> James Franco
    James Marsden -> James Marsden
    James McAvoy -> James McAvoy
    James Spader -> James Spader
    Jamie Bell -> Jamie Bell
+   Jamie Chung -> Jamie Chung
    Jamie Foxx -> Jamie Foxx
    Jane Foster -> Jane Foster
    Janet van Dyne -> Wasp (character)
    January Jones -> January Jones
    Jared Leto -> Jared Leto
    Jason Schwartzman -> Jason Schwartzman
+   Jay Underwood -> Jay Underwood
    Jean Grey -> Jean Grey
    Jeff Bridges -> Jeff Bridges
    Jeff Goldblum -> Jeff Goldblum
@@ -258,16 +329,25 @@
    Jennifer Connelly -> Jennifer Connelly
    Jennifer Garner -> Jennifer Garner
    Jennifer Lawrence -> Jennifer Lawrence
+   Jeremy Ratchford -> Jeremy Ratchford
    Jeremy Renner -> Jeremy Renner
    Jessica Alba -> Jessica Alba
    Jessica Biel -> Jessica Biel
    Jessica Chastain -> Jessica Chastain
    Jessica Drew -> Spider-Woman (Jessica Drew)
+   Jessica Henwick -> Jessica Henwick
    Jessica Jones -> Jessica Jones
+   Jessica Jones season 1 -> Jessica Jones season 1
+   Jessica Jones season 2 -> Jessica Jones season 2
+   Jessica Jones season 3 -> Jessica Jones season 3
+   Jigsaw (Marvel Comics) -> Jigsaw (Marvel Comics)
    Joe Locke -> Joe Locke
    John Krasinski -> John Krasinski
+   John Rhys-Davies -> John Rhys-Davies
+   John Travolta -> John Travolta
    Jon Bernthal -> Jon Bernthal
    Jonathan Majors -> Jonathan Majors
+   Joseph Culp -> Joseph Culp
    Joseph Quinn (actor) -> Joseph Quinn
    Josh Brolin -> Josh Brolin
    Jude Law -> Jude Law
@@ -284,12 +364,16 @@
    Kang the Conqueror -> Kang the Conqueror
    Karan Soni -> Karan Soni
    Karen Gillan -> Karen Gillan
+   Karen Page -> Karen Page
+   Karnak (character) -> Karnak (character)
+   Karolina Dean -> Karolina Dean
    Kate Bishop -> Hawkeye (Kate Bishop)
    Kate Mara -> Kate Mara
    Kathryn Hahn -> Kathryn Hahn
    Kathryn Newton -> Kathryn Newton
    Kelly Hu -> Kelly Hu
    Kelsey Grammer -> Kelsey Grammer
+   Ken Leung -> Ken Leung
    Kevin Bacon -> Kevin Bacon
    Kingpin (character) -> Kingpin (character)
    Kingsley Ben-Adir -> Kingsley Ben-Adir
@@ -303,12 +387,16 @@
    Krysten Ritter -> Krysten Ritter
    Kumail Nanjiani -> Kumail Nanjiani
    Kurt Russell -> Kurt Russell
+   Kyle MacLachlan -> Kyle MacLachlan
    Lady Deathstrike -> Lady Deathstrike
    Lashana Lynch -> Lashana Lynch
    Laura Donnelly -> Laura Donnelly
    Lauren Ridloff -> Lauren Ridloff
+   Lea Thompson -> Lea Thompson
    Leader (character) -> Leader (character)
    Lee Pace -> Lee Pace
+   Legion (TV series) -> Legion (TV series)
+   Legion (character) -> Legion (Marvel Comics) [búsqueda]
    Letitia Wright -> Letitia Wright
    Lewis Pullman -> Lewis Pullman
    Lia McHugh -> Lia McHugh
@@ -318,12 +406,18 @@
    Logan (film) -> Logan (film)
    Loki (Marvel Comics) -> Loki (Marvel Comics)
    Loki (TV series) -> Loki (TV series)
+   Lou Ferrigno -> Lou Ferrigno
    Lucas Till -> Lucas Till
    Luke Cage -> Luke Cage
+   Luke Cage season 1 -> Luke Cage season 1
+   Luke Cage season 2 -> Luke Cage season 2
    Luke Goss -> Luke Goss
+   Luke Mitchell -> Luke Mitchell
    Lupita Nyong'o -> Lupita Nyong'o
+   Lyrica Okano -> Lyrica Okano
    MODOK -> MODOK
    Ma Dong-seok -> Ma Dong-seok
+   Madame Masque -> Madame Masque
    Madame Web (film) -> Madame Web (film)
    Madame Web -> Madame Web
    Mads Mikkelsen -> Mads Mikkelsen
@@ -332,7 +426,10 @@
    Mahershala Ali -> Mahershala Ali
    Maisie Williams -> Maisie Williams
    Malekith the Accursed -> Malekith the Accursed
+   Mallory Jansen -> Mallory Jansen
    Man-Ape -> Man-Ape
+   Man-Thing (film) -> Man-Thing (film)
+   Man-Thing -> Man-Thing
    Mandarin (character) -> Mandarin (character)
    Mantis (Marvel Comics) -> Mantis (Marvel Comics)
    Mark Ruffalo -> Mark Ruffalo
@@ -342,7 +439,10 @@
    Matthew Macfadyen -> Matthew Macfadyen
    Mattie Franklin -> Mattie Franklin
    May Calamawy -> May Calamawy
+   Medusa (Marvel Comics) -> Medusa (Marvel Comics)
+   Melinda May -> Melinda May
    Michael B. Jordan -> Michael B. Jordan
+   Michael Bailey Smith -> Michael Bailey Smith
    Michael Chiklis -> Michael Chiklis
    Michael Clarke Duncan -> Michael Clarke Duncan
    Michael Douglas -> Michael Douglas
@@ -351,28 +451,40 @@
    Michael Rooker -> Michael Rooker
    Michelle Pfeiffer -> Michelle Pfeiffer
    Mickey Rourke -> Mickey Rourke
+   Microchip (character) -> Microchip (comics) [búsqueda]
    Mike Colter -> Mike Colter
    Miles Morales -> Miles Morales
    Miles Teller -> Miles Teller
+   Ming-Na Wen -> Ming-Na Wen
    Mister Fantastic -> Mister Fantastic
+   Mister Hyde (Calvin Zabo) -> Mister Hyde (Marvel Comics) [búsqueda]
+   Misty Knight -> Misty Knight
    Mobius M. Mobius -> Mobius M. Mobius
+   Mockingbird (Marvel Comics) -> Mockingbird (Marvel Comics)
    Moira MacTaggert -> Moira MacTaggert
+   Molly Hayes -> Molly Hayes
    Monica Rambeau -> Monica Rambeau
    Moon Knight (miniseries) -> Moon Knight (miniseries)
    Moon Knight -> Moon Knight
    Morbius (film) -> Morbius (film)
    Morbius, the Living Vampire -> Morbius
    Morena Baccarin -> Morena Baccarin
+   Morgan le Fay (Marvel Comics) -> Morgan le Fay (Marvel Comics)
    Ms. Marvel (miniseries) -> Ms. Marvel (miniseries)
+   Mustafa Shakir -> Mustafa Shakir
    Mysterio -> Mysterio
    Mystique (Marvel Comics) -> Mystique (character)
    Namor -> Namor
    Naomie Harris -> Naomie Harris
+   Natalia Cordova-Buckley -> Natalia Cordova-Buckley
    Natalie Portman -> Natalie Portman
+   Navid Negahban -> Navid Negahban
    Nebula (character) -> Nebula (character)
    Negasonic Teenage Warhead -> Negasonic Teenage Warhead
+   Nicholas Hammond -> Nicholas Hammond
    Nicholas Hoult -> Nicholas Hoult
    Nick Fury -> Nick Fury
+   Nick Fury: Agent of S.H.I.E.L.D. (film) -> Nick Fury: Agent of S.H.I.E.L.D. (film)
    Nick Nolte -> Nick Nolte
    Nico Minoru -> Nico Minoru
    Nicolas Cage -> Nicolas Cage
@@ -381,12 +493,14 @@
    Obadiah Stane -> Iron Monger
    Odin (Marvel Comics) -> Odin (Marvel Comics)
    Olga Kurylenko -> Olga Kurylenko
+   Olivia Holt -> Olivia Holt
    Olivia Munn -> Olivia Munn
    Omar Sy -> Omar Sy
    Oscar Isaac -> Oscar Isaac
    Owen Wilson -> Owen Wilson
    Patrick Stewart -> Patrick Stewart
    Patriot (Marvel Comics) -> Patriot (Marvel Comics)
+   Patsy Walker -> Patsy Walker
    Paul Bettany -> Paul Bettany
    Paul Giamatti -> Paul Giamatti
    Paul Rudd -> Paul Rudd
@@ -396,46 +510,61 @@
    Pepper Potts -> Pepper Potts
    Peter Dinklage -> Peter Dinklage
    Peter Fonda -> Peter Fonda
+   Peter Hooten -> Peter Hooten
    Phastos -> Phastos
    Phil Coulson -> Phil Coulson
+   Polaris (Marvel Comics) -> Polaris (Marvel Comics)
    Pom Klementieff -> Pom Klementieff
    Professor X -> Professor X
    Prowler (Marvel Comics) -> Prowler (Marvel Comics)
    Psylocke -> Psylocke
    Punisher -> Punisher
+   Punisher: War Zone -> Punisher: War Zone
    Purple Man -> Purple Man
    Pyro (Marvel Comics) -> Pyro (Marvel Comics)
+   Quake (Daisy Johnson) -> Daisy Johnson [búsqueda]
    Quicksilver (Marvel Comics) -> Quicksilver (Marvel Comics)
+   Rachael Taylor -> Rachael Taylor
    Rachel Weisz -> Rachel Weisz
    Ralph Ineson -> Ralph Ineson
    Ravonna -> Ravonna
    Ray Park -> Ray Park
+   Ray Stevenson -> Ray Stevenson
    Ray Winstone -> Ray Winstone
+   Reb Brown -> Reb Brown
    Rebecca Romijn -> Rebecca Romijn
    Red Guardian -> Red Guardian
    Red Skull -> Red Skull
+   Rex Smith -> Rex Smith
    Rhino (Marvel Comics) -> Rhino (character)
    Rhys Ifans -> Rhys Ifans
    Richard Madden -> Richard Madden
    Rila Fukushima -> Rila Fukushima
    Riri Williams -> Ironheart (character)
    Riz Ahmed -> Riz Ahmed
+   Robbie Reyes -> Ghost Rider (Robbie Reyes)
    Robert Downey Jr. -> Robert Downey Jr.
    Robert Redford -> Robert Redford
    Rocket Raccoon -> Rocket Raccoon
    Rogue (Marvel Comics) -> Rogue (Marvel Comics)
    Ronan the Accuser -> Ronan the Accuser
+   Rosario Dawson -> Rosario Dawson
    Rose Byrne -> Rose Byrne
    Ruaridh Mollica -> Ruaridh Mollica
+   Runaways season 1 -> Runaways (TV series)
+   Runaways season 2 -> Runaways (TV series)
+   Runaways season 3 -> Runaways (TV series)
    Russell Crowe -> Russell Crowe
    Ryan Reynolds -> Ryan Reynolds
    Sabretooth (character) -> Sabretooth (character)
    Sacha Baron Cohen -> Sacha Baron Cohen
+   Sacha Dhawan -> Sacha Dhawan
    Salma Hayek -> Salma Hayek
    Sam Elliott -> Sam Elliott
    Sam Rockwell -> Sam Rockwell
    Samuel L. Jackson -> Samuel L. Jackson
    Sandman (Marvel Comics) -> Sandman (Marvel Comics)
+   Satana (Marvel Comics) -> Satana (Marvel Comics)
    Scarlet Scarab -> Scarlet Scarab
    Scarlet Witch -> Scarlet Witch
    Scarlett Johansson -> Scarlett Johansson
@@ -444,7 +573,9 @@
    Sebastian Stan -> Sebastian Stan
    Secret Invasion (miniseries) -> Secret Invasion (miniseries)
    Sentry (Robert Reynolds) -> Sentry (Robert Reynolds)
+   Serinda Swan -> Serinda Swan
    Sersi -> Sersi
+   Shadow King -> Shadow King
    Shalla-Bal -> Shalla-Bal
    Shameik Moore -> Shameik Moore
    Shang-Chi -> Shang-Chi
@@ -454,7 +585,9 @@
    She-Hulk -> She-Hulk
    She-Hulk: Attorney at Law -> She-Hulk: Attorney at Law
    Shuri (character) -> Shuri (character)
+   Sigourney Weaver -> Sigourney Weaver
    Silver Surfer -> Silver Surfer
+   Simone Missick -> Simone Missick
    Simu Liu -> Simu Liu
    Skaar (character) -> Skaar (character)
    Skrull -> Skrull
@@ -463,6 +596,7 @@
    Speed (character) -> Speed (character)
    Spider-Gwen -> Spider-Gwen
    Spider-Man (2002 film) -> Spider-Man (2002 film)
+   Spider-Man (Japanese TV series) -> Spider-Man (Japanese TV series)
    Spider-Man -> Spider-Man
    Spider-Man 2 -> Spider-Man 2
    Spider-Man 2099 -> Spider-Man 2099
@@ -475,13 +609,16 @@
    Spider-Man: No Way Home -> Spider-Man: No Way Home
    Spider-Punk -> Spider-Punk
    Star-Lord -> Star-Lord
+   Steel Serpent -> Steel Serpent
    Stefan Kapičić -> Stefan Kapičić
    Stephen Dorff -> Stephen Dorff
    Stephen Merchant -> Stephen Merchant
    Stick (character) -> Stick (character)
+   Sticky Fingaz -> Sticky Fingaz
    Storm (Marvel Comics) -> Storm (Marvel Comics)
    Sunspot (character) -> Sunspot (character)
    Svetlana Khodchenkova -> Svetlana Khodchenkova
+   Sydney Lemmon -> Sydney Lemmon
    Sydney Sweeney -> Sydney Sweeney
    Tahar Rahim -> Tahar Rahim
    Taskmaster (character) -> Taskmaster (character)
@@ -494,25 +631,36 @@
    Teyonah Parris -> Teyonah Parris
    Thaddeus Ross -> Thunderbolt Ross
    Thanos -> Thanos
+   The Amazing Spider-Man (TV series) -> The Amazing Spider-Man (TV series)
    The Amazing Spider-Man (film) -> The Amazing Spider-Man (film)
    The Amazing Spider-Man 2 -> The Amazing Spider-Man 2
    The Avengers (2012 film) -> The Avengers (2012 film)
+   The Death of the Incredible Hulk -> The Death of the Incredible Hulk
    The Defenders (miniseries) -> The Defenders (miniseries)
    The Falcon and the Winter Soldier -> The Falcon and the Winter Soldier
+   The Fantastic Four (unreleased film) -> The Fantastic Four (unreleased film)
    The Fantastic Four: First Steps -> The Fantastic Four: First Steps
    The Guardians of the Galaxy Holiday Special -> The Guardians of the Galaxy Holiday Special
    The Incredible Hulk (film) -> The Incredible Hulk (film)
+   The Incredible Hulk Returns -> The Incredible Hulk Returns
    The Marvels -> The Marvels
    The New Mutants (film) -> The New Mutants (film)
+   The Punisher (1989 film) -> The Punisher (1989 film)
+   The Punisher (2004 film) -> The Punisher (2004 film)
+   The Punisher season 1 -> The Punisher season 1
+   The Punisher season 2 -> The Punisher season 2
+   The Trial of the Incredible Hulk -> The Trial of the Incredible Hulk
    The Wolverine (film) -> The Wolverine (film)
    Thena -> Thena
    Thing (Marvel Comics) -> Thing (Marvel Comics)
    Thomas Haden Church -> Thomas Haden Church
+   Thomas Jane -> Thomas Jane
    Thor (Marvel Comics) -> Thor (Marvel Comics)
    Thor (film) -> Thor (film)
    Thor: Love and Thunder -> Thor: Love and Thunder
    Thor: Ragnarok -> Thor: Ragnarok
    Thor: The Dark World -> Thor: The Dark World
+   Thunderbird (John Proudstar) -> Thunderbird (John Proudstar)
    Thunderbolt Ross -> Thunderbolt Ross
    Thunderbolts* -> Thunderbolts*
    Tilda Swinton -> Tilda Swinton
@@ -523,6 +671,7 @@
    Tobey Maguire -> Tobey Maguire
    Toby Jones -> Toby Jones
    Toby Kebbell -> Toby Kebbell
+   Tom Austen -> Tom Austen
    Tom Hardy -> Tom Hardy
    Tom Hiddleston -> Tom Hiddleston
    Tom Holland -> Tom Holland
@@ -530,6 +679,7 @@
    Topher Grace -> Topher Grace
    Tye Sheridan -> Tye Sheridan
    Tyler Mane -> Tyler Mane
+   Typhoid Mary (character) -> Typhoid Mary (character)
    U.S. Agent -> U.S. Agent
    Uatu the Watcher -> Uatu
    Ultron -> Ultron
@@ -543,9 +693,11 @@
    Vin Diesel -> Vin Diesel
    Vincent D'Onofrio -> Vincent D'Onofrio
    Vinnie Jones -> Vinnie Jones
+   Virginia Gardner -> Virginia Gardner
    Vision (Marvel Comics) -> Vision (Marvel Comics)
    VisionQuest (TV series) -> VisionQuest [búsqueda]
    Vulture (Marvel Comics) -> Vulture (Marvel Comics)
+   Wai Ching Ho -> Wai Ching Ho
    WandaVision -> WandaVision
    War Machine -> War Machine
    Werewolf by Night (TV special) -> Werewolf by Night (TV special)
@@ -578,6 +730,7 @@
    Xochitl Gomez -> Xochitl Gomez
    Yahya Abdul-Mateen II -> Yahya Abdul-Mateen II
    Yelena Belova -> Yelena Belova
+   Yo-Yo Rodriguez -> Yo-Yo Rodriguez
    Yon-Rogg -> Yon-Rogg
    Yondu -> Yondu
    Your Friendly Neighborhood Spider-Man -> Your Friendly Neighborhood Spider-Man
@@ -591,26 +744,44 @@
 !! Ajak -> Ajak [sin imagen]
 !! Alaqua Cox -> Alaqua Cox [sin imagen]
 !! Aldrich Killian -> Aldrich Killian [sin imagen]
+!! Ben Barnes -> Ben Barnes [sin imagen]
 !! Ben Hardy -> Ben Hardy [sin imagen]
+!! Blade: The Series -> Blade: The Series [sin imagen]
+!! Blair Redford -> Blair Redford [sin imagen]
 !! Blu Hunt -> Blu Hunt [sin imagen]
 !! Brian Cox -> Brian Cox [sin imagen]
 !! Bullseye (character) -> Bullseye [sin imagen]
+!! Bushmaster (Marvel Comics) -> Bushmaster (Marvel Comics) [sin imagen]
 !! Celeste O'Connor -> Celeste O'Connor [sin imagen]
+!! Cloak and Dagger -> Cloak and Dagger [sin imagen]
 !! Ebony Maw -> List of Marvel Comics characters: M [sin imagen]
+!! Eme Ikwuakor -> Eme Ikwuakor [sin imagen]
+!! Emma Lahana -> Emma Lahana [sin imagen]
+!! Eric Allan Kramer -> Eric Allan Kramer [sin imagen]
 !! Franklin Richards -> Franklin Richards [sin imagen]
+!! Gorgon (Inhumans) -> List of Marvel Comics characters: G [sin imagen]
 !! Henry Zaga -> Henrique Zaga [sin imagen]
 !! Hudson Thames -> Hudson Thames [sin imagen]
+!! Jeff Ward -> Jeff Ward [sin imagen]
 !! Jett Klyne -> Jett Klyne [sin imagen]
 !! Joaquin Torres (comics) -> Joaquin Torres (comics) [sin imagen]
 !! Kingo Sunen -> Kingo Sunen [sin imagen]
 !! Lexi Rabe -> Lexi Rabe [sin imagen]
 !! Makkari -> Makkari [sin imagen]
+!! Matt Salinger -> Matt Salinger [sin imagen]
 !! Mephisto (character) -> Mephisto [sin imagen]
 !! Nakia (character) -> List of Marvel Comics characters: Z [búsqueda] [sin imagen]
+!! Night Nurse -> Night nurse [sin imagen]
 !! Okoye (character) -> Okoye (character) [sin imagen]
 !! Ramonda -> Ramonda [sin imagen]
+!! Rebecca Staab -> Rebecca Staab [sin imagen]
+!! Rhenzy Feliz -> Rhenzy Feliz [sin imagen]
 !! Riot (Marvel Comics) -> List of Marvel Comics characters: R [sin imagen]
+!! Scott Paulin -> Scott Paulin [sin imagen]
 !! Spot (comics) -> Spot [sin imagen]
+!! The Gifted (American TV series) -> The Gifted (American TV series) [sin imagen]
+!! The Incredible Hulk (1978 TV series) -> The Incredible Hulk (1978 TV series) [sin imagen]
 !! Tom Vaughan-Lawlor -> Tom Vaughan-Lawlor [sin imagen]
 !! Viper (Marvel Comics) -> List of Marvel Comics characters: V [sin imagen]
 !! Whiplash (Marvel Comics) -> Whiplash (Marvel Comics) [sin imagen]
+!! Wynn Everett -> Wynn Everett [sin imagen]

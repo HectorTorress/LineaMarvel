@@ -43,7 +43,18 @@
   .cast { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; }
   .l .cast { justify-content: flex-end; }
   .ch { margin: 0; width: 150px; text-align: left; }
-  .ch div { display: flex; gap: 4px; }
+  .ch .pics { display: flex; gap: 4px; position: relative; }
+  .ch.from .pics { outline: 3px solid var(--mv); outline-offset: 2px; border-radius: 6px; }
+  .ch .teams { position: absolute; top: -9px; right: -9px; display: flex; gap: 2px; z-index: 1; }
+  .tb {
+    display: inline-block; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 999px; border: 2px solid #fff;
+    color: #fff; font: 800 .7rem/20px system-ui, sans-serif; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.35);
+  }
+  .from-l { display: inline-block; margin-top: 4px; font-size: .72rem; font-weight: 700; color: #fff; background: var(--mv); border-radius: 4px; padding: 1px 6px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 18px; justify-content: center; margin-top: 20px; font-size: .85rem; color: var(--mute); }
+  .legend > span { display: inline-flex; align-items: center; gap: 6px; }
+  .group { margin-bottom: 72px; }
+  .group h3.g { text-align: center; font-size: 1.6rem; margin: 0 0 28px; }
   .ch img, .ch .ph { width: 73px; height: 98px; object-fit: cover; object-position: top; border-radius: 6px; background: #eee; display: block; }
   .ch figcaption { font-size: .78rem; line-height: 1.25; color: var(--mute); margin-top: 5px; }
   .ch figcaption b { display: block; color: var(--ink); font-size: .85rem; }
@@ -109,12 +120,16 @@
   <header>
     <h1>Línea del Tiempo <span>Marvel</span></h1>
     <p>Películas y series en orden cronológico dentro de la historia, separadas por universo. "~" = año aproximado.</p>
+    <div class="legend" id="legend"></div>
   </header>
 
-  <h2>Universos fuera del UCM</h2>
-  <section class="pre" id="pre"></section>
+  <h2>Universos fuera del UCM · agrupados por personaje</h2>
+  <div id="groups"></div>
 
-  <span class="badge">Tierra-616 · Universo Cinematográfico de Marvel</span>
+  <h2>Tierra-199999 · Semi canon (Marvel Television)</h2>
+  <section class="pre" id="semi"></section>
+
+  <span class="badge">Tierra-199999 · Universo Cinematográfico de Marvel</span>
   <div class="stub"></div>
   <ul class="tl alt" id="mcu"></ul>
 
@@ -135,10 +150,18 @@ const { chars: C } = DATA, I = window.IMG || {};
 const TIPO = { P: 'Película', S: 'Serie', E: 'Especial' };
 const img = (key, cls, alt) => I[key] ? `<img class="${cls}" src="${I[key]}" alt="${alt}" loading="lazy">` : `<span class="${cls} ph"></span>`;
 
-const char = id => {
+const TEAM = {};
+for (const t of Object.values(DATA.teams)) for (const m of t.m) (TEAM[m] ||= []).push(t);
+const badge = t => `<span class="tb" style="background:${t.c}" title="${t.n}">${t.s}</span>`;
+
+// spec = 'clave' o 'clave@Tierra-X' (personaje que viene de otro universo)
+const char = spec => {
+  const [id, from] = spec.split('@');
   const [name, actor, comic, actorWiki] = C[id];
-  return `<figure class="ch"><div>${img(actorWiki ?? actor, '', actor)}${img(comic, '', name + ' (cómic)')}</div>
-    <figcaption><b>${name}</b>${actor || 'Sin acreditar'}</figcaption></figure>`;
+  const teams = (TEAM[id] || []).map(badge).join('');
+  return `<figure class="ch${from ? ' from' : ''}"><div class="pics">${img(actorWiki ?? actor, '', actor)}${img(comic, '', name + ' (cómic)')}
+      ${teams ? `<span class="teams">${teams}</span>` : ''}</div>
+    <figcaption><b>${name}</b>${actor || 'Sin acreditar'}${from ? `<br><span class="from-l">↔ ${from}</span>` : ''}</figcaption></figure>`;
 };
 // side: 'r' = info to the right of the poster, 'l' = to the left
 const node = (i, side, tag = 'li', cls = '', style = '') => `<${tag} class="node ${side} ${cls}" style="${style}">
@@ -152,9 +175,14 @@ const node = (i, side, tag = 'li', cls = '', style = '') => `<${tag} class="node
 </${tag}>`;
 const alt = items => items.map((i, n) => node(i, n % 2 ? 'r' : 'l')).join('');
 
-document.getElementById('pre').innerHTML = DATA.pre.map(u =>
+const lines = ls => ls.map(u =>
   `<div class="earth" style="--c:${u.c}"><h3 class="u">${u.earth}</h3><p>${u.name}</p>
    <ul class="tl">${u.items.map(i => node(i, 'r')).join('')}</ul></div>`).join('');
+document.getElementById('legend').innerHTML = Object.values(DATA.teams).map(t => `<span>${badge(t)} ${t.n}</span>`).join('')
+  + '<span><span class="from-l">↔ Tierra</span> viene de otro universo</span>';
+document.getElementById('groups').innerHTML = DATA.groups.map(g =>
+  `<section class="group"><h3 class="g">${g.name}</h3><div class="pre">${lines(g.lines)}</div></section>`).join('');
+document.getElementById('semi').innerHTML = lines(DATA.semi);
 document.getElementById('mcu').innerHTML = alt(DATA.mcu);
 document.getElementById('end').innerHTML = alt(DATA.end);
 
