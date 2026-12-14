@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Línea del Tiempo Marvel</title>
+<style>
+  :root { --mcu: #e23636; --mv: #7c3aed; --ink: #1a1a1a; --mute: #6b6b6b; --x: 50%; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #fff;
+    background-image:
+      linear-gradient(#eee 1px, transparent 1px),
+      linear-gradient(90deg, #eee 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  main { max-width: 1100px; margin: 0 auto; padding: 48px 20px 96px; }
+  header { text-align: center; margin-bottom: 40px; }
+  h1 { font-size: 2.4rem; margin: 0; letter-spacing: -.02em; }
+  h1 span { color: var(--mcu); }
+  header p { color: var(--mute); margin: .4rem 0 0; }
+  h2 { text-align: center; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; color: var(--mute); margin: 0 0 20px; }
+
+  /* ---- timeline primitives ---- */
+  .tl { list-style: none; margin: 0; padding: 0; position: relative; --c: var(--mcu); }
+  .tl::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1.5px; background: var(--c); }
+  .tl li { position: relative; padding: 6px 0; }
+  .tl li::before {
+    content: ""; position: absolute; left: var(--x); top: 22px; width: 13px; height: 13px;
+    transform: translate(-50%, -50%); border-radius: 50%; background: #fff; border: 3px solid var(--c);
+  }
+  .right li { padding-left: calc(var(--x) + 16px); }
+  .left  { --x: 100%; }
+  .left li { padding-right: 16px; text-align: right; }
+  .alt li:nth-child(odd)  { padding-right: calc(50% + 18px); text-align: right; }
+  .alt li:nth-child(even) { padding-left: calc(50% + 18px); }
+
+  .card {
+    display: inline-flex; gap: 10px; align-items: center; text-align: left;
+    background: #fff; border: 1px solid #e3e3e3; border-left: 3px solid var(--c);
+    border-radius: 8px; padding: 8px 12px; box-shadow: 0 1px 2px rgba(0,0,0,.05); max-width: 100%;
+  }
+  .left .card, .alt li:nth-child(odd) .card { border-left-width: 1px; border-right: 3px solid var(--c); }
+  .card img { width: 46px; height: 68px; object-fit: cover; border-radius: 4px; flex: none; }
+  .card b { display: block; font-size: .95rem; }
+  .card small { color: var(--mute); }
+  .tag { font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  .x { display: inline-block; margin-top: 3px; font-size: .72rem; color: var(--mv); background: #f3edff; border-radius: 4px; padding: 1px 6px; }
+
+  /* ---- pre-MCU: small parallel lines ---- */
+  .pre { display: flex; flex-wrap: wrap; gap: 28px 20px; justify-content: center; margin-bottom: 64px; }
+  .earth { width: 240px; }
+  .earth h3 { margin: 0 0 2px; font-size: .95rem; color: var(--c); }
+  .earth p { margin: 0 0 10px; font-size: .8rem; color: var(--mute); }
+  .earth .tl { --x: 7px; }
+  .earth .card { padding: 6px 10px; }
+  .earth .card b { font-size: .85rem; }
+
+  /* ---- MCU ---- */
+  .badge {
+    display: block; width: max-content; margin: 0 auto; position: relative; z-index: 1;
+    background: var(--mcu); color: #fff; font-weight: 700; padding: 6px 14px; border-radius: 999px; font-size: .85rem;
+  }
+  .badge.mv { background: var(--mv); }
+  .stub { height: 24px; width: 3px; background: var(--mcu); margin: 0 auto; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; }
+  .branches .right { --x: 56px; --c: var(--mv); }
+  .branches h2 { margin: 12px 0; }
+  .branches > div:first-child h2 { text-align: right; padding-right: 16px; }
+  .branches > div:last-child h2 { text-align: left; padding-left: 72px; color: var(--mv); }
+  /* split / merge elbows: center line -> multiverse line at 50% + 56px */
+  .elbow { position: relative; height: 56px; }
+  .elbow::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--mcu); }
+  .elbow::after {
+    content: ""; position: absolute; left: 50%; top: 0; height: 100%; width: calc(56px + 3px); margin-left: -1.5px;
+    border: 3px solid var(--mv); border-left: 0;
+  }
+  .split::after { border-bottom: 0; border-top-right-radius: 56px; }
+  .merge::after { border-top: 0; border-bottom-right-radius: 56px; }
+
+  footer { text-align: center; color: var(--mute); font-size: .8rem; margin-top: 48px; }
+
+  @media (max-width: 760px) {
+    .alt, .branches .right, .left { --x: 10px; }
+    .alt li:nth-child(n), .left li { padding: 6px 0 6px 28px; text-align: left; }
+    .left .card, .alt li:nth-child(odd) .card { border-left-width: 3px; border-right-width: 1px; }
+    .branches { grid-template-columns: 1fr; gap: 32px; }
+    .branches h2, .branches > div h2 { text-align: left !important; padding: 0 0 0 28px !important; }
+    .elbow, .stub { display: none; }
+    .badge { margin: 0 0 12px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Línea del Tiempo <span>Marvel</span></h1>
+    <p>Películas y series en orden cronológico, separadas por universo</p>
+  </header>
+
+  <h2>Antes y fuera del UCM · orden de estreno</h2>
+  <section class="pre" id="pre"></section>
+
+  <span class="badge">Tierra-616 · Universo Cinematográfico de Marvel</span>
+  <div class="stub"></div>
+  <h2 style="margin-top:12px">Orden cronológico dentro de la historia</h2>
+  <ul class="tl alt" id="mcu"></ul>
+
+  <div class="elbow split"></div>
+  <section class="branches">
+    <div><h2>Línea principal · Tierra</h2><ul class="tl left" id="earth"></ul></div>
+    <div><h2>Multiverso</h2><ul class="tl right" id="multi"></ul></div>
+  </section>
+  <div class="elbow merge"></div>
+  <span class="badge mv">Convergencia multiversal</span>
+  <div class="stub"></div>
+  <ul class="tl alt" id="end"></ul>
+
+  <footer>Pósters: coloca <code>img/&lt;slug&gt;.jpg</code> (ej. <code>img/iron-man.jpg</code>) y aparecen solos.</footer>
+</main>
+
+<script>
+// Each item: [title, estreno, tipo P|S|E, año en la historia?, cruce con otra tierra?]
+const PRE = [
+  { earth: 'Tierra-26320', name: 'Blade', c: '#444', items: [['Blade', 1998], ['Blade II', 2002], ['Blade: Trinity', 2004]] },
+  { earth: 'Tierra-10005', name: 'X-Men (Fox)', c: '#d4a017', items: [
+    ['X-Men', 2000], ['X2', 2003], ['X-Men: The Last Stand', 2006], ['X-Men Origins: Wolverine', 2009],
+    ['X-Men: First Class', 2011], ['The Wolverine', 2013], ['X-Men: Days of Future Past', 2014], ['Deadpool', 2016],
+    ['X-Men: Apocalypse', 2016], ['Logan', 2017], ['Deadpool 2', 2018], ['Dark Phoenix', 2019], ['The New Mutants', 2020]] },
+  { earth: 'Tierra-96283', name: 'Spider-Man (Tobey Maguire)', c: '#c0392b', items: [['Spider-Man', 2002], ['Spider-Man 2', 2004], ['Spider-Man 3', 2007]] },
+  { earth: 'Tierra-701306', name: 'Daredevil (Ben Affleck)', c: '#8e1b1b', items: [['Daredevil', 2003], ['Elektra', 2005]] },
+  { earth: 'Tierra-400005', name: 'Hulk (Ang Lee)', c: '#2e8b57', items: [['Hulk', 2003]] },
+  { earth: 'Tierra-121698', name: 'Fantastic Four (Tim Story)', c: '#1f6fd1', items: [['Fantastic Four', 2005], ['Fantastic Four: Rise of the Silver Surfer', 2007]] },
+  { earth: 'Tierra sin número oficial', name: 'Ghost Rider (Nicolas Cage)', c: '#e67e22', items: [['Ghost Rider', 2007], ['Ghost Rider: Spirit of Vengeance', 2012]] },
+  { earth: 'Tierra-120703', name: 'The Amazing Spider-Man (Andrew Garfield)', c: '#2a5db0', items: [['The Amazing Spider-Man', 2012], ['The Amazing Spider-Man 2', 2014]] },
+  { earth: 'Tierra sin número oficial', name: 'Fant4stic (Josh Trank)', c: '#5b7fa6', items: [['Fant4stic', 2015]] },
+  { earth: 'Tierra-1610', name: 'Spider-Verse (animado)', c: '#d6336c', items: [['Spider-Man: Into the Spider-Verse', 2018], ['Spider-Man: Across the Spider-Verse', 2023]] },
+  { earth: 'Tierra sin número oficial', name: "Sony's Spider-Man Universe", c: '#222', items: [
+    ['Venom', 2018], ['Venom: Let There Be Carnage', 2021], ['Morbius', 2022], ['Madame Web', 2024],
+    ['Venom: The Last Dance', 2024], ['Kraven the Hunter', 2024]] },
+];
+
+const MCU = [
+  ['Eyes of Wakanda', 2025, 'S', 'Antigüedad–1896'],
+  ['Captain America: The First Avenger', 2011, 'P', '1942–45'],
+  ['Captain Marvel', 2019, 'P', '1995'],
+  ['Iron Man', 2008, 'P', '2008'],
+  ['Iron Man 2', 2010, 'P', '2010'],
+  ['The Incredible Hulk', 2008, 'P', '2010'],
+  ['Thor', 2011, 'P', '2010'],
+  ['The Avengers', 2012, 'P', '2012'],
+  ['Iron Man 3', 2013, 'P', '2012'],
+  ['Thor: The Dark World', 2013, 'P', '2013'],
+  ['Captain America: The Winter Soldier', 2014, 'P', '2014'],
+  ['Guardians of the Galaxy', 2014, 'P', '2014'],
+  ['Guardians of the Galaxy Vol. 2', 2017, 'P', '2014'],
+  ['Avengers: Age of Ultron', 2015, 'P', '2015'],
+  ['Ant-Man', 2015, 'P', '2015'],
+  ['Defenders Saga (Netflix)', '2015–19', 'S', '2015–18'],
+  ['Captain America: Civil War', 2016, 'P', '2016'],
+  ['Black Widow', 2021, 'P', '2016'],
+  ['Black Panther', 2018, 'P', '2016'],
+  ['Spider-Man: Homecoming', 2017, 'P', '2016'],
+  ['Doctor Strange', 2016, 'P', '2016–17'],
+  ['Thor: Ragnarok', 2017, 'P', '2017'],
+  ['Ant-Man and the Wasp', 2018, 'P', '2018'],
+  ['Avengers: Infinity War', 2018, 'P', '2018'],
+  ['Avengers: Endgame', 2019, 'P', '2018–2023'],
+];
+
+const EARTH = [
+  ['The Falcon and the Winter Soldier', 2021, 'S'],
+  ['Spider-Man: Far From Home', 2019],
+  ['Shang-Chi and the Legend of the Ten Rings', 2021],
+  ['Eternals', 2021],
+  ['Hawkeye', 2021, 'S'],
+  ['Moon Knight', 2022, 'S'],
+  ['Ms. Marvel', 2022, 'S'],
+  ['Thor: Love and Thunder', 2022],
+  ['Werewolf by Night', 2022, 'E'],
+  ['Black Panther: Wakanda Forever', 2022],
+  ['She-Hulk: Attorney at Law', 2022, 'S'],
+  ['Echo', 2024, 'S'],
+  ['The Guardians of the Galaxy Holiday Special', 2022, 'E'],
+  ['Guardians of the Galaxy Vol. 3', 2023],
+  ['Secret Invasion', 2023, 'S'],
+  ['Daredevil: Born Again', 2025, 'S'],
+  ['Captain America: Brave New World', 2025],
+  ['Thunderbolts*', 2025],
+  ['Ironheart', 2025, 'S'],
+  ['Wonder Man', 2026, 'S'],
+  ['Daredevil: Born Again T2', 2026, 'S'],
+  ['Spider-Man: Brand New Day', 2026],
+];
+
+const MULTI = [
+  ['WandaVision', 2021, 'S'],
+  ['Loki', 2021, 'S'],
+  ['What If...?', '2021–24', 'S', null, 'Multiverso animado'],
+  ['Spider-Man: No Way Home', 2021, 'P', null, 'Tierra-96283 · Tierra-120703 · SSU'],
+  ['Doctor Strange in the Multiverse of Madness', 2022, 'P', null, 'Tierra-838'],
+  ['Ant-Man and the Wasp: Quantumania', 2023],
+  ['Loki T2', 2023, 'S'],
+  ['The Marvels', 2023],
+  ['Agatha All Along', 2024, 'S'],
+  ['Deadpool & Wolverine', 2024, 'P', null, 'Tierra-10005'],
+  ['Your Friendly Neighborhood Spider-Man', 2025, 'S', null, 'Universo alterno'],
+  ['The Fantastic Four: First Steps', 2025, 'P', null, 'Tierra-828'],
+  ['Marvel Zombies', 2025, 'S', null, 'Universo alterno'],
+];
+
+const END = [
+  ['Avengers: Doomsday', '18 dic 2026', 'P', 'Próximamente'],
+  ['Avengers: Secret Wars', 2027, 'P', 'Próximamente'],
+];
+
+const TIPO = { P: 'Película', S: 'Serie', E: 'Especial' };
+const slug = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// ponytail: poster auto-loads from img/<slug>.jpg; missing file just removes the <img> (a 404 in console per card until images exist)
+const card = ([t, r, k = 'P', y, x]) => `<li><div class="card">
+  <img src="img/${slug(t)}.jpg" alt="" loading="lazy" onerror="this.remove()">
+  <div><b>${t}</b><small>${y ? y + ' · estreno ' : ''}${r} ·<span class="tag">${TIPO[k]}</span></small>${x ? `<br><span class="x">↔ ${x}</span>` : ''}</div>
+</div></li>`;
+const fill = (id, items) => document.getElementById(id).innerHTML = items.map(card).join('');
+
+document.getElementById('pre').innerHTML = PRE.map(u =>
+  `<div class="earth" style="--c:${u.c}"><h3>${u.earth}</h3><p>${u.name}</p><ul class="tl right">${u.items.map(card).join('')}</ul></div>`
+).join('');
+fill('mcu', MCU); fill('earth', EARTH); fill('multi', MULTI); fill('end', END);
+</script>
+</body>
+</html>
