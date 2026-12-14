@@ -272,17 +272,22 @@
   /* phone: poster beside the title, synopsis and cast below, media last; the cast scrolls sideways */
   @media (max-width: 800px) {
     .sl { column-gap: 16px; padding: 64px 40px 24px 16px; align-content: center; --P: 32vw;
-          grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "p t" "s s" "m m"; }
+          grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto max-content max-content; grid-template-areas: "p t" "s s" "m m"; }  /* max-content: synopsis and media keep their height, the slide scrolls instead */
     .st { align-self: end; }
     .sl h3 { font-size: 1.4rem; }
     .ss { overflow: visible; }
     .ss p { font-size: .95rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; }
     .sl .cast { flex-wrap: nowrap; overflow-x: auto; padding: 10px 0 4px; scrollbar-width: none; }
     .sl .ch { flex: none; }
-    .sl .media .pol iframe, .sl .media .pol .yt img { width: calc(100vw - 48px); }
-    .sl .media .pol img { max-width: calc(100vw - 48px); max-height: 28dvh; }
-    .sl .pile.media { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
-    .sl .media .pol .tt { height: 45dvh; }
+    /* a slide too tall for the phone scrolls inside itself; the media sits in its own row below the cast */
+    .sl { overflow-y: auto; scrollbar-width: none; align-content: safe center; }
+    .sbar { z-index: 3; background: linear-gradient(#fff 75%, transparent); }  /* the scrolled slide passes under the label */
+    .sm { margin: 0; padding: 0; max-height: none; overflow: visible; mask-image: none; animation: none; }
+    .sl .media .pol iframe, .sl .media .pol .yt img { width: calc(100vw - 88px); }
+    .sl .media .pol img { max-width: calc(100vw - 88px); max-height: 28dvh; }
+    .sl .pile.media { flex-direction: row; overflow-x: auto; scrollbar-width: none; padding: 16px 8px; }
+    .sl .media .pol { rotate: calc(var(--r) / 2); translate: none; }
+    .sl .media .pol .tt { height: 578px; zoom: .8; }  /* the player still sees its 325 px, at 260 on screen */
   }
 
 </style>
@@ -475,8 +480,9 @@ const apply = () => {
   vp.style.backgroundPosition = `${x}px ${y}px`;
   zl.textContent = Math.round(s * 100) + '%';
 };
+const MINZ = 0.2;  // below 20 % the whole canvas is on screen at once and it lags
 const zoomAt = (cx, cy, f) => {
-  const ns = Math.min(3, Math.max(0.05, s * f));
+  const ns = Math.min(3, Math.max(MINZ, s * f));
   x = cx - (cx - x) * ns / s; y = cy - (cy - y) * ns / s; s = ns; apply();
 };
 const home = () => { s = Math.min(1, innerWidth / cv.offsetWidth); x = (innerWidth - cv.offsetWidth * s) / 2; y = 0; apply(); };
@@ -537,7 +543,7 @@ const focusOn = glide(el => {
   let ns = Math.min(1.5, W / w, (H - 2 * m) / h);
   const tall = ns < 0.5;  // too tall to read whole: fit the width and start at its top
   if (tall) ns = Math.min(1.5, W / w);
-  s = Math.max(0.05, ns); x = L + W / 2 - cx * s; y = tall ? m - top * s : H / 2 - (top + h / 2) * s; apply();
+  s = Math.max(MINZ, ns); x = L + W / 2 - cx * s; y = tall ? m - top * s : H / 2 - (top + h / 2) * s; apply();
 });
 const dbl = (cx, cy) => {
   const el = hit(cx, cy, '.node, .cp, .ev6, .earth, header');
@@ -657,8 +663,9 @@ const closeShow = () => {
   document.addEventListener('load', re, true);
   vp.addEventListener('pointerdown', stop, { once: true }); setTimeout(stop, 2500);
 };
-// ttPlay: a TikTok card becomes the real player only when clicked, on the canvas and in the slides
-document.addEventListener('click', e => { const a = e.target.closest('a[data-tt]'); if (!a) return; e.preventDefault();
+// ttPlay: a TikTok card becomes the real player only when clicked, on the canvas and in the slides.
+// Opened as a file there is no origin and TikTok's player only says "watch it on TikTok" (like YouTube's error 153): the link opens it there instead
+document.addEventListener('click', e => { const a = e.target.closest('a[data-tt]'); if (!a || location.protocol === 'file:') return; e.preventDefault();
   a.outerHTML = `<iframe class="tt" src="https://www.tiktok.com/player/v1/${a.dataset.tt}?description=1&autoplay=1" title="${a.title}"
     allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; });
 show.onclick = e => { if (e.target.closest('.sbar button')) closeShow();
