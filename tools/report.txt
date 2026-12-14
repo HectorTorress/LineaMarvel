@@ -60,6 +60,7 @@
    Banshee (character) -> Banshee (character)
    Baron Mordo -> Baron Mordo
    Barry Keoghan -> Barry Keoghan
+   Battleworld -> Secret Wars
    Beast (Marvel Comics) -> Beast (Marvel Comics)
    Ben Affleck -> Ben Affleck
    Ben Kingsley -> Ben Kingsley
@@ -76,6 +77,7 @@
    Black Panther (character) -> Black Panther (character)
    Black Panther (film) -> Black Panther (film)
    Black Panther: Wakanda Forever -> Black Panther: Wakanda Forever
+   Black Swan (Marvel Comics) -> Black Cat (Marvel Comics) [búsqueda]
    Black Widow (2021 film) -> Black Widow (2021 film)
    Black Widow (Natasha Romanova) -> Black Widow (Natasha Romanova)
    Blackheart -> Blackheart
@@ -107,6 +109,7 @@
    Captain America: Civil War -> Captain America: Civil War
    Captain America: The First Avenger -> Captain America: The First Avenger
    Captain America: The Winter Soldier -> Captain America: The Winter Soldier
+   Captain Britain -> Captain Britain
    Captain Marvel (film) -> Captain Marvel (film)
    Carl Lumbly -> Carl Lumbly
    Carnage (character) -> Carnage (character)
@@ -273,6 +276,7 @@
    Hawkeye (2021 TV series) -> Hawkeye (miniseries)
    Hawkeye (Clint Barton) -> Hawkeye (Clint Barton)
    Hayley Atwell -> Hayley Atwell
+   He Who Remains -> Time Variance Authority
    Heimdall (Marvel Comics) -> Heimdall (character)
    Hela (character) -> Hela (character)
    Helmut Zemo -> Helmut Zemo
@@ -477,6 +481,7 @@
    Mobius M. Mobius -> Mobius M. Mobius
    Mockingbird (Marvel Comics) -> Mockingbird (Marvel Comics)
    Moira MacTaggert -> Moira MacTaggert
+   Molecule Man -> Molecule Man
    Molly Hayes -> Molly Hayes
    Monica Rambeau -> Monica Rambeau
    Moon Knight (miniseries) -> Moon Knight (miniseries)
@@ -496,6 +501,7 @@
    Navid Negahban -> Navid Negahban
    Nebula (character) -> Nebula (character)
    Negasonic Teenage Warhead -> Negasonic Teenage Warhead
+   New Avengers (comics) -> New Avengers
    Nicholas Hammond -> Nicholas Hammond
    Nicholas Hoult -> Nicholas Hoult
    Nick Fury -> Nick Fury
@@ -630,7 +636,7 @@
    Spider-Man: Into the Spider-Verse -> Spider-Man: Into the Spider-Verse
    Spider-Man: No Way Home -> Spider-Man: No Way Home
    Spider-Punk -> Spider-Punk
-   Spider-Verse (comics) -> Spider-Verse [búsqueda]
+   Spider-Verse (comics) -> Prowler (Marvel Comics) [búsqueda]
    Star-Lord -> Star-Lord
    Steel Serpent -> Steel Serpent
    Stefan Kapičić -> Stefan Kapičić
@@ -694,6 +700,7 @@
    Tilda Swinton -> Tilda Swinton
    Tim Blake Nelson -> Tim Blake Nelson
    Tim Roth -> Tim Roth
+   Time Variance Authority -> Time Variance Authority
    Titania (Marvel Comics) -> Titania (Marvel Comics)
    Toad (Marvel Comics) -> Toad (Marvel Comics)
    Tobey Maguire -> Tobey Maguire
@@ -786,6 +793,7 @@
 !! Bullseye (character) -> Bullseye [sin imagen]
 !! Bushmaster (Marvel Comics) -> Bushmaster (Marvel Comics) [sin imagen]
 !! Celeste O'Connor -> Celeste O'Connor [sin imagen]
+!! Clea -> Clea [sin imagen]
 !! Cloak and Dagger -> Cloak and Dagger [sin imagen]
 !! Ebony Maw -> List of Marvel Comics characters: M [sin imagen]
 !! Eme Ikwuakor -> Eme Ikwuakor [sin imagen]
@@ -804,6 +812,7 @@
 !! Makkari -> Makkari [sin imagen]
 !! Matt Salinger -> Matt Salinger [sin imagen]
 !! Mephisto (character) -> Mephisto [sin imagen]
+!! Multiverse (Marvel Comics) -> Multiverse (Marvel Comics) [sin imagen]
 !! Nakia (character) -> List of Marvel Comics characters: Z [búsqueda] [sin imagen]
 !! Night Nurse -> Night nurse [sin imagen]
 !! Okoye (character) -> Okoye (character) [sin imagen]
