@@ -137,8 +137,8 @@ const img = (key, cls, alt) => I[key] ? `<img class="${cls}" src="${I[key]}" alt
 
 const char = id => {
   const [name, actor, comic, actorWiki] = C[id];
-  return `<figure class="ch"><div>${img(actorWiki || actor, '', actor)}${img(comic, '', name + ' (cómic)')}</div>
-    <figcaption><b>${name}</b>${actor}</figcaption></figure>`;
+  return `<figure class="ch"><div>${img(actorWiki ?? actor, '', actor)}${img(comic, '', name + ' (cómic)')}</div>
+    <figcaption><b>${name}</b>${actor || 'Sin acreditar'}</figcaption></figure>`;
 };
 // side: 'r' = info to the right of the poster, 'l' = to the left
 const node = (i, side, tag = 'li', cls = '', style = '') => `<${tag} class="node ${side} ${cls}" style="${style}">

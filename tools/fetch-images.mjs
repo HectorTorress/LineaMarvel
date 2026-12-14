@@ -28,7 +28,7 @@ const wanted = new Map();
 for (const list of [D.mcu, D.earth, D.multi, D.end, ...D.pre.map(u => u.items)])
   for (const i of list) wanted.set(i.w || i.t, `${i.t} Marvel`);
 for (const [, actor, comic, actorWiki] of Object.values(D.chars)) {
-  wanted.set(actorWiki || actor, `${actor} actor`);
+  if (actorWiki ?? actor) wanted.set(actorWiki ?? actor, `${actor} actor`);
   if (comic) wanted.set(comic, `${comic} Marvel Comics character`);
 }
 
@@ -76,6 +76,9 @@ for (const [t, { p, searched }] of Object.entries(found)) {
   }
   IMG[t] = file;
 }
+
+const keep = new Set(Object.values(IMG).map(f => path.basename(f)));
+for (const f of fs.readdirSync(path.join(root, 'img', 'w'))) if (!keep.has(f)) fs.rmSync(path.join(root, 'img', 'w', f));
 
 fs.writeFileSync(path.join(root, 'images.js'), `// Generado por tools/fetch-images.mjs. No editar a mano.\nwindow.IMG = ${JSON.stringify(IMG, null, 1)};\n`);
 fs.writeFileSync(path.join(root, 'tools', 'report.txt'), report.sort().join('\n') + '\n');
