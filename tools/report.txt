@@ -160,6 +160,7 @@
    David Harbour -> David Harbour
    David Hasselhoff -> David Hasselhoff
    David Tennant -> David Tennant
+   Days of Future Past -> Days of Future Past
    Deacon Frost -> Deacon Frost
    Deadpool & Wolverine -> Deadpool & Wolverine
    Deadpool (film) -> Deadpool (film)
@@ -274,6 +275,7 @@
    Hive (Marvel Comics) -> Hive (character)
    Hood (Marvel Comics) -> The Hood (Marvel Comics)
    Hope Pym -> Hope Pym
+   House of M -> House of M
    Howard Stark -> Howard Stark
    Howard the Duck (film) -> Howard the Duck (film)
    Howard the Duck -> Howard the Duck
@@ -433,12 +435,15 @@
    Mandarin (character) -> Mandarin (character)
    Mantis (Marvel Comics) -> Mantis (Marvel Comics)
    Mark Ruffalo -> Mark Ruffalo
+   Marvel 2099 -> Marvel 2099
    Marvel Zombies (miniseries) -> Marvel Zombies (TV series)
+   Marvel Zombies -> Marvel Zombies
    Mary Jane Watson -> Mary Jane Watson
    Matt Smith -> Matt Smith
    Matthew Macfadyen -> Matthew Macfadyen
    Mattie Franklin -> Mattie Franklin
    May Calamawy -> May Calamawy
+   Mayday Parker -> Mayday Parker
    Medusa (Marvel Comics) -> Medusa (Marvel Comics)
    Melinda May -> Melinda May
    Michael B. Jordan -> Michael B. Jordan
@@ -492,6 +497,7 @@
    Norman Osborn -> Norman Osborn
    Obadiah Stane -> Iron Monger
    Odin (Marvel Comics) -> Odin (Marvel Comics)
+   Old Man Logan -> Old Man Logan
    Olga Kurylenko -> Olga Kurylenko
    Olivia Holt -> Olivia Holt
    Olivia Munn -> Olivia Munn
@@ -595,12 +601,14 @@
    Sophie Turner -> Sophie Turner
    Speed (character) -> Speed (character)
    Spider-Gwen -> Spider-Gwen
+   Spider-Ham -> Spider-Ham
    Spider-Man (2002 film) -> Spider-Man (2002 film)
    Spider-Man (Japanese TV series) -> Spider-Man (Japanese TV series)
    Spider-Man -> Spider-Man
    Spider-Man 2 -> Spider-Man 2
    Spider-Man 2099 -> Spider-Man 2099
    Spider-Man 3 -> Spider-Man 3
+   Spider-Man Noir -> Spider-Man Noir
    Spider-Man: Across the Spider-Verse -> Spider-Man: Across the Spider-Verse
    Spider-Man: Brand New Day -> Spider-Man: Brand New Day
    Spider-Man: Far From Home -> Spider-Man: Far From Home
@@ -682,6 +690,8 @@
    Typhoid Mary (character) -> Typhoid Mary (character)
    U.S. Agent -> U.S. Agent
    Uatu the Watcher -> Uatu
+   Ultimate Marvel -> Ultimate Marvel
+   Ultimate Spider-Man (2024 comic book) -> Ultimate Universe [búsqueda]
    Ultron -> Ultron
    Ulysses Klaue -> Klaw (character)
    Valkyrie (Marvel Comics) -> Valkyrie (Marvel Comics)
@@ -741,6 +751,7 @@
    Zeus (Marvel Comics) -> Zeus (Marvel Comics)
    Zoe Saldaña -> Zoe Saldaña
    Élodie Yung -> Élodie Yung
+!! Age of Apocalypse -> Age of Apocalypse [sin imagen]
 !! Ajak -> Ajak [sin imagen]
 !! Alaqua Cox -> Alaqua Cox [sin imagen]
 !! Aldrich Killian -> Aldrich Killian [sin imagen]
@@ -767,6 +778,7 @@
 !! Joaquin Torres (comics) -> Joaquin Torres (comics) [sin imagen]
 !! Kingo Sunen -> Kingo Sunen [sin imagen]
 !! Lexi Rabe -> Lexi Rabe [sin imagen]
+!! MC2 -> MC2 [sin imagen]
 !! Makkari -> Makkari [sin imagen]
 !! Matt Salinger -> Matt Salinger [sin imagen]
 !! Mephisto (character) -> Mephisto [sin imagen]

@@ -439,6 +439,41 @@ teams: {
   R: { n: 'Runaways', s: 'R', c: '#db2777', m: ['alex', 'nico_lo', 'karolina', 'gert', 'chase', 'molly'] },
 },
 
+// Tierra-616 (cómics): hitos del multiverso. b = Tierra que se bifurca (mini línea); cc = personajes del cómic [nombre, artículo de Wikipedia]
+comics: {
+  intro: 'En los cómics, Marvel no tiene un solo universo sino un <b>multiverso</b>: infinitas realidades paralelas, cada una con su número de Tierra. La continuidad principal, donde se publica casi todo desde 1961, es la <b>Tierra-616</b>: el canon. Cada versión alterna (futuros distópicos, mundos zombis, otro Spider-Man en otra época) se bifurca de ella con su propio número. Con los años Marvel numeró también sus películas y series, que verás más abajo.',
+  items: [
+    { y: '1961', t: 'Fantastic Four #1', txt: 'Nace la Era Marvel. El universo donde ocurre todo será, años después, la Tierra-616.' },
+    { y: '1977', t: 'What If? #1', txt: 'Uatu el Vigilante empieza a mostrar realidades alternas: ¿qué pasaría si...?' },
+    { y: '1981', t: 'Days of Future Past', txt: 'Uncanny X-Men #141–142: un futuro donde los Centinelas cazan mutantes.',
+      b: { t: 'Days of Future Past', y: 'Tierra-811 · 1981', k: 'C', c: '#9a7400', w: 'Days of Future Past', desc: 'Futuro distópico de los X-Men; Kitty Pryde viaja al pasado para evitarlo.', cc: [['Kitty Pryde', 'Kitty Pryde'], ['Wolverine', 'Wolverine (character)']] } },
+    { y: '1983', t: 'Captain Britain', txt: 'Alan Moore usa por primera vez el nombre "Tierra-616". El Cuerpo de Capitanes Britania protege el multiverso.',
+      b: { t: 'Peter Porker, Spider-Ham', y: 'Tierra-8311 · 1983', k: 'C', c: '#db2777', w: 'Spider-Ham', desc: 'Un mundo de animales antropomórficos con su propio Spider-Man.', cc: [['Spider-Ham', 'Spider-Ham']] } },
+    { y: '1992', t: 'Marvel 2099', txt: 'Marvel imagina el futuro de sus héroes un siglo después.',
+      b: { t: 'Marvel 2099', y: 'Tierra-928 · 1992', k: 'C', c: '#1d4ed8', w: 'Marvel 2099', desc: 'Nueva York en 2099, con Miguel O\'Hara como Spider-Man.', cc: [['Spider-Man 2099', 'Spider-Man 2099']] } },
+    { y: '1995', t: 'Age of Apocalypse', txt: 'Xavier muere antes de fundar los X-Men y Apocalipsis conquista el mundo.',
+      b: { t: 'Age of Apocalypse', y: 'Tierra-295 · 1995', k: 'C', c: '#7c2d12', w: 'Age of Apocalypse', desc: 'Magneto lidera a los X-Men contra el imperio de Apocalipsis.', cc: [['Apocalipsis', 'Apocalypse (character)'], ['Magneto', 'Magneto (Marvel Comics)']] } },
+    { y: '1998', t: 'MC2', txt: 'Una línea con la siguiente generación de héroes.',
+      b: { t: 'MC2', y: 'Tierra-982 · 1998', k: 'C', c: '#be185d', w: 'MC2', desc: 'May "Mayday" Parker, hija de Peter y MJ, es Spider-Girl.', cc: [['Spider-Girl', 'Mayday Parker']] } },
+    { y: '2000', t: 'Ultimate Marvel', txt: 'Marvel reinicia a sus héroes desde cero para lectores nuevos.',
+      b: { t: 'Ultimate Marvel', y: 'Tierra-1610 · 2000', k: 'C', c: '#d6336c', w: 'Ultimate Marvel', desc: 'Versión moderna del universo; aquí nace Miles Morales en 2011.', cc: [['Miles Morales', 'Miles Morales']] } },
+    { y: '2005', t: 'Marvel Zombies', txt: 'Un virus convierte a los héroes en zombis hambrientos.',
+      b: { t: 'Marvel Zombies', y: 'Tierra-2149 · 2005', k: 'C', c: '#4d7c0f', w: 'Marvel Zombies', desc: 'Los héroes infectados devoran el planeta (y a Galactus).' } },
+    { y: '2005', t: 'House of M', txt: 'La Bruja Escarlata reescribe la realidad: "No más mutantes".',
+      b: { t: 'House of M', y: 'Tierra-58163 · 2005', k: 'C', c: '#991b1b', w: 'House of M', desc: 'Mundo creado por Wanda donde los mutantes gobiernan bajo la Casa de Magnus.', cc: [['Bruja Escarlata', 'Scarlet Witch']] } },
+    { y: '2008', t: 'Old Man Logan', txt: 'Un futuro donde los villanos ganaron y se repartieron Estados Unidos.',
+      b: { t: 'Old Man Logan', y: 'Tierra-807128 · 2008', k: 'C', c: '#57534e', w: 'Old Man Logan', desc: 'Un Logan anciano cruza un país gobernado por villanos.', cc: [['Wolverine', 'Wolverine (character)']] } },
+    { y: '2009', t: 'Spider-Man Noir', txt: 'Spider-Man en la Gran Depresión, al estilo novela negra.',
+      b: { t: 'Spider-Man Noir', y: 'Tierra-90214 · 2009', k: 'C', c: '#27272a', w: 'Spider-Man Noir', desc: 'Nueva York en 1933, en blanco y negro.' } },
+    { y: '2014', t: 'Spider-Verse', txt: 'Los Spider-Men de todo el multiverso se unen contra los Herederos.',
+      b: { t: 'Spider-Gwen', y: 'Tierra-65 · 2014', k: 'C', c: '#ec4899', w: 'Spider-Gwen', desc: 'Gwen Stacy es la mordida por la araña; Peter Parker muere.', cc: [['Spider-Gwen', 'Spider-Gwen']] } },
+    { y: '2015', t: 'Secret Wars', txt: 'El multiverso se destruye y Doom forma el Mundo de Batalla. Al renacer, Miles Morales se queda en la Tierra-616.' },
+    { y: '2008–hoy', t: 'Manuales oficiales', txt: 'Marvel numera también sus películas y series: Tierra-199999 para el UCM, Tierra-10005 para los X-Men de Fox, Tierra-96283 para el Spider-Man de Raimi...' },
+    { y: '2024', t: 'Ultimate Universe', txt: 'El Creador construye un nuevo universo Ultimate.',
+      b: { t: 'Ultimate Universe', y: 'Tierra-6160 · 2024', k: 'C', c: '#be123c', w: 'Ultimate Spider-Man (2024 comic book)', desc: 'Un Peter Parker adulto, casado con MJ y con hijos, se vuelve Spider-Man.', cc: [['Spider-Man', 'Spider-Man']] } },
+  ],
+},
+
 // Universos fuera del UCM, agrupados por personaje. En ch, 'clave@Tierra' marca a un personaje que viene de otro universo.
 groups: [
   { name: 'Spider-Man', lines: [

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Línea del Tiempo Marvel</title>
+<title>Multiverso Marvel</title>
 <style>
   :root { --mcu: #e23636; --mv: #7c3aed; --ink: #1a1a1a; --mute: #666; --c: var(--mcu);
           --P: 170px;  /* poster width */
@@ -51,8 +51,25 @@
     color: #fff; font: 800 .7rem/20px system-ui, sans-serif; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.35);
   }
   .from-l { display: inline-block; margin-top: 4px; font-size: .72rem; font-weight: 700; color: #fff; background: var(--mv); border-radius: 4px; padding: 1px 6px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 10px 18px; justify-content: center; margin-top: 20px; font-size: .85rem; color: var(--mute); }
-  .legend > span { display: inline-flex; align-items: center; gap: 6px; }
+  .desc { margin: 6px 0 0; color: var(--mute); max-width: 420px; }
+  .ch.solo { width: 76px; }
+
+  /* ---- Tierra-616 (cómics): main line with milestones; known Earths fork off as mini lines ---- */
+  .intro { max-width: 760px; margin: 0 auto 32px; text-align: center; font-size: 1.05rem; color: #333; }
+  .comics { --m: 40%; position: relative; margin-bottom: 96px; }
+  .comics::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--m); width: 4px; margin-left: -2px; background: linear-gradient(#111 92%, transparent); }
+  .badge.b616 { display: inline-block; margin: 0; left: 40%; transform: translateX(-50%); background: #111; }
+  .fork { display: grid; grid-template-columns: var(--m) 1fr; align-items: start; }
+  .ev { position: relative; text-align: right; padding: 18px 30px 18px 0; }
+  .ev::after { content: ""; position: absolute; right: 0; top: 34px; width: 14px; height: 14px; transform: translate(50%, -50%); border-radius: 50%; background: #fff; border: 4px solid #111; z-index: 1; }
+  .ev .yc { font-size: 1.3rem; font-weight: 800; }
+  .ev h4 { margin: 2px 0 4px; font-size: 1.1rem; }
+  .ev p { margin: 0 0 0 auto; color: var(--mute); max-width: 460px; }
+  .br { position: relative; --x: 80px; --P: 120px; padding-top: 34px; }
+  .br::before { content: ""; position: absolute; left: -2px; top: 32px; width: calc(var(--x) + 4px); height: 44px; border: 4px solid var(--c); border-left: 0; border-bottom: 0; border-top-right-radius: 30px; }
+  .br .tl { margin-top: 42px; }
+  .br .tl::before { background: linear-gradient(var(--c) 70%, transparent); }
+  .br .node { padding-top: 0; }
   .group { margin-bottom: 72px; }
   .group h3.g { text-align: center; font-size: 1.6rem; margin: 0 0 28px; }
   .ch img, .ch .ph { width: 73px; height: 98px; object-fit: cover; object-position: top; border-radius: 6px; background: #eee; display: block; }
@@ -110,6 +127,13 @@
     .branches::after, .elbow, .stub, .bh { display: none; }
     .yr { text-align: left; }
     .badge { margin: 0 0 12px; }
+    .comics { --m: 16px; }
+    .fork { grid-template-columns: 1fr; }
+    .ev { text-align: left; padding: 18px 0 6px 40px; }
+    .ev::after { right: auto; left: 0; transform: translate(-50%, -50%); }
+    .ev p { margin: 0; }
+    .br { margin-left: 16px; }
+    .badge.b616 { left: 0; transform: none; }
     .ch { width: 120px; }
     .ch img, .ch .ph { width: 58px; height: 78px; }
   }
@@ -118,10 +142,12 @@
 <body>
 <main>
   <header>
-    <h1>Línea del Tiempo <span>Marvel</span></h1>
-    <p>Películas y series en orden cronológico dentro de la historia, separadas por universo. "~" = año aproximado.</p>
-    <div class="legend" id="legend"></div>
+    <h1>Multiverso <span>Marvel</span></h1>
   </header>
+
+  <p class="intro" id="intro"></p>
+  <span class="badge b616">Tierra-616 · Cómics (canon)</span>
+  <section class="comics" id="comics"></section>
 
   <h2>Universos fuera del UCM · agrupados por personaje</h2>
   <div id="groups"></div>
@@ -147,7 +173,7 @@
 <script src="images.js"></script>
 <script>
 const { chars: C } = DATA, I = window.IMG || {};
-const TIPO = { P: 'Película', S: 'Serie', E: 'Especial' };
+const TIPO = { P: 'Película', S: 'Serie', E: 'Especial', C: 'Cómic' };
 const img = (key, cls, alt) => I[key] ? `<img class="${cls}" src="${I[key]}" alt="${alt}" loading="lazy">` : `<span class="${cls} ph"></span>`;
 
 const TEAM = {};
@@ -164,13 +190,16 @@ const char = spec => {
     <figcaption><b>${name}</b>${actor || 'Sin acreditar'}${from ? `<br><span class="from-l">↔ ${from}</span>` : ''}</figcaption></figure>`;
 };
 // side: 'r' = info to the right of the poster, 'l' = to the left
+// comic-only character (no actor): [name, Wikipedia article]
+const comicChar = ([name, w]) => `<figure class="ch solo"><div class="pics">${img(w, '', name)}</div><figcaption><b>${name}</b></figcaption></figure>`;
 const node = (i, side, tag = 'li', cls = '', style = '') => `<${tag} class="node ${side} ${cls}" style="${style}">
   ${I[i.w || i.t] ? img(i.w || i.t, 'poster', 'Póster de ' + i.t) : `<div class="poster">${i.t}</div>`}
   <div class="body">
     <h3>${i.t}</h3>
     <span class="when">${i.y} <span class="tag">· ${TIPO[i.k || 'P']}</span></span>
     ${i.x ? `<span class="x">↔ ${i.x}</span>` : ''}
-    ${i.ch ? `<div class="cast">${i.ch.map(char).join('')}</div>` : ''}
+    ${i.desc ? `<p class="desc">${i.desc}</p>` : ''}
+    ${i.ch || i.cc ? `<div class="cast">${(i.ch || []).map(char).join('')}${(i.cc || []).map(comicChar).join('')}</div>` : ''}
   </div>
 </${tag}>`;
 const alt = items => items.map((i, n) => node(i, n % 2 ? 'r' : 'l')).join('');
@@ -178,8 +207,11 @@ const alt = items => items.map((i, n) => node(i, n % 2 ? 'r' : 'l')).join('');
 const lines = ls => ls.map(u =>
   `<div class="earth" style="--c:${u.c}"><h3 class="u">${u.earth}</h3><p>${u.name}</p>
    <ul class="tl">${u.items.map(i => node(i, 'r')).join('')}</ul></div>`).join('');
-document.getElementById('legend').innerHTML = Object.values(DATA.teams).map(t => `<span>${badge(t)} ${t.n}</span>`).join('')
-  + '<span><span class="from-l">↔ Tierra</span> viene de otro universo</span>';
+document.getElementById('intro').innerHTML = DATA.comics.intro;
+document.getElementById('comics').innerHTML = DATA.comics.items.map(e => `<div class="fork">
+  <div class="ev"><span class="yc">${e.y}</span><h4>${e.t}</h4><p>${e.txt}</p></div>
+  ${e.b ? `<div class="br" style="--c:${e.b.c}"><ul class="tl">${node(e.b, 'r')}</ul></div>` : '<div></div>'}
+</div>`).join('');
 document.getElementById('groups').innerHTML = DATA.groups.map(g =>
   `<section class="group"><h3 class="g">${g.name}</h3><div class="pre">${lines(g.lines)}</div></section>`).join('');
 document.getElementById('semi').innerHTML = lines(DATA.semi);
