@@ -337,8 +337,9 @@
 </main>
 </div>
 
-<script src="data.js"></script>
-<script src="images.js"></script>
+<!-- ponytail: sube ?v= cuando cambien data.js o images.js, si no el navegador mezcla index nuevo con datos viejos en caché -->
+<script src="data.js?v=2"></script>
+<script src="images.js?v=2"></script>
 <script>
 const { chars: C } = DATA, I = window.IMG || {};
 const TIPO = { P: 'Película', S: 'Serie', E: 'Especial', C: 'Cómic' };
