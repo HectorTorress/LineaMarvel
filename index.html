@@ -20,15 +20,37 @@
   }
   #vp.drag { cursor: grabbing; }
   #vp img { -webkit-user-drag: none; pointer-events: none; }
-  main { position: absolute; top: 0; left: 0; width: 1600px; padding: 48px 24px 96px; transform-origin: 0 0; will-change: transform; }
-  .zoom {
-    position: fixed; right: 16px; bottom: 16px; z-index: 10; display: flex; align-items: center; gap: 4px;
-    background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+  main { position: absolute; top: 0; left: 0; width: 1600px; padding: 48px 24px 96px; transform-origin: 0 0; }
+  /* floating dock (zoom + section menu), Fluent style in the notebook's white and grays: frosted card, soft depth,
+     rounded items with a gray fill on hover and a pill marking the section you jumped to */
+  .dock {
+    position: fixed; left: 16px; top: 16px; z-index: 10; width: 260px; padding: 4px;
+    background: rgba(255,255,255,.82); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    border: 1px solid #e3e3e3; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.10), 0 1px 3px rgba(0,0,0,.06);
+    font: 400 .875rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: #242424;
   }
-  .zoom button { border: 0; background: none; font: 600 1rem system-ui, sans-serif; min-width: 34px; height: 34px; border-radius: 6px; cursor: pointer; color: var(--ink); }
-  .zoom button:hover { background: #f2f2f2; }
-  .zoom #zl { min-width: 58px; font-size: .85rem; }
-  .hint { position: fixed; left: 16px; bottom: 16px; z-index: 10; font-size: .8rem; color: var(--mute); background: rgba(255,255,255,.9); padding: 6px 10px; border-radius: 8px; }
+  .zoom { display: flex; gap: 4px; padding-top: 4px; margin-top: 4px; border-top: 1px solid #e6e6e6; }
+  .zoom button { flex: 1; height: 34px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: 1rem; font-weight: 600; color: inherit; cursor: pointer; }
+  .zoom #zl { flex: 2; font-size: .85rem; }
+  .zoom button:hover { background: #f0f0f0; }
+  .zoom button:active { background: #e8e8e8; }
+  .nav summary, .nav button {
+    display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 12px; border: 0; border-radius: 8px;
+    background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; position: relative;
+  }
+  .nav summary { list-style: none; font-weight: 600; }
+  .nav summary::-webkit-details-marker { display: none; }
+  .nav summary::after { content: "⌃"; margin-left: auto; color: #8a8a8a; transition: transform .2s; }
+  .nav:not([open]) summary::after { transform: rotate(180deg); }
+  .nav[open] summary { margin-bottom: 4px; }
+  .nav[open] summary::before { content: ""; position: absolute; left: 4px; right: 4px; bottom: -3px; border-bottom: 1px solid #e6e6e6; }
+  .nav summary:hover, .nav button:hover { background: #f0f0f0; }
+  .nav button:active { background: #e8e8e8; }
+  .nav button::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px #fff, 0 0 0 4px #ddd; }
+  .nav button::after { content: "›"; margin-left: auto; color: #9a9a9a; font-size: 1.1rem; line-height: 1; }
+  .nav button.on { background: linear-gradient(#5c5c5c, #5c5c5c) 0 50% / 3px 16px no-repeat, #ebebeb; font-weight: 600; }
+  #vp.glide { transition: background-position .45s ease, background-size .45s ease; }
+  #vp.glide #cv { transition: transform .45s ease; }
   header { text-align: center; margin-bottom: 48px; }
   h1 { font-size: 2.8rem; margin: 0; letter-spacing: -.02em; }
   h1 span { color: var(--mcu); }
@@ -45,6 +67,10 @@
     width: var(--P); aspect-ratio: 2 / 3; object-fit: cover; flex: none; position: relative; z-index: 1;
     border: 4px solid var(--c); border-radius: 8px; background: #f4f4f4; box-shadow: 0 6px 18px rgba(0,0,0,.15);
   }
+  /* landscape art: 1.6x wider, grown equally to both sides so it stays centered on the line */
+  .poster.wide { width: calc(var(--P) * 1.6); aspect-ratio: 16 / 9; }
+  .r .poster.wide, .mid .poster.wide { margin-left: calc(var(--P) * -.3); }
+  .l .poster.wide { margin-right: calc(var(--P) * -.3); }
   div.poster { display: grid; place-items: center; padding: 10px; text-align: center; font-weight: 700; color: var(--mute); border-style: dashed; }
 
   /* info (top) + personajes (below), to the side of the poster */
@@ -64,12 +90,10 @@
     color: #fff; font: 800 .7rem/20px system-ui, sans-serif; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.35);
   }
   .from-l { display: inline-block; margin-top: 4px; font-size: .72rem; font-weight: 700; color: #fff; background: var(--mv); border-radius: 4px; padding: 1px 6px; }
-  .desc { margin: 6px 0 0; color: var(--mute); max-width: 420px; }
   .ch.solo { width: 96px; }
   .ch.solo figcaption b { overflow-wrap: anywhere; }
 
   /* ---- Tierra-616 (cómics): main line with milestones; known Earths fork off as mini lines ---- */
-  .intro { max-width: 760px; margin: 0 auto 32px; text-align: center; font-size: 1.05rem; color: #333; }
   /* centered 616 line: event cover on the line, info on one side, a forking Earth on the other */
   .comics { --P6: 130px; --g: 26px; --bx: 70px; position: relative; margin-bottom: 96px; }
   .comics::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; background: linear-gradient(#111 94%, transparent); }
@@ -94,6 +118,36 @@
   .br.L .tl { --x: calc(100% - var(--bx)); }
   .br .tl::before { background: linear-gradient(var(--c) 75%, transparent); }
   .br .node { padding-top: 0; }
+  /* ---- conceptos: collage de polaroids pegadas con cinta sobre el cuaderno ---- */
+  .concepts { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 48px; margin-bottom: 110px; }
+  .cp { display: grid; grid-template-columns: 290px 1fr; gap: 28px; align-items: start; }
+  .cp.big { grid-column: 1 / -1; grid-template-columns: 340px 1fr; }
+  .cp h3 { margin: 0; font-size: 1.6rem; line-height: 1.15; }
+  .cp .o { display: inline-block; margin: 8px 0 10px; font-size: .78rem; font-weight: 700; color: #fff; background: #111; border-radius: 4px; padding: 2px 8px; }
+  .cp p { margin: 0 0 10px; color: #333; }
+  .cp .dd { background: #fff6d6; border-left: 4px solid var(--mcu); padding: 8px 10px; font-size: .92rem; color: var(--ink); }
+  .pile { display: flex; flex-wrap: wrap; align-items: flex-start; padding: 14px 0 0 14px; }
+  .pol { margin: 0 0 22px -14px; background: #fff; padding: 8px 8px 0; box-shadow: 0 6px 16px rgba(0,0,0,.22); position: relative; rotate: var(--r); translate: 0 var(--dy); }
+  .pol::before { content: ""; position: absolute; top: -10px; left: 50%; width: 56px; height: 20px; margin-left: -28px; background: rgba(255,230,120,.75); rotate: calc(var(--r) * -1.5); }
+  .pol img { display: block; width: 130px; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; background: #eee; }
+  .pol:first-child img { width: 210px; }
+  .pol figcaption { width: 130px; font: italic .78rem/1.25 Georgia, serif; color: #333; padding: 6px 2px 10px; }
+  .pol:first-child figcaption { width: 210px; font-size: .88rem; }
+  /* media anchored to a title (memes, stills): same polaroids, at the image's own shape */
+  .pile.media { margin-top: 18px; gap: 0 6px; }
+  .l .pile.media { justify-content: flex-end; }
+  /* beside the info: the info keeps the width it would have alone and the media spills onto the open canvas */
+  .node > .pile.media { flex: none; flex-wrap: nowrap; margin-top: 0; }
+  .node:has(> .pile.media) > .body { flex-shrink: 0; max-width: calc(100% - var(--P) - 22px); }
+  .media .pol { width: min-content; }
+  .media .pol img, .media .pol:first-child img { width: auto; height: auto; aspect-ratio: auto; max-width: 300px; max-height: 260px; }
+  .media .pol figcaption, .media .pol:first-child figcaption { width: auto; }
+  .media .pol iframe { display: block; width: 360px; aspect-ratio: 16 / 9; border: 0; background: #000; }
+  .media .pol iframe.tt, .sl .media .pol iframe.tt { width: auto; height: 520px; max-height: 70dvh; aspect-ratio: 9 / 16; }
+  .yt { display: block; position: relative; cursor: pointer; }
+  .media .pol .yt img { width: 360px; max-width: none; max-height: none; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+  .yt::after { content: "▶"; position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; width: 68px; height: 48px; border-radius: 12px;
+               background: #f00; color: #fff; font: 22px/48px system-ui, sans-serif; text-align: center; }
   .group { margin-bottom: 72px; }
   .group h3.g { text-align: center; font-size: 1.6rem; margin: 0 0 28px; }
   .ch img, .ch .ph { width: 73px; height: 98px; object-fit: cover; object-position: top; border-radius: 6px; background: #eee; display: block; }
@@ -101,8 +155,17 @@
   .ch figcaption b { display: block; color: var(--ink); font-size: .85rem; }
 
   /* ---- universes outside the MCU ---- */
-  .pre { display: flex; flex-wrap: wrap; gap: 48px 32px; justify-content: center; margin-bottom: 72px; }
-  .earth { width: 500px; --P: 130px; --x: calc(var(--P) / 2); }
+  /* one row per group on the canvas: every Earth side by side, centered on the page
+     (wider than the page on purpose: pan sideways to see them all) */
+  .pre { --P: 130px; --W: 500px; display: flex; gap: 32px; width: max-content; margin: 0 0 72px 50%; translate: -50%; }
+  .earth { width: var(--W); --x: calc(var(--P) / 2); }
+  /* the line runs from the first poster to the last one and stops there: a one-title universe has no line */
+  .earth .tl::before { display: none; }
+  .earth .node { position: relative; }
+  .earth .node::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--x); width: 4px; margin-left: -2px; background: var(--c); }
+  .earth .node:first-child::before { top: 22px; }
+  .earth .node:last-child::before { bottom: auto; height: 72px; }
+  .earth h3.u, .earth p { padding-left: calc(var(--P) + 22px); }
   .earth h3.u { margin: 0; font-size: 1.15rem; color: var(--c); }
   .earth p { margin: 0 0 8px; font-size: .85rem; color: var(--mute); }
 
@@ -132,7 +195,7 @@
   .elbow { position: relative; height: 64px; }
   .elbow::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: var(--mcu); }
   .elbow::after {
-    content: ""; position: absolute; left: 50%; top: 0; height: 100%; width: calc(var(--G) + 4px); margin-left: -2px;
+    content: ""; position: absolute; left: 50%; top: 0; height: 100%; width: calc(var(--G) + 4px); margin-left: -2px; box-sizing: border-box;  /* pseudo-elements don't match `*` */
     border: 4px solid var(--mv); border-left: 0;
   }
   .split::after { border-bottom: 0; border-top-right-radius: 64px; }
@@ -140,37 +203,128 @@
 
   footer { text-align: center; color: var(--mute); font-size: .8rem; margin-top: 56px; }
 
+  /* ---- modo diapositivas: una línea a pantalla completa, una hoja por título, se pasan deslizando hacia abajo ---- */
+  #vp { -webkit-touch-callout: none; }
+  .hold { animation: hold .8s linear forwards; }
+  @keyframes hold { to { transform: scale(.96); opacity: .6; } }
+  /* same notebook grid as the canvas, scrolling with the pages; no scrollbars anywhere, the dot rail shows where you are */
+  #show { position: fixed; inset: 0; z-index: 20; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; outline: 0;
+          background: linear-gradient(#eee 1px, transparent 1px) local, linear-gradient(90deg, #eee 1px, transparent 1px) local #fff; background-size: 24px 24px; }
+  #show, #show * { scrollbar-width: none; }
+  #show ::-webkit-scrollbar, #show::-webkit-scrollbar { display: none; }
+  /* each page snaps in: its pieces pop up one after another as it lands */
+  @media (prefers-reduced-motion: no-preference) {
+    .sl > * { transition: transform .32s cubic-bezier(.2, .9, .3, 1.25), opacity .2s ease-out; }
+    .sl:not(.on) > * { opacity: 0; transform: translateY(48px) scale(.96); }
+    .sl > :nth-child(2) { transition-delay: 40ms; }
+    .sl > :nth-child(3) { transition-delay: 80ms; }
+    .sl > :nth-child(4) { transition-delay: 120ms; }
+  }
+  /* timeline rail: one dot per page in its line's color, joined by a line; the current one gets a ring */
+  .rail { position: fixed; right: 18px; top: 50%; translate: 0 -50%; z-index: 1; display: flex; flex-direction: column; align-items: center;
+          --g: min(22px, calc(76dvh / var(--n))); }
+  .rail button { position: relative; flex: none; width: 10px; height: 10px; margin-top: calc(var(--g) - 10px); padding: 0; border: 0; border-radius: 50%;
+                 background: var(--c); box-shadow: 0 0 0 2px #fff; cursor: pointer; transition: box-shadow .15s; }
+  .rail button:first-child { margin-top: 0; }
+  .rail button + button::before { content: ""; position: absolute; left: 4px; bottom: 100%; width: 2px; height: calc(var(--g) - 10px); background: var(--c); }
+  .rail button.on { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--c); }
+  #show[hidden] { display: none; }
+  .sbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1; display: flex; align-items: center; gap: 12px; padding: 12px 16px; pointer-events: none;
+          font: 600 .8rem system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  .sbar button { pointer-events: auto; margin-left: auto; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #f0f0f0; font-size: 1.1rem; cursor: pointer; }
+  .sl { height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; display: grid; column-gap: 48px; row-gap: 14px; padding: 64px 56px 40px;
+        grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 1fr auto minmax(0, auto) 1fr; grid-template-areas: "p . m" "p t m" "p s m" "p . m";
+        --P: min(26vw, calc((100dvh - 120px) * 2 / 3)); }
+  .sp { grid-area: p; align-self: center; }
+  .st { grid-area: t; }
+  .ss { grid-area: s; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+  /* media column: padding leaves room for the polaroids' tilt, tape and shadow; when it has to scroll,
+     the edge with more content fades out instead of cutting (scroll-driven: no fade if it all fits) */
+  .sm { grid-area: m; align-self: center; max-height: calc(100% + 48px); overflow-y: auto; scrollbar-width: none; padding: 24px 36px; margin: -24px -36px;
+        mask-image: linear-gradient(transparent, #000 var(--ft), #000 calc(100% - var(--fb)), transparent); animation: smfade linear both; animation-timeline: scroll(self); }
+  @property --ft { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @property --fb { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @keyframes smfade { from { --ft: 0px; --fb: 48px; } 8% { --ft: 48px; } 92% { --fb: 48px; } to { --ft: 48px; --fb: 0px; } }
+  .sl h3 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.6rem); line-height: 1.1; }
+  .sl .when { font-size: 1.3rem; }
+  .ss p { margin: 0; max-width: 62ch; font-size: 1.05rem; line-height: 1.5; color: #333; }
+  .sl .cast { gap: 12px; }
+  .sl .ch { width: 118px; }
+  .sl .ch img, .sl .ch .ph { width: 57px; height: 76px; }
+  .sl .pile.media { flex-direction: column; flex-wrap: nowrap; gap: 18px; padding: 0; margin: 0; }
+  .sl .media .pol { margin: 0; }
+  .sl .media .pol iframe, .sl .media .pol .yt img { width: min(30vw, 440px); }
+  .sl .media .pol img { max-width: min(30vw, 440px); max-height: 38dvh; }
+  .sl .media .pol iframe.tt { max-height: calc(100dvh - 190px); }  /* a TikTok fits the slide whole: padding, frame and caption */
+  .sl.fork, .sl.fin { display: block; padding: 0; }
+  .sl .poster.wide { width: calc(var(--P) * 1.3); }
+  .fx { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .fp { flex: none; width: 100%; scroll-snap-align: center; display: grid; place-content: center; gap: 20px; text-align: center; padding: 24px; }
+  .fp b { font-size: clamp(1.6rem, 5vw, 3rem); color: var(--c); }
+  .fp p { margin: 0; font-size: 1.3rem; }
+  .fp button { margin: 0 6px; padding: 12px 20px; border: 0; border-radius: 999px; color: #fff; font: 700 1rem system-ui, sans-serif; cursor: pointer; }
+  .sl.fin { display: grid; place-content: center; color: var(--mute); }
+  /* phone: poster beside the title, synopsis and cast below, media last; the cast scrolls sideways */
+  @media (max-width: 800px) {
+    .sl { column-gap: 16px; padding: 64px 40px 24px 16px; align-content: center; --P: 32vw;
+          grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "p t" "s s" "m m"; }
+    .st { align-self: end; }
+    .sl h3 { font-size: 1.4rem; }
+    .ss { overflow: visible; }
+    .ss p { font-size: .95rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; }
+    .sl .cast { flex-wrap: nowrap; overflow-x: auto; padding: 10px 0 4px; scrollbar-width: none; }
+    .sl .ch { flex: none; }
+    .sl .media .pol iframe, .sl .media .pol .yt img { width: calc(100vw - 48px); }
+    .sl .media .pol img { max-width: calc(100vw - 48px); max-height: 28dvh; }
+    .sl .pile.media { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+    .sl .media .pol iframe.tt { height: 45dvh; }
+  }
+
 </style>
 </head>
 <body>
-<div class="hint">Arrastra para moverte · rueda o pellizco para zoom</div>
+<div class="dock">
+<details class="nav" open>
+  <summary>☰ Secciones</summary>
+  <button data-to="s616">Tierra-616 · Cómics</button>
+  <button data-to="sconcepts" style="--c:#999">Conceptos clave</button>
+  <button data-to="sgroups" style="--c:#999">Universos fuera del UCM</button>
+  <button data-to="ssemi" style="--c:#999">Semi canon (TV)</button>
+  <button data-to="smcu">UCM · Tierra-199999</button>
+  <button data-to="branches">Tierra y Multiverso</button>
+  <button data-to="send" style="--c:var(--mv)">Convergencia multiversal</button>
+</details>
 <div class="zoom" role="toolbar" aria-label="Zoom">
-  <button id="zo" aria-label="Alejar">−</button><button id="zl" aria-label="Restablecer vista">100%</button><button id="zi" aria-label="Acercar">+</button>
+  <button id="zo" aria-label="Alejar" title="Alejar (−)">−</button><button id="zl" aria-label="Vista general" title="Vista general (Esc)">100%</button><button id="zi" aria-label="Acercar" title="Acercar (+)">+</button>
 </div>
+</div>
+<div id="show" tabindex="-1" hidden></div>
 <div id="vp">
 <main id="cv">
   <header>
     <h1>Multiverso <span>Marvel</span></h1>
   </header>
 
-  <p class="intro" id="intro"></p>
-  <span class="badge b616">Tierra-616 · Cómics (canon)</span>
+  <span class="badge b616" id="s616">Tierra-616 · Cómics (canon)</span>
   <section class="comics" id="comics"></section>
 
-  <h2>Universos fuera del UCM · agrupados por personaje</h2>
+  <h2 id="sconcepts">Conceptos clave para Avengers: Doomsday</h2>
+  <section class="concepts" id="concepts"></section>
+
+  <h2 id="sgroups">Universos fuera del UCM · agrupados por personaje</h2>
   <div id="groups"></div>
 
-  <h2>Tierra-199999 · Semi canon (Marvel Television)</h2>
+  <h2 id="ssemi">Tierra-199999 · Semi canon (Marvel Television)</h2>
   <section class="pre" id="semi"></section>
 
-  <span class="badge">Tierra-199999 · Universo Cinematográfico de Marvel</span>
+  <span class="badge" id="smcu">Tierra-199999 · Universo Cinematográfico de Marvel</span>
   <div class="stub"></div>
   <ul class="tl alt" id="mcu"></ul>
 
   <div class="elbow split"></div>
   <section class="branches" id="branches"></section>
   <div class="elbow merge"></div>
-  <span class="badge mv">Convergencia multiversal</span>
+  <span class="badge mv" id="send">Convergencia multiversal</span>
   <div class="stub"></div>
   <ul class="tl alt" id="end"></ul>
 
@@ -202,22 +356,37 @@ const char = spec => {
 const poster = i => I[i.w || i.t] ? img(i.w || i.t, 'poster', 'Póster de ' + i.t) : `<div class="poster">${i.t}</div>`;
 // comic-only character (no actor): [name, Wikipedia article]
 const comicChar = ([name, w]) => `<figure class="ch solo"><div class="pics">${img(w, '', name)}</div><figcaption><b>${name}</b></figcaption></figure>`;
-const node = (i, side, tag = 'li', cls = '', style = '') => `<${tag} class="node ${side} ${cls}" style="${style}">
+// collage: deterministic tilt and drop per photo so it looks hand-pinned but never reshuffles
+let pn = 0;
+// a YouTube or TikTok link becomes an embedded player, anything else an image
+const pol = (cap, src, yt = src.match(/youtube\.com\/watch\?v=([\w-]+)/)?.[1], tt = src.match(/tiktok\.com\/.*video\/(\d+)/)?.[1]) => (pn++, `<figure class="pol" style="--r:${(pn * 47) % 13 - 6}deg;--dy:${(pn * 29) % 3 * 8}px">
+  ${tt ? `<iframe class="tt" src="https://www.tiktok.com/player/v1/${tt}?description=1" title="${cap}" loading="lazy"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+  : yt && location.protocol === 'file:'  // YouTube refuses embeds without a referrer (error 153): link out instead
+    ? `<a class="yt" href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener" title="Ver en YouTube"><img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="${cap}" loading="lazy"></a>`
+  : yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="${cap}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+    : `<img src="${src}" alt="${cap}" loading="lazy">`}<figcaption>${cap}</figcaption></figure>`);
+const cast = i => i.ch || i.cc ? `<div class="cast">${(i.ch || []).map(char).join('')}${(i.cc || []).map(comicChar).join('')}</div>` : '';
+const media = i => i.m ? `<div class="pile media">${i.m.map(([src, cap]) => pol(cap, src)).join('')}</div>` : '';
+// media goes beside the info, on its outer side; cls 'in' keeps it under the info (Earth rows: the next Earth is beside it)
+const node = (i, side, tag = 'li', cls = '', style = '', med = media(i)) =>
+  `<${tag} class="node ${side} ${cls}" style="${style}">
   ${poster(i)}
   <div class="body">
     <h3>${i.t}</h3>
     <span class="when">${i.y} <span class="tag">· ${TIPO[i.k || 'P']}</span></span>
     ${i.x ? `<span class="x">↔ ${i.x}</span>` : ''}
-    ${i.desc ? `<p class="desc">${i.desc}</p>` : ''}
-    ${i.ch || i.cc ? `<div class="cast">${(i.ch || []).map(char).join('')}${(i.cc || []).map(comicChar).join('')}</div>` : ''}
+    ${cast(i)}
+    ${cls === 'in' ? med : ''}
   </div>
+  ${cls === 'in' ? '' : med}
 </${tag}>`;
 const alt = items => items.map((i, n) => node(i, n % 2 ? 'r' : 'l')).join('');
 
 const lines = ls => ls.map(u =>
   `<div class="earth" style="--c:${u.c}"><h3 class="u">${u.earth}</h3><p>${u.name}</p>
-   <ul class="tl">${u.items.map(i => node(i, 'r')).join('')}</ul></div>`).join('');
-document.getElementById('intro').innerHTML = DATA.comics.intro;
+   <ul class="tl">${u.items.map(i => node(i, 'r', 'li', 'in')).join('')}</ul></div>`).join('');
 // 616 rows alternate: event info on one side, the forking Earth on the other
 document.getElementById('comics').innerHTML = DATA.comics.items.map((r, n) => {
   const ev = n % 2 ? 'R' : 'L', br = r.t ? (ev === 'L' ? 'R' : 'L') : ev;
@@ -228,6 +397,10 @@ document.getElementById('comics').innerHTML = DATA.comics.items.map((r, n) => {
   ${r.b ? `<div class="br ${br}" style="--c:${r.b.c}"><ul class="tl">${r.b.items.map(i => node(i, br === 'R' ? 'r' : 'l')).join('')}</ul></div>` : ''}
 </div>`;
 }).join('');
+document.getElementById('concepts').innerHTML = DATA.concepts.map(c => `<article class="cp${c.ex.length > 4 ? ' big' : ''}">
+  <div><h3>${c.t}</h3><span class="o">Origen: ${c.o}</span><p>${c.txt}</p><p class="dd">${c.dd}</p></div>
+  <div class="pile">${c.ex.filter(([, w]) => I[w]).map(([cap, w]) => pol(cap, I[w])).join('')}</div>
+</article>`).join('');
 document.getElementById('groups').innerHTML = DATA.groups.map(g =>
   `<section class="group"><h3 class="g">${g.name}</h3><div class="pre">${lines(g.lines)}</div></section>`).join('');
 document.getElementById('semi').innerHTML = lines(DATA.semi);
@@ -245,10 +418,53 @@ for (const { i, s } of all) {
 }
 document.getElementById('branches').innerHTML = html;
 
+// Notebook layout: a cast spreads into more columns over the empty canvas to its right (up to 6),
+// as long as it doesn't touch anything of the Earths to its right. Columns go right to left so each
+// one only needs the final shapes of the ones after it; nodes go top-down since widening moves later ones up.
+const spread = () => {
+  for (const row of document.querySelectorAll('.pre')) {
+    row.querySelectorAll('.body').forEach(b => b.style.width = b.style.flex = '');
+    const o = row.getBoundingClientRect(), k = o.width / row.offsetWidth;  // k: canvas zoom
+    const box = (...els) => els.map(el => el.getBoundingClientRect()).reduce((a, r) => ({
+      l: Math.min(a.l, (r.left - o.left) / k), r: Math.max(a.r, (r.right - o.left) / k),
+      t: Math.min(a.t, (r.top - o.top) / k), b: Math.max(a.b, (r.bottom - o.top) / k) }), { l: 1e9, r: -1e9, t: 1e9, b: -1e9 });
+    const taken = [];
+    for (const earth of [...row.children].reverse()) {
+      const mine = [box(earth.querySelector('h3.u'), earth.querySelector('p'))];
+      for (const li of earth.querySelectorAll('.node')) {
+        const body = li.querySelector('.body'), n = body.querySelectorAll('.cast > figure').length;
+        for (let c = Math.min(6, n); c >= 2; c--) {
+          body.style.flex = 'none'; body.style.width = c * 166 - 16 + 'px';  // .ch 150px + 16px gap
+          const r = box(li.querySelector('.poster'), body);
+          if (!taken.some(t => t.l < r.r + 24 && t.t < r.b + 16 && t.b > r.t - 16)) break;
+          body.style.width = body.style.flex = '';
+        }
+        mine.push(box(li.querySelector('.poster'), body));
+      }
+      taken.push(...mine);
+    }
+  }
+};
+spread();
+
+// posters whose art is horizontal (TV series key art, some covers) are shown horizontal;
+// that makes the node shorter, so the notebook layout is redone
+let respread;
+document.addEventListener('load', e => {
+  const t = e.target;
+  if (t.classList?.contains('poster') && t.naturalWidth > t.naturalHeight * 1.1) {
+    t.classList.add('wide');
+    if (t.closest('.pre')) { clearTimeout(respread); respread = setTimeout(spread, 100); }
+  }
+}, true);
+
 // ---- canvas: drag to pan, wheel / pinch to zoom around the pointer ----
 const vp = document.getElementById('vp'), cv = document.getElementById('cv'), zl = document.getElementById('zl');
-let s, x, y;
+let s, x, y, idle;
 const apply = () => {
+  // a GPU layer while moving keeps it smooth; dropping it when still makes the browser repaint text and images sharp
+  cv.style.willChange = 'transform';
+  clearTimeout(idle); idle = setTimeout(() => cv.style.willChange = '', 150);
   cv.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
   vp.style.backgroundSize = `${24 * s}px ${24 * s}px`;
   vp.style.backgroundPosition = `${x}px ${y}px`;
@@ -263,12 +479,20 @@ home();
 
 vp.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0015))); }, { passive: false });
 
+// what's under the pointer: lines are drawn above the nodes and posters ignore the pointer, so look through the whole stack
+const hit = (cx, cy, sel) => document.elementsFromPoint(cx, cy).map(t => t.closest(sel)).find(el => el && cv.contains(el));
 const pts = new Map();
-vp.addEventListener('pointerdown', e => { vp.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); vp.classList.add('drag'); });
+let start, moved, tap;
+vp.addEventListener('pointerdown', e => { if (e.target.closest('a')) return;  // let links be clicked
+  vp.classList.remove('glide');  // grabbing mid-glide takes over at once
+  if (!pts.size) { start = { x: e.clientX, y: e.clientY }; moved = false; } else moved = true;  // a 2nd finger is never a tap
+  vp.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); vp.classList.add('drag');
+  if (pts.size === 1 && e.button === 0) arm(e.clientX, e.clientY); else disarm(); });
 vp.addEventListener('pointermove', e => {
   const p = pts.get(e.pointerId);
   if (!p) return;
   const dx = e.clientX - p.x, dy = e.clientY - p.y;
+  if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 8) { moved = true; disarm(); }
   if (pts.size === 1) { x += dx; y += dy; apply(); }
   else if (pts.size === 2) {  // pinch: zoom by the change in finger distance, pan by half of this finger's move
     const o = [...pts].find(([id]) => id !== e.pointerId)[1];
@@ -278,21 +502,169 @@ vp.addEventListener('pointermove', e => {
   }
   pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
 });
-const up = e => { pts.delete(e.pointerId); if (!pts.size) vp.classList.remove('drag'); };
+const up = e => {
+  // two quick taps/clicks in the same spot without dragging = double click (works the same with mouse, pen and touch)
+  if (e.type === 'pointerup' && pts.size === 1 && pts.has(e.pointerId) && !moved) {
+    if (tap && e.timeStamp - tap.t < 350 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 30) { tap = null; dbl(e.clientX, e.clientY); }
+    else tap = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+  }
+  disarm(); pts.delete(e.pointerId); if (!pts.size) vp.classList.remove('drag');
+};
 vp.addEventListener('pointerup', up);
 vp.addEventListener('pointercancel', up);
 
-const center = f => zoomAt(innerWidth / 2, innerHeight / 2, f);
+// jumps (menu, buttons, double click) glide instead of snapping
+const glide = f => (...a) => { vp.classList.add('glide'); f(...a); clearTimeout(glide.t); glide.t = setTimeout(() => vp.classList.remove('glide'), 450); };
+const center = glide(f => zoomAt(innerWidth / 2, innerHeight / 2, f));
 document.getElementById('zi').onclick = () => center(1.25);
 document.getElementById('zo').onclick = () => center(0.8);
-zl.onclick = home;
+zl.onclick = glide(home);
+
+// double click on a title, poster, event, concept or universe frames it to fill the screen; on empty canvas it zooms in 2x
+const focusOn = glide(el => {
+  // a node's box spans the whole line, so frame just its poster + text
+  const rs = (el.matches('.node') ? [...el.children] : [el]).map(c => c.getBoundingClientRect());
+  const l = Math.min(...rs.map(r => r.left)), t = Math.min(...rs.map(r => r.top));
+  const w = (Math.max(...rs.map(r => r.right)) - l) / s, h = (Math.max(...rs.map(r => r.bottom)) - t) / s;
+  const cx = (l - x) / s + w / 2, top = (t - y) / s, m = 40, H = innerHeight;
+  // wide screens: frame it in the space right of the dock so the dock doesn't cover it
+  const L = innerWidth > 900 ? document.querySelector('.dock').getBoundingClientRect().right + 16 : m, W = innerWidth - L - m;
+  let ns = Math.min(1.5, W / w, (H - 2 * m) / h);
+  const tall = ns < 0.5;  // too tall to read whole: fit the width and start at its top
+  if (tall) ns = Math.min(1.5, W / w);
+  s = Math.max(0.05, ns); x = L + W / 2 - cx * s; y = tall ? m - top * s : H / 2 - (top + h / 2) * s; apply();
+});
+const dbl = (cx, cy) => {
+  const el = hit(cx, cy, '.node, .cp, .ev6, .earth, header');
+  if (el) focusOn(el); else glide(zoomAt)(cx, cy, 2);
+};
+
+// section menu: glide the canvas so the section's top sits near the top of the screen, keeping the zoom
+const rect = id => document.getElementById(id).getBoundingClientRect();
+document.querySelectorAll('.nav button').forEach(b => b.onclick = () => {
+  if (s < 0.4) { const r = rect(b.dataset.to); zoomAt(r.left + r.width / 2, r.top, 0.4 / s); }  // too far out to read: come in to 40%
+  const r = rect(b.dataset.to);
+  x += innerWidth / 2 - (r.left + r.width / 2); y += 24 - r.top;
+  glide(apply)();
+  document.querySelector('.nav .on')?.classList.remove('on'); b.classList.add('on');
+  if (innerWidth < 700) b.parentElement.open = false;  // small screens: get the menu out of the way
+});
 addEventListener('keydown', e => {
-  const k = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80], PageUp: [0, innerHeight * .8], PageDown: [0, -innerHeight * .8] }[e.key];
+  if (!show.hidden) {  // slides scroll natively (arrows, space, PageDown); here only leaving and picking a branch
+    if (e.key === 'Escape') closeShow();
+    const fx = show.querySelector('.fx');
+    if (fx && Math.abs(fx.getBoundingClientRect().top) < 10 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) choose(e.key === 'ArrowLeft' ? 1 : 2);
+    return;
+  }
+  const k ={ ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80], PageUp: [0, innerHeight * .8], PageDown: [0, -innerHeight * .8] }[e.key];
   if (k) { x += k[0]; y += k[1]; apply(); e.preventDefault(); }
   else if (e.key === '+' || e.key === '=') center(1.25);
   else if (e.key === '-') center(0.8);
+  else if (e.key === 'Escape') zl.onclick();
   else if (e.key === '0') home();
 });
+
+// ---- slides: hold a title (or a line's name) to present its line one title per page, swiping down like a feed;
+//      after Endgame you swipe left or right to follow the Earth line or the multiverse ----
+const show = document.getElementById('show');
+const L = (name, c, items, more) => ({ name, c, items, ...more });
+// els: the line's titles on the canvas, in page order, so leaving the slides frames the one you left from
+const END = L('Convergencia multiversal', 'var(--mcu)', DATA.end, { els: () => document.querySelectorAll('#end > .node') });
+const BRANCH = { 1: L('Línea principal · Tierra', 'var(--mcu)', all.filter(a => a.s === 1).map(a => a.i), { next: END, els: () => document.querySelectorAll('.node.s1') }),
+                 2: L('Multiverso', 'var(--mv)', all.filter(a => a.s === 2).map(a => a.i), { next: END, els: () => document.querySelectorAll('.node.s2') }) };
+const MCU = L('UCM · Tierra-199999', 'var(--mcu)', DATA.mcu, { fork: true, els: () => document.querySelectorAll('#mcu > .node') });
+const C616 = L('Tierra-616 · Cómics', '#111', DATA.comics.items.filter(r => r.t), { els: () => document.querySelectorAll('#comics > .r6 > .ev6') });
+const EARTHS = [...DATA.groups.flatMap(g => g.lines), ...DATA.semi];  // same order as the .earth blocks on the page
+// the line under the pressed element and the index to start at
+const lineAt = el => {
+  const n = el.closest('.node'), at = (x, xs) => Math.max(0, [...xs].indexOf(x)), row = el.closest('.r6'), earth = el.closest('.earth'), s = el.closest('.s1, .s2');
+  if (row) { const r = DATA.comics.items[at(row, row.parentElement.children)];
+    return n ? [L('Tierra-616 · Bifurcación', r.b.c, r.b.items, { els: () => row.querySelectorAll('.node') }), at(n, row.querySelectorAll('.node'))] : [C616, C616.items.indexOf(r)]; }
+  if (el.id === 's616') return [C616, 0];
+  if (earth) { const u = EARTHS[at(earth, document.querySelectorAll('.earth'))]; return [L(u.earth + ' · ' + u.name, u.c, u.items, { els: () => earth.querySelectorAll('.node') }), n ? at(n, earth.querySelectorAll('.node')) : 0]; }
+  if (s) { const k = s.matches('.s1') ? 1 : 2; return [BRANCH[k], n ? at(n, document.querySelectorAll('.node.s' + k)) : 0]; }
+  if (el.closest('#end, #send')) return [END, n ? at(n, document.querySelectorAll('#end > .node')) : 0];
+  return [MCU, n ? at(n, document.querySelectorAll('#mcu > .node')) : 0];
+};
+const slide = (i, ln, k) => `<section class="sl" style="--c:${ln.c}" data-l="${ln.name} · ${k + 1}/${ln.items.length}">
+  <div class="sp">${poster(i)}</div>
+  <div class="st"><h3>${i.t}</h3><span class="when">${i.y} <span class="tag">· ${TIPO[i.k || (i.txt ? 'C' : 'P')]}</span></span>${i.x ? `<br><span class="x">↔ ${i.x}</span>` : ''}</div>
+  <div class="ss">${i.txt || i.desc ? `<p>${i.txt || i.desc}</p>` : ''}${cast(i)}</div>
+  ${i.m ? `<div class="sm">${media(i)}</div>` : ''}
+</section>`;
+const FORK = `<section class="sl fork" data-l="Después de Endgame"><div class="fx">
+  <div class="fp" style="--c:var(--mcu)"><b>← Línea principal · Tierra</b></div>
+  <div class="fp"><p>Después de Endgame la línea se divide.<br>Desliza a un lado para elegir.</p>
+    <div><button data-pick="1" style="background:var(--mcu)">← Tierra</button><button data-pick="2" style="background:var(--mv)">Multiverso →</button></div></div>
+  <div class="fp" style="--c:var(--mv)"><b>Multiverso →</b></div></div></section>`;
+const FIN = '<section class="sl fin" data-l=""><p>Fin de la línea</p></section>';
+let back = [], cur = 0;  // back: canvas title behind each page (null for the fork and the end); cur: page on screen
+const pages = ln => { back.push(...ln.els());
+  return ln.items.map((i, k) => slide(i, ln, k)).join('') + (ln.fork ? (back.push(null), FORK) : ln.next ? pages(ln.next) : (back.push(null), FIN)); };
+
+// the label follows the page on screen; landing on the closing page returns to the canvas
+const io = new IntersectionObserver(es => { for (const e of es) {
+  e.target.classList.toggle('on', e.isIntersecting);
+  if (!e.isIntersecting) continue;
+  if (e.target.matches('.fin')) return closeShow();
+  show.querySelector('.sbar span').textContent = e.target.dataset.l;
+  const k = cur = [...show.querySelectorAll('.sl')].indexOf(e.target);
+  show.querySelectorAll('.rail button').forEach((b, j) => b.classList.toggle('on', j === k));
+} }, { root: show, threshold: .6 });
+// (re)draw the rail for every page there is so far, then watch them all
+const watch = () => {
+  const sls = [...show.querySelectorAll('.sl')], rail = show.querySelector('.rail'), on = show.querySelector('.sl.on');
+  rail.style.setProperty('--n', sls.length - 1);
+  rail.innerHTML = sls.filter(s => !s.matches('.fin')).map(s =>
+    `<button class="${s === on ? 'on' : ''}" style="--c:${s.style.getPropertyValue('--c') || 'var(--ink)'}" title="${s.dataset.l}"></button>`).join('');
+  sls.forEach(s => io.observe(s));
+};
+const openShow = el => {
+  const [ln, start] = lineAt(el);
+  pts.clear(); vp.classList.remove('drag');  // the finger still down must not pan the canvas behind
+  back = []; cur = start;
+  show.innerHTML = '<div class="sbar"><span></span><button aria-label="Cerrar" title="Cerrar (Esc)">✕</button></div><nav class="rail" aria-label="Títulos"></nav>' + pages(ln);
+  show.hidden = false; show.focus();
+  show.scrollTop = show.querySelectorAll('.sl')[start].offsetTop;
+  const fx = show.querySelector('.fx');
+  if (fx) {  // the fork opens centered; snapping to either side picks that branch
+    fx.scrollLeft = fx.clientWidth;
+    fx.onscroll = () => { clearTimeout(fx.t); fx.t = setTimeout(() => { const k = Math.round(fx.scrollLeft / fx.clientWidth); if (k !== 1) choose(k ? 2 : 1); }, 150); };
+  }
+  watch();
+};
+const choose = b => {
+  const fx = show.querySelector('.fx');
+  if (fx.dataset.done) return;
+  fx.dataset.done = 1; fx.style.overflowX = 'hidden';  // one choice per run
+  fx.scrollTo({ left: b === 1 ? 0 : 2 * fx.clientWidth, behavior: 'smooth' });
+  show.insertAdjacentHTML('beforeend', pages(BRANCH[b])); watch();
+  setTimeout(() => show.scrollBy({ top: show.clientHeight, behavior: 'smooth' }), 400);
+};
+const closeShow = () => {
+  io.disconnect(); show.hidden = true; show.innerHTML = '';  // emptying it also stops any playing video
+  let el; for (let k = cur; k >= 0 && !el; k--) el = back[k];  // on the fork: the title before it (Endgame)
+  if (!el) return;
+  // lazy images around it load only now and push it around: keep re-framing while they settle, unless you grab the canvas
+  focusOn(el);
+  const re = () => { clearTimeout(re.t); re.t = setTimeout(() => focusOn(el), 80); };
+  const stop = () => { clearTimeout(re.t); document.removeEventListener('load', re, true); };
+  document.addEventListener('load', re, true);
+  vp.addEventListener('pointerdown', stop, { once: true }); setTimeout(stop, 2500);
+};
+show.onclick = e => { if (e.target.closest('.sbar button')) closeShow();
+  const d = e.target.closest('.rail button'); if (d) show.querySelectorAll('.sl')[[...d.parentElement.children].indexOf(d)].scrollIntoView(); const b = e.target.closest('[data-pick]'); if (b) choose(+b.dataset.pick); };
+
+// press and hold ~0.8 s without moving; the element shrinks while it charges
+let hold;
+const disarm = () => { if (hold) { clearTimeout(hold.t); hold.el.classList.remove('hold'); hold = null; } };
+const arm = (cx, cy) => {
+  const el = hit(cx, cy, '.node, .r6 > .mid, .r6 > .ev6, #s616, #smcu, #send, .bh, .earth > h3.u, .earth > p');
+  if (!el) return;
+  el.classList.add('hold');
+  hold = { el, t: setTimeout(() => { moved = true; disarm(); openShow(el); }, 800) };
+};
+vp.addEventListener('contextmenu', e => { if (hold) e.preventDefault(); });  // Android opens its menu on long press
 </script>
 </body>
 </html>
